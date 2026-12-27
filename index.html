@@ -3,312 +3,277 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0A192F" />
+  <meta name="theme-color" content="#101D35" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="./manifest.json" />
-  <title>SINGH CLASSES — Premium EdTech & Skills</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
+  <title>SINGH CLASSES — Padhai Matlab Aryan Bhaiya</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0A192F; --navy-mid: #112240; --gold: #D97706; --gold-light: #FEF3C7;
-      --wa-green: #16A34A; --bg: #F1F5F9; --surface: #FFFFFF; --text: #0F172A;
-      --muted: #64748B; --border: #E2E8F0; --danger: #DC2626; --radius: 14px;
-      --shadow: 0 4px 18px rgba(10, 25, 47, 0.08);
+      --navy: #101D35;
+      --royal: #2457D6;
+      --saffron: #F59E0B;
+      --bg: #F5F7FB;
+      --card: #FFFFFF;
+      --text: #172033;
+      --muted: #64748B;
+      --success: #16A36A;
+      --danger: #DC2626;
+      --border: #E2E8F0;
+      --radius: 16px;
+      --shadow: 0 4px 18px rgba(16, 29, 53, 0.06);
     }
     [data-theme="dark"] {
-      --bg: #060D1A; --surface: #0F1E36; --text: #F8FAFC; --muted: #94A3B8;
-      --border: #1E3A5F; --shadow: 0 4px 18px rgba(0,0,0,0.4);
+      --bg: #080F1E;
+      --card: #101D35;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #1E3A5F;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 84px; }
-    h1, h2, h3, .brand-title { font-family: 'Poppins', sans-serif; }
-    .app-header { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 40; }
-    .header-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .sc-logo-img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
-    .brand-title { font-size: 16px; font-weight: 800; }
-    .brand-sub { font-size: 11px; color: #CBD5E1; }
-    .header-actions { display: flex; gap: 6px; align-items: center; }
-    .icon-btn { padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; color: #fff; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
-    .btn-call { background: var(--gold); }
-    .btn-wa { background: var(--wa-green); }
-    .btn-theme { background: rgba(255,255,255,0.15); }
-    main { max-width: 980px; margin: 16px auto; padding: 0 14px; }
-    .tab-view { display: none; }
-    .tab-view.active { display: block; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
-    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .badge-gold { background: var(--gold-light); color: #92400E; }
-    .badge-blue { background: #DBEAFE; color: #1E40AF; }
-    .badge-green { background: #DCFCE7; color: #166534; }
-    .badge-red { background: #FEE2E2; color: #991B1B; }
-    .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
-    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--surface); color: var(--text); }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
-    .btn-primary { background: var(--navy); color: #fff; }
-    .btn-gold { background: var(--gold); color: #fff; }
-    .btn-wa { background: var(--wa-green); color: #fff; }
-    .btn-danger { background: var(--danger); color: #fff; }
-    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
-    .btn-sm { padding: 6px 10px; font-size: 12px; }
-    .lb-row { display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
-    .lb-winner { border: 2px solid var(--gold); background: rgba(217, 119, 6, 0.08); }
-    .avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #DBEAFE; display: grid; place-items: center; font-weight: 800; color: var(--navy); }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 50; }
-    .nav-item { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
-    .nav-item.active { color: var(--gold); font-weight: 800; }
-    .toast { position: fixed; top: 76px; right: 16px; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 100; display: none; }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    h1, h2, h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .screen { display: none; min-height: 100vh; }
+    .screen.active { display: flex; flex-direction: column; }
+    .container { max-width: 540px; width: 100%; margin: 0 auto; padding: 16px; flex: 1; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+    .pill-btn { border: none; border-radius: 999px; padding: 12px 20px; font-weight: 700; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn-royal { background: var(--royal); color: #fff; width: 100%; }
+    .btn-saffron { background: var(--saffron); color: var(--navy); }
+    .btn-outline { background: var(--card); border: 1px solid var(--border); color: var(--text); }
+    input, select { width: 100%; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; font-size: 14px; background: var(--card); color: var(--text); margin-bottom: 10px; }
+    .bnav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 10px 4px; z-index: 50; }
+    .bnav button { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
+    .bnav button.act { color: var(--royal); font-weight: 800; }
+    .toast { position: fixed; top: 20px; right: 20px; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 100; display: none; }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <header class="app-header">
-    <div class="header-inner">
-      <div class="brand-wrap">
-        <img src="./assets/logo.jpeg" alt="Singh Classes" class="sc-logo-img" />
-        <div>
-          <div class="brand-title">SINGH CLASSES</div>
-          <div class="brand-sub">Padhai Matlab Aryan Bhaiya • Wazirabad, Delhi</div>
+
+  <!-- 1. SPLASH SCREEN -->
+  <section id="scr-splash" class="screen active" style="background: var(--navy); color: #fff; justify-content: space-between; text-align: center; padding: 32px 20px;">
+    <div></div>
+    <div>
+      <img src="./assets/logo.jpeg" alt="Singh Classes" style="width:88px; height:88px; border-radius:20px; border:3px solid var(--saffron); margin-bottom:16px; object-fit:cover; background:#fff;" />
+      <h1 style="font-size:32px; font-weight:800; letter-spacing:1px;">SINGH CLASSES</h1>
+      <p style="font-size:13px; color:#CBD5E1; margin-top:4px;">Coaching Centre & Skills Development Institute</p>
+      <p style="font-size:18px; color:var(--saffron); font-weight:700; font-style:italic; margin-top:24px;">Padhai Matlab Aryan Bhaiya</p>
+    </div>
+    <div style="font-size:13px; color:#CBD5E1; border-bottom:6px solid var(--saffron); padding-bottom:14px;">⏳ Loading...</div>
+  </section>
+
+  <!-- 2. ONBOARDING SCREEN -->
+  <section id="scr-onboard" class="screen" style="background: var(--card);">
+    <div class="container" style="display:flex; flex-direction:column; justify-content:space-between;">
+      <div style="text-align:right;"><button class="pill-btn btn-outline" style="padding:6px 14px; font-size:12px;" onclick="showScreen('scr-auth')">Skip</button></div>
+      <div style="text-align:center;">
+        <div style="font-size:64px; margin-bottom:12px;">📚🎓</div>
+        <h2 style="font-size:24px; color:var(--navy);">Welcome to Singh Classes</h2>
+        <p style="font-size:13px; color:var(--muted); margin:8px 0 20px;">Your trusted coaching centre for Classes 1–12 & beyond</p>
+        <div class="card" style="text-align:left; font-weight:600; font-size:14px;">📘 CBSE Board Focus</div>
+        <div class="card" style="text-align:left; font-weight:600; font-size:14px;">⭐ Academic Excellence</div>
+        <div class="card" style="text-align:left; font-weight:600; font-size:14px;">💼 Skill Development</div>
+      </div>
+      <button class="pill-btn btn-royal" onclick="showScreen('scr-auth')">Next →</button>
+    </div>
+  </section>
+
+  <!-- 3. LOGIN / REGISTER SCREEN -->
+  <section id="scr-auth" class="screen" style="background: var(--card);">
+    <div class="container">
+      <div style="text-align:center; margin:16px 0;">
+        <img src="./assets/logo.jpeg" alt="SC" style="width:56px; height:56px; border-radius:14px; border:2px solid var(--saffron); object-fit:cover;" />
+        <div style="font-size:12px; color:var(--saffron); font-weight:700; margin-top:6px;">Padhai Matlab Aryan Bhaiya</div>
+        <h2 style="font-size:22px; margin-top:8px;">Welcome Back!</h2>
+        <p style="font-size:12px; color:var(--muted);">Login to continue your learning journey</p>
+      </div>
+
+      <div style="display:flex; background:#F1F5F9; border-radius:999px; padding:4px; margin:16px 0;">
+        <button id="tabLoginBtn" class="pill-btn" style="flex:1; background:var(--royal); color:#fff; padding:8px;" onclick="toggleAuthTab('login')">Login</button>
+        <button id="tabRegBtn" class="pill-btn" style="flex:1; background:transparent; color:var(--muted); padding:8px;" onclick="toggleAuthTab('register')">Register</button>
+      </div>
+
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <input id="loginUser" placeholder="👤 Username (e.g. SC-101 or ADMIN)" required />
+        <input id="loginPass" type="password" placeholder="🔒 Password" required />
+        <div style="text-align:right; font-size:12px; color:var(--royal); font-weight:600; margin-bottom:12px; cursor:pointer;" onclick="showToast('Contact Aryan Bhaiya: 8383964189')">Forgot Password?</div>
+        <button type="submit" class="pill-btn btn-royal">Login</button>
+        <div style="text-align:center; font-size:12px; color:var(--muted); margin:12px 0;">or</div>
+        <button type="button" class="pill-btn btn-outline" style="width:100%;" onclick="toggleAuthTab('register')">🔗 Continue with Invite Link</button>
+      </form>
+
+      <form id="registerForm" style="display:none;" onsubmit="doRegister(event)">
+        <input id="regName" placeholder="Student Full Name *" required />
+        <input id="regClass" placeholder="Class (e.g. Class 10) *" required />
+        <input id="regParent" placeholder="Parent / Guardian Name *" required />
+        <input id="regPhone" type="tel" placeholder="Parent Mobile Number *" required />
+        <input id="regInvite" placeholder="Unique Invitation Code *" required />
+        <button type="submit" class="pill-btn btn-royal">Complete Registration</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 4. MAIN APP (DASHBOARD / COURSES / TESTS / PROFILE) -->
+  <section id="scr-app" class="screen" style="padding-bottom:80px;">
+    <div id="view-home">
+      <div style="background:var(--navy); color:#fff; padding:20px 16px; border-radius:0 0 24px 24px;">
+        <div class="container" style="padding:0;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div><h2 id="dashHello" style="font-size:20px;">Hello, Student! 👋</h2><p style="font-size:12px; color:#CBD5E1;">Keep going, you're doing great!</p></div>
+            <div style="display:flex; gap:10px;">
+              <button onclick="toggleTheme()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 10px; border-radius:8px; cursor:pointer;">🌙</button>
+              <button onclick="logout()" style="background:rgba(255,255,255,0.15); border:none; color:#fff; padding:6px 10px; border-radius:8px; cursor:pointer; font-size:12px;">Logout</button>
+            </div>
+          </div>
+          <div style="background:linear-gradient(135deg,#1E3A8A,#2457D6); border-radius:16px; padding:16px; margin-top:16px; display:flex; justify-content:space-between; align-items:center;">
+            <div>
+              <div style="font-size:14px; font-weight:700;">🏆 You're in Top 5 this week!</div>
+              <button class="pill-btn btn-saffron" style="padding:6px 14px; font-size:12px; margin-top:8px;" onclick="switchAppTab('profile')">View Leaderboard →</button>
+            </div>
+            <div style="font-size:36px;">🥇</div>
+          </div>
         </div>
       </div>
-      <div class="header-actions">
-        <button class="icon-btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙</button>
-        <button id="installAppBtn" class="icon-btn btn-call" style="display:none;" onclick="installPWA()">📲 Install</button>
-        <a href="tel:8383964189" class="icon-btn btn-call">📞 Call</a>
-        <a href="https://wa.me/918920966881" target="_blank" class="icon-btn btn-wa">💬</a>
+
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 10px;">
+          <h3>Your Learning</h3>
+          <span style="color:var(--royal); font-size:12px; font-weight:700; cursor:pointer;" onclick="switchAppTab('courses')">View All →</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+          <div class="card" style="margin:0; cursor:pointer;" onclick="switchAppTab('courses')"><strong>▶️ My Courses</strong><div style="font-size:12px; color:var(--muted);">5 Enrolled</div></div>
+          <div class="card" style="margin:0; cursor:pointer;" onclick="switchAppTab('tests')"><strong>📝 Tests</strong><div style="font-size:12px; color:var(--muted);">12 Available</div></div>
+          <div class="card" style="margin:0; cursor:pointer;" onclick="switchAppTab('courses')"><strong>⬇️ Notes</strong><div style="font-size:12px; color:var(--muted);">Hindi & English</div></div>
+          <div class="card" style="margin:0;"><strong>📊 Attendance</strong><div style="font-size:12px; color:var(--success); font-weight:700;">95%</div></div>
+        </div>
+        <div class="card" style="background:var(--navy); color:#fff; display:flex; justify-content:space-between; align-items:center;">
+          <div><div style="font-size:11px; color:#CBD5E1;">Next Test</div><strong>Polity Mock Test – 01</strong></div>
+          <button class="pill-btn btn-saffron" style="padding:8px 14px; font-size:12px;" onclick="switchAppTab('tests')">Start Now →</button>
+        </div>
       </div>
     </div>
-  </header>
 
-  <main>
-    <!-- AUTH GATE (Shown when not logged in) -->
-    <section id="authGate" class="card">
-      <div class="card-title"><span>🔐 Student / Parent / Admin Login</span><span class="badge badge-gold">Registration Required</span></div>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Register or log in to access Courses, Books & Notes, Leaderboard, and AI Study Agent.</p>
-      <div class="grid-2">
-        <form onsubmit="loginUser(event)">
-          <h4 style="margin-bottom:8px;">Existing Student / Parent Login</h4>
-          <div class="form-group"><label>Student ID (e.g. SC-101) or Admin</label><input type="text" id="loginId" required placeholder="SC-101 or ADMIN" /></div>
-          <div class="form-group"><label>Registered Mobile Number</label><input type="tel" id="loginPhone" required placeholder="10-digit mobile" /></div>
-          <button type="submit" class="btn btn-primary">Login</button>
-        </form>
-        <form onsubmit="registerStudent(event)">
-          <h4 style="margin-bottom:8px;">New Student Registration (OTP Required)</h4>
-          <div class="form-group"><label>Student Name *</label><input type="text" id="regName" required /></div>
-          <div class="form-group"><label>Parent Name *</label><input type="text" id="regParent" required /></div>
-          <div class="form-group"><label>Mobile Number *</label><input type="tel" id="regPhone" required /></div>
-          <div style="display:flex; gap:8px; margin-bottom:10px;">
-            <input type="text" id="regOtp" placeholder="Enter OTP" />
-            <button type="button" class="btn btn-gold btn-sm" onclick="sendOtp()">Send OTP</button>
-          </div>
-          <button type="submit" class="btn btn-wa">Verify & Register</button>
-        </form>
-      </div>
-    </section>
-
-    <!-- PROTECTED APP CONTENT -->
-    <div id="protectedApp" style="display:none;">
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
-        <span id="welcomeUserText" style="font-size:13px; font-weight:700;"></span>
-        <button class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
-      </div>
-
-      <!-- TAB 1: HOME & LEADERBOARD -->
-      <section id="tab-home" class="tab-view active">
-        <div id="winnerBanner" class="card" style="border:2px solid var(--gold); background:rgba(217,119,6,0.1); display:none;">
-          <strong>🏆 Congratulations! You are this Month's #1 Leaderboard Winner!</strong>
-          <p style="font-size:13px; margin-top:4px;">Use Special Coupon <code style="font-weight:800;">WINNER-PRANGAT-100</code> in Courses to unlock 1 Prangat/Diploma or Adobe Course at ₹0!</p>
-        </div>
-
-        <div class="card">
-          <div class="card-title"><span>🏆 Monthly Performance Leaderboard</span><span class="badge badge-gold">Public Academic Rank</span></div>
-          <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Ranked by Attendance + Weekly Test Marks + Class Performance. Click any student to view academic stats (personal/parent details are private).</p>
-          <div id="leaderboardList"></div>
-          <div id="winnerPublicCard" style="display:none; margin-top:12px; padding:12px; border-radius:10px; background:rgba(148,163,184,0.12);"></div>
-        </div>
-      </section>
-
-      <!-- TAB 2: COURSES & COUPONS -->
-      <section id="tab-courses" class="tab-view">
-        <div class="card">
-          <div class="card-title"><span>🎓 Premium Courses & Diplomas</span><span class="badge badge-blue">Apply Special Coupon</span></div>
-          <div style="display:flex; gap:8px; margin-bottom:14px;">
-            <input type="text" id="courseCouponInput" placeholder="Enter Special Coupon Code (e.g. WINNER-PRANGAT-100)" />
-            <button class="btn btn-gold btn-sm" onclick="applyCoupon()">Apply</button>
-          </div>
-          <div id="coursesList" class="grid-2"></div>
-        </div>
-      </section>
-
-      <!-- TAB 3: BOOKS & NOTES STORE -->
-      <section id="tab-books" class="tab-view">
-        <div class="card">
-          <div class="card-title"><span>📚 Singh Classes Books & Published Notes</span><span class="badge badge-gold">Hindi & English</span></div>
-          <div id="booksList" class="grid-2"></div>
-        </div>
-      </section>
-
-      <!-- TAB 4: PARENT / ADMIN PANEL -->
-      <section id="tab-panel" class="tab-view">
-        <div id="parentOnlyView" class="card" style="display:none;">
-          <div class="card-title"><span>👨‍👩‍👧 My Ward's Private Report</span><span class="badge badge-green">Private</span></div>
-          <div id="myWardDetails"></div>
-        </div>
-
-        <div id="adminOnlyView" style="display:none;">
-          <div class="card">
-            <div class="card-title"><span>➕ Admin: Add Existing Student (No OTP)</span></div>
-            <form onsubmit="adminAddStudent(event)" class="grid-2">
-              <input type="text" id="admName" placeholder="Student Name" required />
-              <input type="text" id="admParent" placeholder="Parent Name" required />
-              <input type="tel" id="admPhone" placeholder="Mobile Number" required />
-              <button type="submit" class="btn btn-wa">Add & Send WhatsApp Login</button>
-            </form>
-          </div>
-          <div class="card">
-            <div class="card-title"><span>✅ Smart Attendance (All Present by Default — Mark Only Absent)</span></div>
-            <div id="adminAttendanceList"></div>
-          </div>
-        </div>
-      </section>
+    <div id="view-courses" class="container" style="display:none;">
+      <h2 style="margin-bottom:12px;">Our Courses</h2>
+      <div class="card"><strong>Class 6–10 • All Subjects</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">NCERT + Video Lectures + Notes</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Start Learning →</button></div>
+      <div class="card"><strong>Class 11–12 • Arts / Commerce / Science</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Complete CBSE Board Prep</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Start Learning →</button></div>
+      <div class="card"><strong>Polity Pro • NCERT + PYQs</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">By Aryan Bhaiya</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Start Learning →</button></div>
     </div>
-  </main>
 
-  <nav class="bottom-nav" id="bottomNav" style="display:none;">
-    <button class="nav-item active" onclick="switchTab('home', this)"><span>🏆</span>Leaderboard</button>
-    <button class="nav-item" onclick="switchTab('courses', this)"><span>🎓</span>Courses</button>
-    <button class="nav-item" onclick="switchTab('books', this)"><span>📚</span>Books</button>
-    <button class="nav-item" onclick="switchTab('panel', this)"><span>👤</span>My Panel</button>
-  </nav>
+    <div id="view-tests" class="container" style="display:none;">
+      <h2 style="margin-bottom:12px;">Online Test</h2>
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <strong>Polity Mock Test – 01</strong>
+          <span style="background:#DCFCE7; color:var(--success); padding:3px 10px; border-radius:999px; font-size:11px; font-weight:700;">CBSE 2026-27</span>
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; text-align:center; margin-bottom:14px;">
+          <div class="card" style="margin:0; padding:10px;"><strong>100</strong><div style="font-size:11px; color:var(--muted);">Questions</div></div>
+          <div class="card" style="margin:0; padding:10px;"><strong>60 Mins</strong><div style="font-size:11px; color:var(--muted);">Time</div></div>
+          <div class="card" style="margin:0; padding:10px;"><strong>50%</strong><div style="font-size:11px; color:var(--muted);">Passing</div></div>
+        </div>
+        <button class="pill-btn btn-royal" onclick="showToast('Test started! Good luck!')">Start Test →</button>
+      </div>
+    </div>
+
+    <div id="view-profile" class="container" style="display:none;">
+      <div class="card" style="text-align:center;">
+        <div style="width:64px; height:64px; border-radius:50%; background:var(--royal); color:#fff; display:grid; place-items:center; font-weight:800; font-size:22px; margin:0 auto 8px;">RS</div>
+        <h3 id="profName">Rahul Sharma</h3>
+        <p style="font-size:12px; color:var(--muted);">Class 10 • Batch 2026-27</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:8px;">🏆 Leaderboard</h3>
+        <div style="display:flex; justify-content:space-between; padding:6px 0;"><span>🥇 Tanmay Chhabra</span><strong>98%</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:6px 0;"><span>🥈 Md. Alfaiz Kazi</span><strong>96%</strong></div>
+        <div style="display:flex; justify-content:space-between; padding:6px 0;"><span>🥉 Rahul Sharma</span><strong>95%</strong></div>
+      </div>
+    </div>
+
+    <nav class="bnav">
+      <button id="nav-home" class="act" onclick="switchAppTab('home')"><span>🏠</span>Home</button>
+      <button id="nav-courses" onclick="switchAppTab('courses')"><span>📚</span>Courses</button>
+      <button id="nav-tests" onclick="switchAppTab('tests')"><span>📝</span>Tests</button>
+      <button id="nav-profile" onclick="switchAppTab('profile')"><span>👤</span>Profile</button>
+    </nav>
+  </section>
+
+  <!-- 5. VIDEO LECTURE SCREEN -->
+  <section id="scr-video" class="screen">
+    <div style="background:var(--navy); color:#fff; padding:14px 16px;">
+      <div class="container" style="padding:0;">
+        <button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; cursor:pointer; margin-bottom:10px;">← Polity – Chapter 1</button>
+        <iframe style="width:100%; aspect-ratio:16/9; border-radius:12px; border:none;" src="https://www.youtube.com/embed/5B9ykvQzNCQ" allowfullscreen></iframe>
+      </div>
+    </div>
+    <div class="container">
+      <div class="card">
+        <h3>Key Points:</h3>
+        <p style="font-size:13px; color:var(--muted); margin:8px 0 14px;">✓ Preamble<br>✓ Fundamental Rights<br>✓ Directive Principles</p>
+        <button class="pill-btn btn-royal" onclick="showToast('Downloading Notes PDF...')">Download Notes ↓</button>
+      </div>
+    </div>
+  </section>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    let students = JSON.parse(localStorage.getItem("sc_prod_students")) || [
-      { id: "SC-101", name: "Md. Alfaiz Gazi", parent: "Salim Gazi", phone: "9876543210", att: 96, testMarks: 94, classPerf: 92, statusToday: "Present" },
-      { id: "SC-102", name: "Priya Verma", parent: "Sunita Verma", phone: "9811223344", att: 92, testMarks: 90, classPerf: 89, statusToday: "Present" }
-    ];
-    const COURSES = [
-      { id: "c1", title: "PCSDT / Prangat Computer Diploma", price: 14999, unlocked: false },
-      { id: "c2", title: "Adobe Creative & AI Tools Certification", price: 9999, unlocked: false },
-      { id: "c3", title: "CBSE Class 6th–12th Complete Batch", price: 4999, unlocked: false }
-    ];
-    const BOOKS = [
-      { title: "Singh Classes NCERT History & Pol. Sci. Notes (Hindi + English)", price: 499 },
-      { title: "Singh Classes Geography & Economics Master Book", price: 599 },
-      { title: "GK & General Studies Question Bank (Class 6th–12th)", price: 399 }
-    ];
-    let currentUser = JSON.parse(localStorage.getItem("sc_current_user")) || null;
-    let demoOtp = null;
-    let couponApplied = false;
-
-    function save() { localStorage.setItem("sc_prod_students", JSON.stringify(students)); }
-    function showToast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3000); }
-    function toggleTheme() { const r = document.documentElement; const n = r.getAttribute("data-theme") === "dark" ? "light" : "dark"; r.setAttribute("data-theme", n); document.getElementById("themeBtn").textContent = n === "dark" ? "☀️" : "🌙"; }
-    function switchTab(id, el) { document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active")); document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active")); document.getElementById("tab-" + id).classList.add("active"); el.classList.add("active"); }
-
-    function sendOtp() { demoOtp = String(Math.floor(1000 + Math.random() * 9000)); showToast(`OTP: ${demoOtp}`); }
-    function registerStudent(e) {
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+    }
+    function showToast(m) {
+      const t = document.getElementById("toast");
+      t.textContent = m; t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3000);
+    }
+    function toggleTheme() {
+      const r = document.documentElement;
+      r.setAttribute("data-theme", r.getAttribute("data-theme") === "dark" ? "light" : "dark");
+    }
+    function toggleAuthTab(tab) {
+      document.getElementById("loginForm").style.display = tab === "login" ? "block" : "none";
+      document.getElementById("registerForm").style.display = tab === "register" ? "block" : "none";
+      document.getElementById("tabLoginBtn").style.background = tab === "login" ? "var(--royal)" : "transparent";
+      document.getElementById("tabLoginBtn").style.color = tab === "login" ? "#fff" : "var(--muted)";
+      document.getElementById("tabRegBtn").style.background = tab === "register" ? "var(--royal)" : "transparent";
+      document.getElementById("tabRegBtn").style.color = tab === "register" ? "#fff" : "var(--muted)";
+    }
+    function doLogin(e) {
       e.preventDefault();
-      if (!demoOtp || document.getElementById("regOtp").value.trim() !== demoOtp) { showToast("Invalid OTP!"); return; }
-      const id = "SC-" + (101 + students.length);
-      const st = { id, name: document.getElementById("regName").value.trim(), parent: document.getElementById("regParent").value.trim(), phone: document.getElementById("regPhone").value.trim(), att: 100, testMarks: 80, classPerf: 85, statusToday: "Present" };
-      students.push(st); save();
-      currentUser = { role: "student", ...st }; localStorage.setItem("sc_current_user", JSON.stringify(currentUser));
-      initApp();
+      const u = document.getElementById("loginUser").value.trim();
+      document.getElementById("dashHello").textContent = `Hello, ${u}! 👋`;
+      document.getElementById("profName").textContent = u;
+      showScreen("scr-app");
     }
-    function loginUser(e) {
+    function doRegister(e) {
       e.preventDefault();
-      const id = document.getElementById("loginId").value.trim().toUpperCase();
-      const ph = document.getElementById("loginPhone").value.trim();
-      if (id === "ADMIN") { currentUser = { role: "admin", name: "Aryan Bhaiya (Admin)" }; localStorage.setItem("sc_current_user", JSON.stringify(currentUser)); initApp(); return; }
-      const st = students.find(s => s.id === id && s.phone === ph);
-      if (!st) { showToast("Invalid Student ID or Mobile!"); return; }
-      currentUser = { role: "student", ...st }; localStorage.setItem("sc_current_user", JSON.stringify(currentUser)); initApp();
+      const n = document.getElementById("regName").value.trim();
+      document.getElementById("dashHello").textContent = `Hello, ${n}! 👋`;
+      document.getElementById("profName").textContent = n;
+      showScreen("scr-app");
+      showToast("Registration successful!");
     }
-    function logoutUser() { localStorage.removeItem("sc_current_user"); location.reload(); }
-
-    function initApp() {
-      if (!currentUser) return;
-      document.getElementById("authGate").style.display = "none";
-      document.getElementById("protectedApp").style.display = "block";
-      document.getElementById("bottomNav").style.display = "flex";
-      document.getElementById("welcomeUserText").textContent = `Logged in as: ${currentUser.name}`;
-      renderLeaderboard(); renderCourses(); renderBooks(); renderPanel();
+    function logout() { showScreen("scr-auth"); }
+    function switchAppTab(tab) {
+      ["home","courses","tests","profile"].forEach(t => {
+        document.getElementById("view-" + t).style.display = t === tab ? "block" : "none";
+        document.getElementById("nav-" + t).classList.toggle("act", t === tab);
+      });
     }
-
-    function renderLeaderboard() {
-      const ranked = [...students].sort((a, b) => (b.att + b.testMarks + b.classPerf) - (a.att + a.testMarks + a.classPerf));
-      if (currentUser.role === "student" && ranked[0].id === currentUser.id) document.getElementById("winnerBanner").style.display = "block";
-      document.getElementById("leaderboardList").innerHTML = ranked.map((s, idx) => `
-        <div class="lb-row ${idx===0?'lb-winner':''}" onclick="showPublicProfile('${s.id}')">
-          <div style="display:flex; align-items:center; gap:10px;">
-            <strong>#${idx+1}</strong>
-            <div class="avatar">${s.name[0]}</div>
-            <div><strong>${s.name}</strong> ${idx===0?'<span class="badge badge-gold">🏆 Winner</span>':''}<br><small style="color:var(--muted)">Score: ${s.att + s.testMarks + s.classPerf}/300</small></div>
-          </div>
-          <span class="badge badge-blue">View Stats</span>
-        </div>`).join("");
-    }
-    function showPublicProfile(id) {
-      const s = students.find(x => x.id === id);
-      const box = document.getElementById("winnerPublicCard");
-      box.style.display = "block";
-      box.innerHTML = `<strong>${s.name} — Academic Stats</strong><br>Attendance: ${s.att}% • Weekly Tests: ${s.testMarks}% • Class Performance: ${s.classPerf}%`;
-    }
-
-    function applyCoupon() {
-      const code = document.getElementById("courseCouponInput").value.trim().toUpperCase();
-      if (code === "WINNER-PRANGAT-100" || code === "SINGH100") { couponApplied = true; renderCourses(); showToast("🎉 Special Coupon Applied!"); }
-      else showToast("Invalid coupon code.");
-    }
-    function renderCourses() {
-      document.getElementById("coursesList").innerHTML = COURSES.map(c => `
-        <div class="card" style="margin-bottom:0;">
-          <h4>${c.title}</h4>
-          <p style="font-size:18px; font-weight:800; color:var(--gold); margin:6px 0;">${couponApplied ? '₹0 (Coupon Applied)' : '₹' + c.price.toLocaleString()}</p>
-          <button class="btn btn-primary btn-sm" onclick="showToast('Course enrolled!')">${couponApplied ? 'Unlock Now' : 'Enroll Now'}</button>
-        </div>`).join("");
-    }
-    function renderBooks() {
-      document.getElementById("booksList").innerHTML = BOOKS.map(b => `
-        <div class="card" style="margin-bottom:0;">
-          <h4>${b.title}</h4>
-          <p style="font-size:16px; font-weight:800; color:var(--gold); margin:6px 0;">₹${b.price}</p>
-          <a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/918920966881?text=${encodeURIComponent('I want to purchase: ' + b.title + ' (₹' + b.price + ')')}">🛒 Purchase via WhatsApp</a>
-        </div>`).join("");
-    }
-
-    function renderPanel() {
-      if (currentUser.role === "admin") {
-        document.getElementById("adminOnlyView").style.display = "block";
-        document.getElementById("adminAttendanceList").innerHTML = students.map((s, i) => `
-          <div class="lb-row">
-            <div><strong>${s.name}</strong> (${s.id})<br><small>Today: <span class="badge ${s.statusToday==='Present'?'badge-green':'badge-red'}">${s.statusToday}</span></small></div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-danger btn-sm" onclick="markAbsent(${i})">Mark Absent</button>
-              <a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/91${s.phone}?text=${encodeURIComponent('SINGH CLASSES Report for ' + s.name + ': Attendance ' + s.att + '%, Weekly Test ' + s.testMarks + '%, Today: ' + s.statusToday)}">WhatsApp Parent</a>
-            </div>
-          </div>`).join("");
-      } else {
-        document.getElementById("parentOnlyView").style.display = "block";
-        const s = students.find(x => x.id === currentUser.id);
-        document.getElementById("myWardDetails").innerHTML = `<strong>${s.name}</strong> (${s.id})<br>Parent: ${s.parent} • ${s.phone}<br>Today: <strong>${s.statusToday}</strong> • Attendance: <strong>${s.att}%</strong> • Weekly Test: <strong>${s.testMarks}%</strong>`;
-      }
-    }
-    function markAbsent(i) { students[i].statusToday = "Absent"; students[i].att = Math.max(0, students[i].att - 2); save(); renderPanel(); renderLeaderboard(); showToast(`Marked ${students[i].name} Absent.`); }
-    function adminAddStudent(e) {
-      e.preventDefault();
-      const id = "SC-" + (101 + students.length), name = document.getElementById("admName").value.trim(), phone = document.getElementById("admPhone").value.trim();
-      students.push({ id, name, parent: document.getElementById("admParent").value.trim(), phone, att: 100, testMarks: 85, classPerf: 85, statusToday: "Present" });
-      save(); renderPanel(); renderLeaderboard(); e.target.reset();
-      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent('Welcome to SINGH CLASSES! Username: ' + id + ' | Mobile: ' + phone + ' | App: https://singharyan0362-max.github.io/singh-classes-pwa/')}`, "_blank");
-    }
-    initApp();
+    setTimeout(() => {
+      if (document.getElementById("scr-splash").classList.contains("active")) showScreen("scr-onboard");
+    }, 3000);
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
   </script>
 </body>
 </html>
