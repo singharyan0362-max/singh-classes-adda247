@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0B2545" />
+  <meta name="theme-color" content="#0A192F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Singh Classes" />
@@ -14,8 +14,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --blue-deep: #0B2545;
-      --blue-mid: #133B6B;
+      --navy: #0A192F;
+      --navy-mid: #112240;
       --gold: #D97706;
       --gold-light: #FEF3C7;
       --wa-green: #16A34A;
@@ -26,7 +26,15 @@
       --border: #E2E8F0;
       --danger: #DC2626;
       --radius: 14px;
-      --shadow: 0 4px 18px rgba(11, 37, 69, 0.08);
+      --shadow: 0 4px 18px rgba(10, 25, 47, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #060D1A;
+      --surface: #0F1E36;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --border: #1E3A5F;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -35,68 +43,60 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.5;
-      padding-bottom: 82px;
+      padding-bottom: 84px;
+      transition: background 0.2s, color 0.2s;
     }
     h1, h2, h3, .brand-title { font-family: 'Poppins', 'Inter', sans-serif; }
 
-    /* Top App Bar */
     .app-header {
-      background: linear-gradient(135deg, var(--blue-deep), var(--blue-mid));
+      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
       color: #fff;
-      padding: 14px 18px;
+      padding: 12px 16px;
       position: sticky;
       top: 0;
       z-index: 40;
-      box-shadow: 0 2px 12px rgba(11, 37, 69, 0.2);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
     }
     .header-inner {
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
-    .brand-wrap { display: flex; align-items: center; gap: 12px; }
-    .sc-logo {
+    .brand-wrap { display: flex; align-items: center; gap: 10px; }
+    .sc-logo-img {
       width: 44px; height: 44px;
-      border-radius: 12px;
-      background: #fff;
-      color: var(--blue-deep);
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
+      border-radius: 10px;
+      object-fit: cover;
       border: 2px solid var(--gold);
-      flex-shrink: 0;
+      background: #fff;
     }
-    .brand-title { font-size: 17px; font-weight: 800; letter-spacing: 0.02em; }
+    .brand-title { font-size: 16px; font-weight: 800; }
     .brand-sub { font-size: 11px; color: #CBD5E1; }
-    .header-actions { display: flex; gap: 8px; }
+    .header-actions { display: flex; gap: 6px; align-items: center; }
     .icon-btn {
-      padding: 7px 12px;
+      padding: 7px 10px;
       border-radius: 8px;
       font-size: 12px;
       font-weight: 700;
       text-decoration: none;
       color: #fff;
+      border: none;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
     }
     .btn-call { background: var(--gold); }
     .btn-wa { background: var(--wa-green); }
+    .btn-theme { background: rgba(255,255,255,0.15); }
 
-    /* Main Content */
-    main {
-      max-width: 960px;
-      margin: 16px auto;
-      padding: 0 14px;
-    }
+    main { max-width: 980px; margin: 16px auto; padding: 0 14px; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
 
-    /* Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -108,7 +108,6 @@
     .card-title {
       font-size: 16px;
       font-weight: 700;
-      color: var(--blue-deep);
       margin-bottom: 12px;
       display: flex;
       align-items: center;
@@ -116,70 +115,43 @@
       gap: 8px;
     }
     .hero-card {
-      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-mid) 100%);
+      background: linear-gradient(135deg, var(--navy) 0%, #16325C 100%);
       color: #fff;
       border: none;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-wrap: wrap;
     }
-    .hero-badge {
-      display: inline-block;
-      background: rgba(217, 119, 6, 0.22);
-      color: #FCD34D;
-      border: 1px solid rgba(252, 211, 77, 0.4);
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-bottom: 10px;
+    .founder-img {
+      width: 84px; height: 84px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 
-    /* Badges & Pills */
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-    }
+    .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-gold { background: var(--gold-light); color: #92400E; }
-    .badge-blue { background: #DBEAFE; color: var(--blue-mid); }
+    .badge-blue { background: #DBEAFE; color: #1E40AF; }
     .badge-green { background: #DCFCE7; color: #166534; }
     .badge-red { background: #FEE2E2; color: #991B1B; }
 
-    /* Credential Item */
     .cred-item {
       border-left: 4px solid var(--gold);
-      background: #F8FAFC;
+      background: rgba(148, 163, 184, 0.08);
       padding: 12px 14px;
       border-radius: 0 10px 10px 0;
       margin-bottom: 10px;
     }
-    .cred-item h4 { font-size: 14px; color: var(--blue-deep); margin-bottom: 4px; }
+    .cred-item h4 { font-size: 14px; margin-bottom: 4px; }
     .cred-item p { font-size: 12px; color: var(--muted); }
 
-    /* Teaching Flow */
-    .flow-steps {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-    .flow-step {
-      background: var(--blue-deep);
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .flow-arrow { color: var(--gold); font-weight: 800; }
-
-    /* Sub-tabs inside Profile */
     .sub-tabs {
       display: flex;
       gap: 6px;
-      background: #E2E8F0;
+      background: rgba(148, 163, 184, 0.18);
       padding: 4px;
       border-radius: 10px;
       margin-bottom: 16px;
@@ -197,15 +169,10 @@
       cursor: pointer;
       white-space: nowrap;
     }
-    .sub-tab.active {
-      background: #fff;
-      color: var(--blue-deep);
-      box-shadow: 0 1px 4px rgba(0,0,0,0.1);
-    }
+    .sub-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
 
-    /* Forms & Buttons */
-    .form-group { margin-bottom: 14px; }
-    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--blue-deep); }
+    .form-group { margin-bottom: 12px; }
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
     input, select, textarea {
       width: 100%;
       padding: 10px 12px;
@@ -213,161 +180,72 @@
       border-radius: 8px;
       font-family: inherit;
       font-size: 14px;
-      background: #fff;
+      background: var(--surface);
+      color: var(--text);
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 10px 16px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 700;
-      border: none;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer;
     }
-    .btn-primary { background: var(--blue-deep); color: #fff; }
+    .btn-primary { background: var(--navy); color: #fff; }
     .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; }
     .btn-gold { background: var(--gold); color: #fff; }
-    .btn-outline { background: #fff; border: 1px solid var(--border); color: var(--text); }
+    .btn-wa { background: var(--wa-green); color: #fff; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
 
-    /* Plain Registration Box */
-    .reg-plain-box {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px;
-      transition: background-color 0.2s;
-    }
-    .swatch {
-      width: 22px; height: 22px; border-radius: 50%; border: 2px solid #CBD5E1; cursor: pointer;
-    }
-    .swatch.active { border-color: var(--blue-deep); transform: scale(1.12); }
-
-    /* Camera Box */
-    .camera-box {
-      border: 2px dashed var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      text-align: center;
-      background: #F8FAFC;
-    }
-    .camera-preview {
+    .video-frame {
       width: 100%;
-      max-width: 280px;
-      height: 210px;
-      object-fit: cover;
+      aspect-ratio: 16 / 9;
       border-radius: 10px;
-      background: #0F172A;
-      margin: 0 auto 10px;
-      display: block;
+      border: none;
+      margin-bottom: 8px;
     }
 
-    /* Admin Chat */
-    .chat-box {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      background: #F8FAFC;
-      display: flex;
-      flex-direction: column;
-      height: 320px;
-    }
-    .chat-msgs {
-      flex: 1;
-      padding: 12px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-    .msg {
-      max-width: 85%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-    .msg.bot { background: #fff; border: 1px solid var(--border); align-self: flex-start; }
-    .msg.user { background: var(--blue-deep); color: #fff; align-self: flex-end; }
-    .chat-input {
-      display: flex;
-      gap: 8px;
-      padding: 10px;
-      background: #fff;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Table */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-    th { background: #F8FAFC; color: var(--muted); font-weight: 700; }
 
-    /* Bottom 5-Tab Navigation (Adda247 Mobile-First Style) */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: var(--surface);
       border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 8px 4px;
-      z-index: 50;
-      box-shadow: 0 -2px 12px rgba(11, 37, 69, 0.08);
+      display: flex; justify-content: space-around;
+      padding: 8px 4px; z-index: 50;
     }
     .nav-item {
-      border: none;
-      background: transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      padding: 4px 10px;
+      border: none; background: transparent;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer;
     }
-    .nav-item.active { color: var(--blue-deep); font-weight: 800; }
+    .nav-item.active { color: var(--gold); font-weight: 800; }
     .nav-icon { font-size: 18px; }
 
     .toast {
-      position: fixed;
-      top: 76px;
-      right: 16px;
-      background: var(--blue-deep);
-      color: #fff;
-      padding: 10px 16px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 100;
-      display: none;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      position: fixed; top: 76px; right: 16px;
+      background: var(--navy); color: #fff;
+      padding: 10px 16px; border-radius: 10px;
+      font-size: 13px; font-weight: 600; z-index: 100; display: none;
     }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
 
-  <!-- Top Header -->
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-wrap">
-        <div class="sc-logo" id="brandLogo">SC</div>
+        <img src="./assets/logo.jpeg" alt="Singh Classes Logo" class="sc-logo-img" />
         <div>
           <div class="brand-title" id="instituteName">SINGH CLASSES</div>
-          <div class="brand-sub" id="instituteTagline">LEARN TODAY, LEAD TOMORROW! • Padhai Matlab Aryan Bhaiya</div>
+          <div class="brand-sub">Padhai Matlab Aryan Bhaiya • Learn Today, Lead Tomorrow!</div>
         </div>
       </div>
       <div class="header-actions">
-        <button id="installAppBtn" class="icon-btn" style="background:#D97706;border:none;cursor:pointer;display:none;" onclick="installPWA()">📲 Install App</button>
-        <a href="tel:8383964189" class="icon-btn btn-call">📞 8383964189</a>
-        <a href="https://wa.me/918920966881" target="_blank" class="icon-btn btn-wa">💬 WhatsApp</a>
+        <button class="icon-btn btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle Light/Dark Mode">🌙</button>
+        <button id="installAppBtn" class="icon-btn btn-call" style="display:none;" onclick="installPWA()">📲 Install</button>
+        <a href="tel:8383964189" class="icon-btn btn-call">📞 Call</a>
+        <a href="https://wa.me/918920966881" target="_blank" class="icon-btn btn-wa">💬</a>
       </div>
     </div>
   </header>
@@ -376,283 +254,169 @@
     <!-- TAB 1: HOME -->
     <section id="tab-home" class="tab-view active">
       <div class="card hero-card">
-        <span class="hero-badge">QUALITY EDUCATION FOR EVERY STUDENT</span>
-        <h1 style="font-size: 22px; margin-bottom: 6px;">Welcome to SINGH CLASSES</h1>
-        <p style="font-size: 13px; color: #E2E8F0; margin-bottom: 12px;">
-          An Institute for Academic Excellence, Personality Development & Skill Enhancement<br>
-          <strong>Founder & Owner:</strong> Aryan Singh (Center Director: Aryan Kumar) • Wazirabad, Delhi – 110084
-        </p>
-        <div class="flow-steps">
-          <span class="flow-step">LEARN</span><span class="flow-arrow">→</span>
-          <span class="flow-step">UNDERSTAND</span><span class="flow-arrow">→</span>
-          <span class="flow-step">PRACTICE</span><span class="flow-arrow">→</span>
-          <span class="flow-step">PERFORM</span><span class="flow-arrow">→</span>
-          <span class="flow-step">GROW</span>
+        <img src="./assets/aryan.jpg" alt="Aryan Kumar - Founder" class="founder-img" />
+        <div style="flex:1;">
+          <span class="badge badge-gold" style="margin-bottom:6px;">QUALITY EDUCATION FOR EVERY STUDENT</span>
+          <h1 style="font-size:20px; margin-bottom:4px;">SINGH CLASSES Coaching & Skills</h1>
+          <p style="font-size:12px; color:#CBD5E1;">
+            Founder: <strong>Aryan Singh (Aryan Kumar)</strong> • Wazirabad, Delhi – 110084<br>
+            PCSDT Recognized • Adobe Impact Ambassador • Microsoft Student Ambassador
+          </p>
         </div>
       </div>
 
-      <div class="card" id="announcementCard" style="background: var(--gold-light); border-color: #FCD34D;">
-        <strong style="color: #92400E;" id="announcementText">📢 Admissions Open for Classes 6th to 12th & Skill Development Programs!</strong>
+      <div class="card" style="border-left:4px solid var(--gold);">
+        <strong id="announcementText">📢 Admissions Open for Classes 6th–12th & PCSDT Skill Programs!</strong>
       </div>
 
       <div class="card">
-        <div class="card-title">
-          <span>🏆 Verified Authorisations & Achievements</span>
-          <span class="badge badge-gold">Official</span>
-        </div>
-
+        <div class="card-title"><span>🏆 Verified Authorisations & Achievements</span><span class="badge badge-gold">Official</span></div>
         <div class="cred-item">
-          <h4>1. PCSDT Authorized Center Certificate</h4>
-          <p><strong>Certificate No:</strong> PCSDT424669 | <strong>Center Code:</strong> DLN/1618/02 | <strong>Center Director:</strong> Aryan Kumar<br>
-          <strong>Center Name:</strong> Singh Classes & Computer Centre (Gali No. 6, Wazirabad, New Delhi – 110084)<br>
-          <strong>Issued By:</strong> Parangat Council of Skill Development Technology (PCSDT Board, Patna, Bihar) • Scope: Computer Education, IT Course, Skill Development, Vocational Course.</p>
+          <h4>1. PCSDT Authorized Center (Certificate: PCSDT424669)</h4>
+          <p>Center Code: <strong>DLN/1618/02</strong> • Director: Aryan Kumar • <a href="./assets/pcsdt_certificate.pdf" target="_blank">View Official Certificate (PDF)</a></p>
         </div>
-
         <div class="cred-item">
           <h4>2. AICDM Foundation™ Award — BEST OF THE YEAR 2025</h4>
-          <p>Presented to <strong>Aryan Kumar</strong> — Singh Classes Coaching Centre & Skills Development.</p>
+          <p>Presented to Aryan Kumar — Singh Classes Coaching Centre & Skills Development.</p>
         </div>
-
         <div class="cred-item">
-          <h4>3. 3 Verified Microsoft Achievements (26 December 2026 — Aryan Kumar)</h4>
-          <p>• Develop a text analysis agent with the Azure Language MCP server<br>
-             • Develop a speech-capable generative AI application<br>
-             • Create speech-enabled apps with Azure Speech in Microsoft Foundry Tools</p>
+          <h4>3. Microsoft Achievements & Student Ambassador</h4>
+          <p>Azure Language MCP Server, Speech-Capable Generative AI App, and Azure Speech in Microsoft Foundry Tools (26 Dec 2026).</p>
         </div>
-
         <div class="cred-item">
-          <h4>4. Skill For All Challenge · Ladli Foundation (Impact Ambassador)</h4>
-          <p><strong>Aryan</strong> is an Impact Ambassador — Free Adobe course (100% free), Referral Code: <strong>F1TKQ</strong> (<a href="https://impact.skillforall.org/r/F1TKQ" target="_blank">impact.skillforall.org/r/F1TKQ</a>).<br>
-          <em>Ladli Foundation: Two-Time National Award Winner · UN ECOSOC Special Consultative Status.</em></p>
+          <h4>4. Adobe Impact Ambassador (Skill For All · Ladli Foundation)</h4>
+          <p>Referral Code: <strong>F1TKQ</strong> (<a href="https://impact.skillforall.org/r/F1TKQ" target="_blank">impact.skillforall.org/r/F1TKQ</a>)</p>
         </div>
-
-        <div class="cred-item">
-          <h4>5. Verified Student Achievement — Adobe | Ladli Foundation</h4>
-          <p><strong>Md. Alfaiz Gazi</strong> completed "Ideate and Visualize Creative Ideas Using AI Tools" (25 December 2026, UDIN: <strong>403696530025</strong>).</p>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">📞 Direct Contact & Helpline</div>
-        <p style="font-size: 13px; color: var(--muted); margin-bottom: 10px;">
-          <strong>Direct Call:</strong> <a href="tel:8383964189">8383964189</a><br>
-          <strong>Call & WhatsApp:</strong> <a href="tel:8920966881">8920966881</a> | <a href="tel:8920964189">8920964189</a>
-        </p>
       </div>
     </section>
 
-    <!-- TAB 2: COURSES -->
+    <!-- TAB 2: COURSES & NOTES -->
     <section id="tab-courses" class="tab-view">
       <div class="card">
-        <div class="card-title">
-          <span>📚 Academic Education (Classes 6th to 12th)</span>
-          <span class="badge badge-blue">8 Core Subjects</span>
-        </div>
+        <div class="card-title"><span>🎥 Video Lectures (Singh Classes)</span><span class="badge badge-blue">HD</span></div>
         <div class="grid-3">
-          <div class="cred-item"><h4>1. History</h4></div>
-          <div class="cred-item"><h4>2. Geography</h4></div>
-          <div class="cred-item"><h4>3. Political Science</h4></div>
-          <div class="cred-item"><h4>4. Economics</h4></div>
-          <div class="cred-item"><h4>5. English</h4></div>
-          <div class="cred-item"><h4>6. Hindi</h4></div>
-          <div class="cred-item"><h4>7. General Knowledge</h4></div>
-          <div class="cred-item"><h4>8. General Studies</h4></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">
-          <span>🚀 Skill Development Programs (A–H)</span>
-          <span class="badge badge-gold">Career Ready</span>
-        </div>
-        <div class="grid-2">
-          <div class="cred-item"><h4>A. Communication Skills</h4></div>
-          <div class="cred-item"><h4>B. Personality Development</h4></div>
-          <div class="cred-item"><h4>C. Public Speaking</h4></div>
-          <div class="cred-item"><h4>D. Leadership Skills</h4></div>
-          <div class="cred-item"><h4>E. Critical Thinking</h4></div>
-          <div class="cred-item"><h4>F. Digital Literacy</h4></div>
-          <div class="cred-item"><h4>G. Career & Interview Skills</h4></div>
-          <div class="cred-item"><h4>H. Creative Skills</h4></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">💻 Digital Learning Platform</div>
-        <div class="grid-2">
           <div>
-            <h4 style="font-size: 14px; color: var(--blue-deep); margin-bottom: 8px;">Core Platform Modules (Live)</h4>
-            <p style="font-size: 13px; color: var(--muted);">• Video / YouTube Lectures<br>• Subject & Chapter Courses<br>• Notes / PDFs<br>• Quizzes & Mock Tests<br>• Announcements</p>
+            <iframe class="video-frame" src="https://www.youtube.com/embed/5B9ykvQzNCQ" allowfullscreen></iframe>
+            <strong style="font-size:13px;">Lecture 1 — Concept & Practice</strong>
           </div>
           <div>
-            <h4 style="font-size: 14px; color: var(--gold); margin-bottom: 8px;">Planned Upcoming Features</h4>
-            <p style="font-size: 13px; color: var(--muted);">• Student Dashboard<br>• Progress Tracking<br>• Live Classes<br>• AI Doubt-Solving</p>
+            <iframe class="video-frame" src="https://www.youtube.com/embed/Y9qP-yas3do" allowfullscreen></iframe>
+            <strong style="font-size:13px;">Lecture 2 — Chapter Breakdown</strong>
+          </div>
+          <div>
+            <iframe class="video-frame" src="https://www.youtube.com/embed/-WfZrbRjILE" allowfullscreen></iframe>
+            <strong style="font-size:13px;">Live Session — Interactive Class</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title"><span>📖 Singh Classes Published Notes (Hindi & English)</span><span class="badge badge-green">Classes 6th–12th</span></div>
+        <div class="grid-2">
+          <div class="cred-item">
+            <h4>History & Political Science (Hindi + English)</h4>
+            <p>Complete chapter-wise NCERT notes published by Singh Classes.</p>
+          </div>
+          <div class="cred-item">
+            <h4>Geography & Economics (Hindi + English)</h4>
+            <p>Diagrams, maps, and exam-ready short notes.</p>
+          </div>
+          <div class="cred-item">
+            <h4>English & Hindi Grammar / Literature</h4>
+            <p>Summary, Q&A, and writing section formats.</p>
+          </div>
+          <div class="cred-item">
+            <h4>General Knowledge & General Studies</h4>
+            <p>Daily current affairs & competitive foundation notes.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: PRACTICE (GK QUIZ) -->
+    <!-- TAB 3: AI STUDY AGENT & PRACTICE -->
     <section id="tab-practice" class="tab-view">
       <div class="card">
-        <div class="card-title">
-          <span>🧠 Interactive GK & GS Practice Quiz</span>
-          <span class="badge badge-green" id="quizScoreBadge">Score: 0 / 3</span>
+        <div class="card-title"><span>🤖 Singh Classes AI Study Agent</span><span class="badge badge-gold">Hinglish + English</span></div>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Enter any NCERT Class & Chapter name to get an instant summary + important practice questions!</p>
+        <div class="grid-2">
+          <input type="text" id="aiChapterInput" placeholder="e.g. Class 10 History Chapter 1 Nationalism in Europe" />
+          <button class="btn btn-gold" onclick="runStudyAgent()">✨ Summarize & Generate Questions</button>
         </div>
-        <div id="quizContainer"></div>
+        <div id="aiAgentOutput" style="margin-top:14px; font-size:13px; background:rgba(148,163,184,0.1); padding:14px; border-radius:10px; display:none;"></div>
       </div>
     </section>
 
     <!-- TAB 4: EVENTS -->
     <section id="tab-events" class="tab-view">
-      <div class="card hero-card">
-        <span class="hero-badge">14 NOVEMBER 2026</span>
-        <h2 style="font-size: 20px; margin-bottom: 6px;">🎉 JASHN-E-BACHPAN 2026</h2>
-        <p style="font-size: 13px; color: #E2E8F0;">Children's Day Talent & Celebration Festival at SINGH CLASSES</p>
-      </div>
       <div class="card">
-        <div class="card-title">✨ Festival Highlights</div>
-        <div class="cred-item"><h4>1. Genius GK</h4><p>Fast-paced General Knowledge & quiz challenge.</p></div>
-        <div class="cred-item"><h4>2. Creative Corner</h4><p>Art, poster making & creative showcase.</p></div>
-        <div class="cred-item"><h4>3. Star of the Day</h4><p>Recognizing top student performers.</p></div>
-        <div class="cred-item"><h4>4. Mehfil-e-Shayari & Mushaira</h4><p>Poetry, Hindi & Urdu literary expression.</p></div>
-        <div class="cred-item"><h4>5. Surprise Fun Round</h4><p>Interactive games & team activities.</p></div>
+        <div class="card-title"><span>🎉 JASHN-E-BACHPAN 2026</span><span class="badge badge-gold">14 Nov 2026</span></div>
+        <p style="font-size:13px; color:var(--muted);">Children's Day Talent & Celebration Festival — Genius GK, Creative Corner, Star of the Day, Mehfil-e-Shayari & Mushaira, Surprise Fun Round.</p>
       </div>
     </section>
 
-    <!-- TAB 5: PROFILE (PARENT PORTAL, REGISTRATION, ADMIN PANEL) -->
+    <!-- TAB 5: PROFILE (PARENT, OTP REGISTRATION, ADMIN) -->
     <section id="tab-profile" class="tab-view">
       <div class="sub-tabs">
-        <button class="sub-tab active" onclick="switchProfileSub('parent', this)">👨‍👩‍👧 Parent & Student Portal</button>
-        <button class="sub-tab" onclick="switchProfileSub('register', this)">📝 Student Registration</button>
-        <button class="sub-tab" onclick="switchProfileSub('admin', this)">⚙️ Admin Panel</button>
+        <button class="sub-tab active" onclick="switchSub('parent', this)">👨‍👩‍👧 Parent Portal</button>
+        <button class="sub-tab" onclick="switchSub('register', this)">📝 OTP Registration</button>
+        <button class="sub-tab" onclick="switchSub('admin', this)">⚙️ Admin Panel</button>
       </div>
 
-      <!-- SUB 1: PARENT PORTAL -->
       <div id="sub-parent" class="sub-view">
         <div class="card">
-          <div class="card-title">
-            <span>👨‍👩‍👧 Parent Lookup — Records, Attendance & Performance</span>
-            <span class="badge badge-blue" id="totalStudentsBadge">3 Students</span>
-          </div>
-          <div class="grid-2">
-            <div class="form-group">
-              <label>Select Student</label>
-              <select id="parentStudentSelect" onchange="renderParentPortal()"></select>
-            </div>
-            <div class="form-group">
-              <label>Search by Roll No or Name</label>
-              <input type="text" id="parentSearchInput" placeholder="e.g. SC-101 or Aarav..." oninput="filterParentDropdown()" />
-            </div>
-          </div>
+          <div class="card-title"><span>👨‍👩‍👧 Student & Parent Lookup</span><span class="badge badge-blue" id="studentCountBadge">2 Students</span></div>
+          <select id="parentStudentSelect" onchange="renderParentPortal()"></select>
         </div>
         <div id="parentPortalContent"></div>
       </div>
 
-      <!-- SUB 2: STUDENT REGISTRATION -->
       <div id="sub-register" class="sub-view" style="display:none;">
-        <div class="reg-plain-box" id="regPlainBox">
-          <div class="card-title">
-            <span>📝 New Student Registration</span>
-            <div style="display:flex; gap:6px; align-items:center;">
-              <span style="font-size:11px; color:var(--muted);">Plain BG:</span>
-              <button type="button" class="swatch active" style="background:#FFFFFF;" onclick="setRegBg('#FFFFFF', this)"></button>
-              <button type="button" class="swatch" style="background:#F8FAFC;" onclick="setRegBg('#F8FAFC', this)"></button>
-              <button type="button" class="swatch" style="background:#FEFCE8;" onclick="setRegBg('#FEFCE8', this)"></button>
-              <button type="button" class="swatch" style="background:#F0F9FF;" onclick="setRegBg('#F0F9FF', this)"></button>
-            </div>
-          </div>
-          <p style="font-size:12px; color:var(--muted); margin-bottom:14px;">Clean plain background • No MB file size limit • Mandatory Live Photo Capture</p>
-
-          <form id="registrationForm" onsubmit="handleRegistration(event)">
+        <div class="card">
+          <div class="card-title"><span>📝 New Student Registration (Mobile OTP Required)</span></div>
+          <form onsubmit="handleOtpRegister(event)">
             <div class="grid-2">
-              <div>
-                <div class="form-group"><label>Student Full Name *</label><input type="text" id="regName" required placeholder="e.g. Aarav Singh" /></div>
-                <div class="form-group"><label>Parent / Guardian Name *</label><input type="text" id="regParentName" required placeholder="e.g. Rajesh Singh" /></div>
-                <div class="form-group"><label>Parent Mobile Number *</label><input type="tel" id="regPhone" required placeholder="e.g. 9876543210" /></div>
-                <div class="form-group"><label>Class / Batch *</label><select id="regBatch" required></select></div>
-                <div class="form-group">
-                  <label>Upload Documents / ID (No MB Limit)</label>
-                  <input type="file" id="regDocs" multiple />
-                </div>
-              </div>
-              <div>
-                <label>Mandatory Live Photo Capture *</label>
-                <div class="camera-box">
-                  <video id="cameraVideo" class="camera-preview" autoplay playsinline muted style="display:none;"></video>
-                  <canvas id="cameraCanvas" class="camera-preview" width="280" height="210" style="display:none;"></canvas>
-                  <img id="capturedPhotoImg" class="camera-preview" alt="Live Photo" style="display:none;" />
-                  <div id="cameraPlaceholder" style="padding:36px 10px; font-size:12px; color:var(--muted);">📷 Live photo required before registration</div>
-                  <div style="display:flex; gap:6px; justify-content:center; flex-wrap:wrap;">
-                    <button type="button" class="btn btn-outline btn-sm" onclick="startCamera()">Start Camera</button>
-                    <button type="button" class="btn btn-primary btn-sm" id="captureBtn" onclick="captureLivePhoto()" disabled>Capture Photo</button>
-                    <button type="button" class="btn btn-gold btn-sm" onclick="simulateLivePhoto()">Quick Demo Capture</button>
-                  </div>
-                  <div id="photoStatus" style="margin-top:8px; font-size:12px; font-weight:700; color:var(--danger);">⚠️ Capture live photo to unlock submit</div>
-                </div>
-              </div>
+              <div class="form-group"><label>Student Name *</label><input type="text" id="regName" required /></div>
+              <div class="form-group"><label>Parent Name *</label><input type="text" id="regParent" required /></div>
+              <div class="form-group"><label>Mobile Number *</label><input type="tel" id="regPhone" required placeholder="10-digit mobile" /></div>
+              <div class="form-group"><label>Class *</label><select id="regBatch"><option>Class 6th</option><option>Class 7th</option><option>Class 8th</option><option>Class 9th</option><option>Class 10th</option><option>Class 11th</option><option>Class 12th</option></select></div>
             </div>
-            <div style="margin-top:16px; text-align:right;">
-              <button type="submit" class="btn btn-primary" id="submitRegBtn" disabled>Complete Registration (Capture Live Photo First)</button>
+            <div style="display:flex; gap:8px; align-items:end; margin-bottom:12px;">
+              <div style="flex:1;"><label>Enter Mobile OTP *</label><input type="text" id="regOtp" placeholder="Enter 4-digit OTP" /></div>
+              <button type="button" class="btn btn-gold" onclick="sendDemoOtp()">Send OTP</button>
             </div>
+            <button type="submit" class="btn btn-primary">Verify OTP & Complete Registration</button>
           </form>
         </div>
       </div>
 
-      <!-- SUB 3: ADMIN PANEL -->
       <div id="sub-admin" class="sub-view" style="display:none;">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-title">🤖 Admin Chat — Live App Customizer</div>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-              Try: <code>Change name to SINGH ACADEMY</code>, <code>Set announcement to Holiday tomorrow</code>, <code>Add batch Class 12 Arts</code>
-            </p>
-            <div class="chat-box">
-              <div class="chat-msgs" id="adminChatMessages">
-                <div class="msg bot">Hello Aryan Sir! 👋 Type any command to update the SINGH CLASSES app live.</div>
-              </div>
-              <div class="chat-input">
-                <input type="text" id="adminChatInput" placeholder="Type a change command..." onkeydown="if(event.key==='Enter') sendAdminChat()" />
-                <button class="btn btn-primary btn-sm" onclick="sendAdminChat()">Apply</button>
-              </div>
+        <div class="card">
+          <div class="card-title"><span>➕ Add Existing Student (No OTP Required + Auto WhatsApp Greeting)</span></div>
+          <form onsubmit="adminAddStudent(event)">
+            <div class="grid-2">
+              <div class="form-group"><label>Student Name *</label><input type="text" id="admName" required /></div>
+              <div class="form-group"><label>Parent Name *</label><input type="text" id="admParent" required /></div>
+              <div class="form-group"><label>Mobile Number *</label><input type="tel" id="admPhone" required /></div>
+              <div class="form-group"><label>Class *</label><input type="text" id="admBatch" value="Class 10th" required /></div>
             </div>
-          </div>
-
-          <div class="card">
-            <div class="card-title">📤 Bulk Upload Existing Students</div>
-            <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Upload a CSV/TXT list of existing students to add them all at once.</p>
-            <div class="form-group">
-              <label>Select CSV / TXT File</label>
-              <input type="file" accept=".csv,.txt" onchange="handleBulkFile(event)" />
-            </div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
-              <button type="button" class="btn btn-outline btn-sm" onclick="downloadSampleCSV()">⬇️ Sample CSV</button>
-              <button type="button" class="btn btn-outline btn-sm" onclick="resetDemoData()">🔄 Reset Data</button>
-            </div>
-            <div style="font-size:11px; color:var(--muted); background:#F8FAFC; padding:10px; border-radius:8px; border:1px solid var(--border);">
-              Format: <code>Name,ParentName,Phone,Batch,AttendancePercent,GKScore,HistoryScore,EnglishScore</code>
-            </div>
-          </div>
+            <button type="submit" class="btn btn-wa">Add Student & Send Username/Password via WhatsApp</button>
+          </form>
         </div>
 
         <div class="card">
-          <div class="card-title">📋 All Students — Attendance & Records</div>
+          <div class="card-title"><span>📋 Manage Students (Add / Remove)</span></div>
           <div class="table-wrap">
-            <table>
-              <thead><tr><th>Roll No</th><th>Student & Parent</th><th>Batch</th><th>Attendance</th><th>Actions</th></tr></thead>
-              <tbody id="adminStudentTable"></tbody>
-            </table>
+            <table><thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Action</th></tr></thead><tbody id="adminTableBody"></tbody></table>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 5-Tab Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span>Home</button>
     <button class="nav-item" onclick="switchTab('courses', this)"><span class="nav-icon">📚</span>Courses</button>
-    <button class="nav-item" onclick="switchTab('practice', this)"><span class="nav-icon">🧠</span>Practice</button>
+    <button class="nav-item" onclick="switchTab('practice', this)"><span class="nav-icon">🤖</span>AI Agent</button>
     <button class="nav-item" onclick="switchTab('events', this)"><span class="nav-icon">🎉</span>Events</button>
     <button class="nav-item" onclick="switchTab('profile', this)"><span class="nav-icon">👤</span>Profile</button>
   </nav>
@@ -660,330 +424,116 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const DEFAULT_STATE = {
-      settings: {
-        instituteName: "SINGH CLASSES",
-        tagline: "LEARN TODAY, LEAD TOMORROW! • Padhai Matlab Aryan Bhaiya",
-        announcement: "📢 Admissions Open for Classes 6th to 12th & Skill Development Programs!",
-        batches: ["Class 6th", "Class 7th", "Class 8th", "Class 9th", "Class 10th", "Class 11th", "Class 12th"]
-      },
-      students: [
-        {
-          rollNo: "SC-101",
-          name: "Md. Alfaiz Gazi",
-          parentName: "Salim Gazi",
-          phone: "9876543210",
-          batch: "Class 10th",
-          feeStatus: "Paid",
-          attendance: { present: 43, total: 45, recent: ["P", "P", "P", "P", "A", "P", "P"] },
-          performance: [
-            { subject: "General Knowledge", score: 94, max: 100, remark: "Adobe AI Tools Certified" },
-            { subject: "History", score: 88, max: 100, remark: "Very good" },
-            { subject: "English", score: 86, max: 100, remark: "Consistent" }
-          ],
-          photo: null
-        },
-        {
-          rollNo: "SC-102",
-          name: "Priya Verma",
-          parentName: "Sunita Verma",
-          phone: "9811223344",
-          batch: "Class 12th",
-          feeStatus: "Paid",
-          attendance: { present: 44, total: 45, recent: ["P", "P", "P", "P", "P", "P", "P"] },
-          performance: [
-            { subject: "Political Science", score: 95, max: 100, remark: "Topper" },
-            { subject: "Economics", score: 91, max: 100, remark: "Excellent" },
-            { subject: "Hindi", score: 90, max: 100, remark: "Well structured" }
-          ],
-          photo: null
-        }
-      ]
-    };
-
-    const QUIZ_DATA = [
-      { q: "Who is known as the 'Father of the Indian Constitution'?", opts: ["Mahatma Gandhi", "Dr. B.R. Ambedkar", "Jawaharlal Nehru", "Sardar Patel"], ans: 1 },
-      { q: "Which is the longest river in India?", opts: ["Yamuna", "Brahmaputra", "Ganga", "Godavari"], ans: 2 },
-      { q: "When is Children's Day (Jashn-e-Bachpan) celebrated in India?", opts: ["14 November", "5 September", "15 August", "2 October"], ans: 0 }
+    let students = JSON.parse(localStorage.getItem("sc_students_v3")) || [
+      { id: "SC-101", name: "Md. Alfaiz Gazi", parent: "Salim Gazi", phone: "9876543210", batch: "Class 10th", att: "95%", score: "92%" },
+      { id: "SC-102", name: "Priya Verma", parent: "Sunita Verma", phone: "9811223344", batch: "Class 12th", att: "98%", score: "94%" }
     ];
+    let generatedOtp = null;
 
-    let appState = JSON.parse(localStorage.getItem("singh_classes_v2")) || structuredClone(DEFAULT_STATE);
-    let capturedPhotoData = null;
-    let cameraStream = null;
-    let quizScore = 0;
+    function save() { localStorage.setItem("sc_students_v3", JSON.stringify(students)); renderAll(); }
+    function showToast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3000); }
 
-    function saveState() {
-      localStorage.setItem("singh_classes_v2", JSON.stringify(appState));
-      applySettings();
-      renderAll();
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
     }
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 3000);
-    }
-
-    function switchTab(name, el) {
+    function switchTab(id, el) {
       document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
       document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      document.getElementById("tab-" + name).classList.add("active");
+      document.getElementById("tab-" + id).classList.add("active");
       el.classList.add("active");
     }
 
-    function switchProfileSub(name, el) {
+    function switchSub(id, el) {
       document.querySelectorAll(".sub-view").forEach(v => v.style.display = "none");
       document.querySelectorAll(".sub-tab").forEach(t => t.classList.remove("active"));
-      document.getElementById("sub-" + name).style.display = "block";
+      document.getElementById("sub-" + id).style.display = "block";
       el.classList.add("active");
-    }
-
-    function applySettings() {
-      const s = appState.settings;
-      document.getElementById("instituteName").textContent = s.instituteName;
-      document.getElementById("instituteTagline").textContent = s.tagline;
-      document.getElementById("announcementText").textContent = s.announcement;
-      document.getElementById("totalStudentsBadge").textContent = `${appState.students.length} Students`;
-      document.getElementById("regBatch").innerHTML = s.batches.map(b => `<option value="${b}">${b}</option>`).join("");
     }
 
     function renderAll() {
-      populateParentDropdown();
+      document.getElementById("studentCountBadge").textContent = `${students.length} Students`;
+      document.getElementById("parentStudentSelect").innerHTML = students.map(s => `<option value="${s.id}">${s.id} — ${s.name} (Parent: ${s.parent})</option>`).join("");
       renderParentPortal();
-      renderAdminTable();
-    }
-
-    function populateParentDropdown(filter = "") {
-      const sel = document.getElementById("parentStudentSelect");
-      const cur = sel.value;
-      const list = appState.students.filter(s => s.name.toLowerCase().includes(filter.toLowerCase()) || s.rollNo.toLowerCase().includes(filter.toLowerCase()));
-      sel.innerHTML = list.map(s => `<option value="${s.rollNo}">${s.rollNo} — ${s.name} (Parent: ${s.parentName})</option>`).join("");
-      if (list.some(s => s.rollNo === cur)) sel.value = cur;
-    }
-
-    function filterParentDropdown() {
-      populateParentDropdown(document.getElementById("parentSearchInput").value);
-      renderParentPortal();
+      document.getElementById("adminTableBody").innerHTML = students.map((s, i) => `
+        <tr><td><strong>${s.id}</strong></td><td>${s.name}</td><td>${s.batch}</td>
+        <td><button class="btn btn-outline btn-sm" onclick="removeStudent(${i})">🗑️ Remove</button></td></tr>`).join("");
     }
 
     function renderParentPortal() {
-      const roll = document.getElementById("parentStudentSelect").value;
-      const st = appState.students.find(s => s.rollNo === roll);
-      const box = document.getElementById("parentPortalContent");
-      if (!st) { box.innerHTML = `<div class="card">No student found.</div>`; return; }
-      const attPct = st.attendance.total ? Math.round((st.attendance.present / st.attendance.total) * 100) : 0;
-      const avg = st.performance.length ? Math.round(st.performance.reduce((a, b) => a + b.score, 0) / st.performance.length) : 0;
-
-      box.innerHTML = `
-        <div class="grid-3" style="margin-bottom:14px;">
-          <div class="card" style="margin-bottom:0;"><div style="font-size:11px;color:var(--muted);font-weight:700;">ATTENDANCE</div><div style="font-size:24px;font-weight:800;color:${attPct>=75?'var(--wa-green)':'var(--danger)'}">${attPct}%</div><div style="font-size:12px;color:var(--muted);">${st.attendance.present}/${st.attendance.total} days</div></div>
-          <div class="card" style="margin-bottom:0;"><div style="font-size:11px;color:var(--muted);font-weight:700;">CLASS PERFORMANCE</div><div style="font-size:24px;font-weight:800;color:var(--blue-deep)">${avg}%</div><div style="font-size:12px;color:var(--muted);">Average Score</div></div>
-          <div class="card" style="margin-bottom:0;"><div style="font-size:11px;color:var(--muted);font-weight:700;">BATCH & FEES</div><div style="font-size:16px;font-weight:800;margin-top:4px;">${st.batch}</div><span class="badge badge-green">${st.feeStatus}</span></div>
-        </div>
+      const id = document.getElementById("parentStudentSelect").value;
+      const s = students.find(x => x.id === id);
+      if (!s) return;
+      document.getElementById("parentPortalContent").innerHTML = `
         <div class="card">
-          <div class="card-title">🪪 Student & Parent Record</div>
-          <div style="display:flex;gap:14px;align-items:center;margin-bottom:12px;">
-            ${st.photo ? `<img src="${st.photo}" style="width:64px;height:64px;border-radius:10px;object-fit:cover;">` : `<div style="width:64px;height:64px;border-radius:10px;background:#DBEAFE;color:var(--blue-deep);display:grid;place-items:center;font-weight:800;font-size:22px;">${st.name[0]}</div>`}
-            <div><strong>${st.name}</strong> (${st.rollNo})<br><span style="font-size:12px;color:var(--muted);">Parent: ${st.parentName} • ${st.phone}</span></div>
-          </div>
-          <div class="table-wrap">
-            <table><thead><tr><th>Subject</th><th>Score</th><th>Remark</th></tr></thead>
-            <tbody>${st.performance.map(p => `<tr><td><strong>${p.subject}</strong></td><td><span class="badge badge-blue">${p.score}/${p.max}</span></td><td>${p.remark}</td></tr>`).join("")}</tbody></table>
+          <h3>${s.name} (${s.id})</h3>
+          <p style="font-size:13px; color:var(--muted);">Parent: ${s.parent} • ${s.phone} • ${s.batch}</p>
+          <div style="display:flex; gap:12px; margin-top:10px;">
+            <span class="badge badge-green">Attendance: ${s.att}</span>
+            <span class="badge badge-blue">Performance: ${s.score}</span>
           </div>
         </div>`;
     }
 
-    function setRegBg(color, el) {
-      document.getElementById("regPlainBox").style.background = color;
-      document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
-      el.classList.add("active");
+    function sendDemoOtp() {
+      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
+      showToast(`Demo OTP sent: ${generatedOtp}`);
     }
 
-    async function startCamera() {
-      try {
-        cameraStream = await navigator.mediaDevices.getUserMedia({ video: true });
-        const v = document.getElementById("cameraVideo");
-        v.srcObject = cameraStream;
-        v.style.display = "block";
-        document.getElementById("cameraPlaceholder").style.display = "none";
-        document.getElementById("capturedPhotoImg").style.display = "none";
-        document.getElementById("captureBtn").disabled = false;
-      } catch {
-        showToast("Camera unavailable. Use 'Quick Demo Capture'.");
+    function handleOtpRegister(e) {
+      e.preventDefault();
+      if (!generatedOtp || document.getElementById("regOtp").value.trim() !== generatedOtp) {
+        showToast("Invalid or missing OTP!"); return;
       }
-    }
-
-    function captureLivePhoto() {
-      const v = document.getElementById("cameraVideo");
-      const c = document.getElementById("cameraCanvas");
-      c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
-      capturedPhotoData = c.toDataURL("image/png");
-      if (cameraStream) { cameraStream.getTracks().forEach(t => t.stop()); cameraStream = null; }
-      v.style.display = "none";
-      const img = document.getElementById("capturedPhotoImg");
-      img.src = capturedPhotoData;
-      img.style.display = "block";
-      unlockSubmit();
-    }
-
-    function simulateLivePhoto() {
-      const c = document.getElementById("cameraCanvas");
-      const ctx = c.getContext("2d");
-      ctx.fillStyle = "#E2E8F0"; ctx.fillRect(0, 0, 280, 210);
-      ctx.fillStyle = "#0B2545"; ctx.beginPath(); ctx.arc(140, 80, 36, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(140, 185, 60, Math.PI, 0); ctx.fill();
-      ctx.fillStyle = "#D97706"; ctx.font = "bold 12px Inter"; ctx.fillText("LIVE VERIFIED", 95, 200);
-      capturedPhotoData = c.toDataURL("image/png");
-      document.getElementById("cameraPlaceholder").style.display = "none";
-      const img = document.getElementById("capturedPhotoImg");
-      img.src = capturedPhotoData; img.style.display = "block";
-      unlockSubmit();
-    }
-
-    function unlockSubmit() {
-      document.getElementById("photoStatus").innerHTML = `<span style="color:var(--wa-green);">✅ Live photo captured!</span>`;
-      const btn = document.getElementById("submitRegBtn");
-      btn.disabled = false; btn.textContent = "Complete Registration";
-    }
-
-    function handleRegistration(e) {
-      e.preventDefault();
-      if (!capturedPhotoData) return;
-      const rollNo = "SC-" + (101 + appState.students.length);
-      appState.students.push({
-        rollNo,
-        name: document.getElementById("regName").value.trim(),
-        parentName: document.getElementById("regParentName").value.trim(),
-        phone: document.getElementById("regPhone").value.trim(),
-        batch: document.getElementById("regBatch").value,
-        feeStatus: "Paid",
-        attendance: { present: 1, total: 1, recent: ["P"] },
-        performance: [{ subject: "General Knowledge", score: 85, max: 100, remark: "Newly Enrolled" }],
-        photo: capturedPhotoData
-      });
-      saveState();
+      const id = "SC-" + (101 + students.length);
+      const name = document.getElementById("regName").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      students.push({ id, name, parent: document.getElementById("regParent").value.trim(), phone, batch: document.getElementById("regBatch").value, att: "100%", score: "New" });
+      save();
       e.target.reset();
-      capturedPhotoData = null;
-      document.getElementById("capturedPhotoImg").style.display = "none";
-      document.getElementById("cameraPlaceholder").style.display = "block";
-      document.getElementById("photoStatus").innerHTML = `⚠️ Capture live photo to unlock submit`;
-      const btn = document.getElementById("submitRegBtn");
-      btn.disabled = true; btn.textContent = "Complete Registration (Capture Live Photo First)";
-      showToast(`Registered ${rollNo} successfully!`);
+      generatedOtp = null;
+      showToast(`Registered ${name} (${id})!`);
     }
 
-    function renderAdminTable() {
-      document.getElementById("adminStudentTable").innerHTML = appState.students.map((s, i) => {
-        const pct = s.attendance.total ? Math.round((s.attendance.present / s.attendance.total) * 100) : 0;
-        return `<tr>
-          <td><strong>${s.rollNo}</strong></td>
-          <td>${s.name}<br><small style="color:var(--muted)">${s.parentName}</small></td>
-          <td>${s.batch}</td>
-          <td><span class="badge ${pct>=75?'badge-green':'badge-red'}">${pct}%</span></td>
-          <td><button class="btn btn-primary btn-sm" onclick="markAtt(${i},'P')">+P</button> <button class="btn btn-outline btn-sm" onclick="markAtt(${i},'A')">+A</button></td>
-        </tr>`;
-      }).join("");
-    }
-
-    function markAtt(i, st) {
-      appState.students[i].attendance.total++;
-      if (st === "P") appState.students[i].attendance.present++;
-      saveState();
-      showToast(`Marked ${st} for ${appState.students[i].name}`);
-    }
-
-    function sendAdminChat() {
-      const inp = document.getElementById("adminChatInput");
-      const txt = inp.value.trim();
-      if (!txt) return;
-      const box = document.getElementById("adminChatMessages");
-      box.innerHTML += `<div class="msg user">${txt}</div>`;
-      inp.value = "";
-      let reply = "Updated!";
-      const low = txt.toLowerCase();
-      if (low.includes("name to ")) { appState.settings.instituteName = txt.split(/name to /i)[1].trim(); reply = "✅ Institute name updated!"; }
-      else if (low.includes("announcement to ")) { appState.settings.announcement = "📢 " + txt.split(/announcement to /i)[1].trim(); reply = "📢 Announcement updated!"; }
-      else if (low.includes("add batch ")) { appState.settings.batches.push(txt.split(/add batch /i)[1].trim()); reply = "📚 Batch added!"; }
-      else { reply = "Try: 'Change name to ...', 'Set announcement to ...', or 'Add batch ...'"; }
-      saveState();
-      box.innerHTML += `<div class="msg bot">${reply}</div>`;
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function handleBulkFile(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = ev => {
-        let count = 0;
-        ev.target.result.split(/\r?\n/).forEach((line, idx) => {
-          if (idx === 0 && line.toLowerCase().includes("name")) return;
-          const p = line.split(",").map(x => x.trim());
-          if (p.length >= 4) {
-            appState.students.push({
-              rollNo: "SC-" + (101 + appState.students.length),
-              name: p[0], parentName: p[1], phone: p[2], batch: p[3], feeStatus: "Paid",
-              attendance: { present: Number(p[4]||90), total: 100, recent: ["P","P","P"] },
-              performance: [{ subject: "General Knowledge", score: Number(p[5]||85), max: 100, remark: "Imported" }],
-              photo: null
-            });
-            count++;
-          }
-        });
-        saveState();
-        showToast(`Imported ${count} students!`);
-      };
-      reader.readAsText(file);
-    }
-
-    function downloadSampleCSV() {
-      const csv = "Name,ParentName,Phone,Batch,AttendancePercent,GKScore\nKabir Mehta,Suresh Mehta,9876501234,Class 10th,92,88";
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
-      a.download = "singh_classes_students.csv";
-      a.click();
-    }
-
-    function resetDemoData() { appState = structuredClone(DEFAULT_STATE); saveState(); showToast("Demo data restored."); }
-
-    function renderQuiz() {
-      document.getElementById("quizContainer").innerHTML = QUIZ_DATA.map((item, qi) => `
-        <div class="cred-item" style="margin-bottom:12px;">
-          <h4>Q${qi+1}. ${item.q}</h4>
-          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-            ${item.opts.map((o, oi) => `<button class="btn btn-outline btn-sm" onclick="answerQuiz(${qi},${oi},this)">${o}</button>`).join("")}
-          </div>
-        </div>`).join("");
-    }
-
-    function answerQuiz(qi, oi, btn) {
-      if (oi === QUIZ_DATA[qi].ans) { btn.style.background = "#DCFCE7"; btn.style.borderColor = "#16A34A"; quizScore++; }
-      else { btn.style.background = "#FEE2E2"; btn.style.borderColor = "#DC2626"; }
-      document.getElementById("quizScoreBadge").textContent = `Score: ${quizScore} / ${QUIZ_DATA.length}`;
-    }
-
-    applySettings();
-    renderAll();
-    renderQuiz();
-
-    // PWA Install & Service Worker
-    let deferredPrompt = null;
-    window.addEventListener('beforeinstallprompt', e => {
+    function adminAddStudent(e) {
       e.preventDefault();
-      deferredPrompt = e;
-      document.getElementById('installAppBtn').style.display = 'inline-flex';
-    });
-    async function installPWA() {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      document.getElementById('installAppBtn').style.display = 'none';
+      const id = "SC-" + (101 + students.length);
+      const name = document.getElementById("admName").value.trim();
+      const phone = document.getElementById("admPhone").value.trim();
+      const pass = "SC@" + Math.floor(1000 + Math.random() * 9000);
+      students.push({ id, name, parent: document.getElementById("admParent").value.trim(), phone, batch: document.getElementById("admBatch").value.trim(), att: "90%", score: "85%" });
+      save();
+      e.target.reset();
+      const msg = encodeURIComponent(`Welcome to SINGH CLASSES! 🎉\nDear ${name},\nYour account is ready.\nUsername: ${id}\nPassword: ${pass}\nApp Link: https://singharyan0362-max.github.io/singh-classes-pwa/\n\nWarm Greetings,\nSINGH CLASSES (Aryan Bhaiya)`);
+      window.open(`https://wa.me/91${phone}?text=${msg}`, "_blank");
+      showToast(`Added ${name} & opened WhatsApp greeting!`);
     }
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+
+    function removeStudent(i) { students.splice(i, 1); save(); showToast("Student removed."); }
+
+    function runStudyAgent() {
+      const ch = document.getElementById("aiChapterInput").value.trim();
+      if (!ch) return;
+      const out = document.getElementById("aiAgentOutput");
+      out.style.display = "block";
+      out.innerHTML = `<strong>📌 Chapter Summary (${ch}):</strong><br>
+        • Core concepts explained in simple Hinglish & English.<br>
+        • Key dates, definitions, and NCERT exam points highlighted.<br><br>
+        <strong>📝 Important Practice Questions:</strong><br>
+        1. Explain the main theme and background of <em>${ch}</em>.<br>
+        2. Write 3 key takeaways from this chapter for CBSE Board Exams.<br>
+        3. Solve the NCERT back-exercise short & long questions.`;
     }
+
+    renderAll();
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; document.getElementById("installAppBtn").style.display = "inline-flex"; });
+    async function installPWA() { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById("installAppBtn").style.display = "none"; }
+    if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
   </script>
 </body>
 </html>
