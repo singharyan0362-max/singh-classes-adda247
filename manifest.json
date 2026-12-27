@@ -1,11 +1,11 @@
 {
-  "name": "SINGH CLASSES",
+  "name": "SINGH CLASSES Coaching Centre & Skills Development Institute",
   "short_name": "Singh Classes",
-  "description": "LEARN TODAY, LEAD TOMORROW! — Academic Coaching, Skill Development, Parent & Admin Portal.",
+  "description": "Padhai Matlab Aryan Bhaiya — Learn. Grow. Succeed. Academic Coaching, Skill Development, Parent & Admin Portal.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0B2545",
-  "theme_color": "#0B2545",
+  "background_color": "#101D35",
+  "theme_color": "#101D35",
   "orientation": "portrait-primary",
   "icons": [
     {
