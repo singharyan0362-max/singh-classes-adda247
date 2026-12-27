@@ -113,11 +113,16 @@
 
       <form id="registerForm" style="display:none;" onsubmit="doRegister(event)">
         <input id="regName" placeholder="Student Full Name *" required />
-        <input id="regClass" placeholder="Class (e.g. Class 10) *" required />
+        <input id="regClass" placeholder="Class (e.g. Class 10 / 11 / 12) *" required />
         <input id="regParent" placeholder="Parent / Guardian Name *" required />
-        <input id="regPhone" type="tel" placeholder="Parent Mobile Number *" required />
-        <input id="regInvite" placeholder="Unique Invitation Code *" required />
-        <button type="submit" class="pill-btn btn-royal">Complete Registration</button>
+        <input id="regPhone" type="tel" placeholder="Contact Number *" required />
+        <input id="regEmail" type="email" placeholder="Email Address *" required />
+        <div style="display:flex; gap:8px; margin-bottom:10px;">
+          <input id="regMobileOtp" placeholder="Mobile OTP *" style="margin-bottom:0;" required />
+          <button type="button" class="pill-btn btn-saffron" style="padding:8px 14px; font-size:12px; white-space:nowrap;" onclick="sendDualOtps()">Send OTPs</button>
+        </div>
+        <input id="regEmailOtp" placeholder="Email OTP (must be different from Mobile OTP) *" required />
+        <button type="submit" class="pill-btn btn-royal">Verify OTPs & Register</button>
       </form>
     </div>
   </section>
@@ -170,8 +175,18 @@
         <button class="pill-btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="filterClass('Social Science')">Social Science</button>
       </div>
       <div id="class610List">
-        <div class="card" data-subj="Science"><strong>Class 6–10 • Science (NCERT)</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Physics, Chemistry & Biology Chapter Videos + Notes</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Watch Science Lectures →</button></div>
-        <div class="card" data-subj="Social Science"><strong>Class 6–10 • Social Science (NCERT)</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">History, Geography, Civics & Economics Videos + Notes</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Watch Social Science Lectures →</button></div>
+        <div class="card" data-subj="Science"><strong>Class 6–10 • Science (NCERT)</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Physics, Chemistry & Biology Engaging Lectures + Effective Notes</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Watch Science Lectures →</button></div>
+        <div class="card" data-subj="Social Science"><strong>Class 6–10 • Social Science (NCERT)</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">History, Geography, Civics & Economics Engaging Lectures + Notes</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Watch Social Science Lectures →</button></div>
+      </div>
+      <div class="card">
+        <strong>Class 11th & 12th • History & Political Science</strong>
+        <p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Engaging NCERT Lectures & Effective Notes by Aryan Bhaiya</p>
+        <button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Watch 11th & 12th Lectures →</button>
+      </div>
+      <div class="card" style="border-left:4px solid var(--royal);">
+        <strong>Class 11th & 12th • Economics & Geography (Add-On)</strong>
+        <p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Additional Purchase: Complete Economics or Geography Lectures + Notes</p>
+        <a class="pill-btn btn-saffron" style="text-decoration:none; width:100%;" target="_blank" href="https://wa.me/918920966881?text=I%20want%20to%20purchase%20Class%2011-12%20Economics%20%2F%20Geography%20Lectures">🛒 Purchase Economics / Geography</a>
       </div>
       <div class="card" style="border-left:4px solid var(--saffron);">
         <strong>📝 Daily Practice Problem (DPP)</strong>
@@ -272,8 +287,20 @@
       document.getElementById("profName").textContent = u;
       showScreen("scr-app");
     }
+    let mobOtp = null, emailOtp = null;
+    function sendDualOtps() {
+      mobOtp = String(Math.floor(1000 + Math.random() * 9000));
+      do { emailOtp = String(Math.floor(1000 + Math.random() * 9000)); } while (emailOtp === mobOtp);
+      showToast(`Mobile OTP: ${mobOtp} | Email OTP: ${emailOtp}`);
+    }
     function doRegister(e) {
       e.preventDefault();
+      const m = document.getElementById("regMobileOtp").value.trim();
+      const em = document.getElementById("regEmailOtp").value.trim();
+      if (!mobOtp || !emailOtp || m !== mobOtp || em !== emailOtp || m === em) {
+        showToast("Enter valid & different Mobile and Email OTPs!");
+        return;
+      }
       const n = document.getElementById("regName").value.trim();
       document.getElementById("dashHello").textContent = `Hello, ${n}! 👋`;
       document.getElementById("profName").textContent = n;
