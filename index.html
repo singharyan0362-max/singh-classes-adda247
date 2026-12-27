@@ -639,6 +639,14 @@
       </div>
     </div>
     <div class="container">
+      <div class="card" style="border-left:4px solid var(--royal);">
+        <h3 style="font-size:15px; margin-bottom:4px;">🔗 Share Student Registration Link</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Send this link to students on WhatsApp so they open the Register screen directly.</p>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="pill-btn btn-royal" style="flex:1; padding:9px 12px; font-size:12px;" onclick="copyStudentInviteLink()">📋 Copy Link</button>
+          <button class="pill-btn btn-whatsapp" style="flex:1; width:auto; padding:9px 12px; font-size:12px;" onclick="shareInviteOnWhatsApp()">💬 Share on WhatsApp</button>
+        </div>
+      </div>
       <div class="card" style="border-left:4px solid var(--saffron);">
         <h3 style="font-size:15px; margin-bottom:4px;">📥 Bulk Student Registration Centre</h3>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Upload CSV to validate, detect duplicates, generate unique IDs, usernames &amp; invite links (email &amp; phone optional).</p>
@@ -874,7 +882,27 @@
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'singh_classes_registration_report.csv'; a.click();
     }
 
-    setTimeout(() => { if (document.getElementById('scr-splash').classList.contains('active')) showScreen('scr-onboard'); }, 2200);
+    function getStudentRegUrl() {
+      return `${location.origin}${location.pathname}?register=1`;
+    }
+    function copyStudentInviteLink() {
+      const url = getStudentRegUrl();
+      if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
+      showToast('Registration link copied! Share it with students.');
+    }
+    function shareInviteOnWhatsApp() {
+      const msg = `Namaste! Register for Singh Classes Coaching Centre & Skills Development Institute (Padhai Matlab Aryan Bhaiya): ${getStudentRegUrl()}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    const urlParams = new URLSearchParams(location.search);
+    if (urlParams.has('invite') || urlParams.get('register') === '1') {
+      showScreen('scr-auth');
+      toggleAuthTab('register');
+      if (urlParams.get('invite')) showToast(`Invite ID: ${urlParams.get('invite')} — Complete registration below.`);
+    } else {
+      setTimeout(() => { if (document.getElementById('scr-splash').classList.contains('active')) showScreen('scr-onboard'); }, 2200);
+    }
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   </script>
 </body>
