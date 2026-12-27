@@ -5,244 +5,78 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0A192F" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Singh Classes" />
   <link rel="manifest" href="./manifest.json" />
-  <title>SINGH CLASSES — Learn Today, Lead Tomorrow!</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <title>SINGH CLASSES — Premium EdTech & Skills</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --navy: #0A192F;
-      --navy-mid: #112240;
-      --gold: #D97706;
-      --gold-light: #FEF3C7;
-      --wa-green: #16A34A;
-      --bg: #F1F5F9;
-      --surface: #FFFFFF;
-      --text: #0F172A;
-      --muted: #64748B;
-      --border: #E2E8F0;
-      --danger: #DC2626;
-      --radius: 14px;
+      --navy: #0A192F; --navy-mid: #112240; --gold: #D97706; --gold-light: #FEF3C7;
+      --wa-green: #16A34A; --bg: #F1F5F9; --surface: #FFFFFF; --text: #0F172A;
+      --muted: #64748B; --border: #E2E8F0; --danger: #DC2626; --radius: 14px;
       --shadow: 0 4px 18px rgba(10, 25, 47, 0.08);
     }
     [data-theme="dark"] {
-      --bg: #060D1A;
-      --surface: #0F1E36;
-      --text: #F8FAFC;
-      --muted: #94A3B8;
-      --border: #1E3A5F;
-      --shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+      --bg: #060D1A; --surface: #0F1E36; --text: #F8FAFC; --muted: #94A3B8;
+      --border: #1E3A5F; --shadow: 0 4px 18px rgba(0,0,0,0.4);
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      padding-bottom: 84px;
-      transition: background 0.2s, color 0.2s;
-    }
-    h1, h2, h3, .brand-title { font-family: 'Poppins', 'Inter', sans-serif; }
-
-    .app-header {
-      background: linear-gradient(135deg, var(--navy), var(--navy-mid));
-      color: #fff;
-      padding: 12px 16px;
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.25);
-    }
-    .header-inner {
-      max-width: 980px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; padding-bottom: 84px; }
+    h1, h2, h3, .brand-title { font-family: 'Poppins', sans-serif; }
+    .app-header { background: linear-gradient(135deg, var(--navy), var(--navy-mid)); color: #fff; padding: 12px 16px; position: sticky; top: 0; z-index: 40; }
+    .header-inner { max-width: 980px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .brand-wrap { display: flex; align-items: center; gap: 10px; }
-    .sc-logo-img {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-      background: #fff;
-    }
+    .sc-logo-img { width: 42px; height: 42px; border-radius: 10px; object-fit: cover; border: 2px solid var(--gold); background: #fff; }
     .brand-title { font-size: 16px; font-weight: 800; }
     .brand-sub { font-size: 11px; color: #CBD5E1; }
     .header-actions { display: flex; gap: 6px; align-items: center; }
-    .icon-btn {
-      padding: 7px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .icon-btn { padding: 7px 10px; border-radius: 8px; font-size: 12px; font-weight: 700; text-decoration: none; color: #fff; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 4px; }
     .btn-call { background: var(--gold); }
     .btn-wa { background: var(--wa-green); }
     .btn-theme { background: rgba(255,255,255,0.15); }
-
     main { max-width: 980px; margin: 16px auto; padding: 0 14px; }
     .tab-view { display: none; }
     .tab-view.active { display: block; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow);
-    }
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .hero-card {
-      background: linear-gradient(135deg, var(--navy) 0%, #16325C 100%);
-      color: #fff;
-      border: none;
-      display: flex;
-      gap: 16px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-    .founder-img {
-      width: 84px; height: 84px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 2px solid var(--gold);
-    }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
-
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; margin-bottom: 16px; box-shadow: var(--shadow); }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
     .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; }
     .badge-gold { background: var(--gold-light); color: #92400E; }
     .badge-blue { background: #DBEAFE; color: #1E40AF; }
     .badge-green { background: #DCFCE7; color: #166534; }
     .badge-red { background: #FEE2E2; color: #991B1B; }
-
-    .cred-item {
-      border-left: 4px solid var(--gold);
-      background: rgba(148, 163, 184, 0.08);
-      padding: 12px 14px;
-      border-radius: 0 10px 10px 0;
-      margin-bottom: 10px;
-    }
-    .cred-item h4 { font-size: 14px; margin-bottom: 4px; }
-    .cred-item p { font-size: 12px; color: var(--muted); }
-
-    .sub-tabs {
-      display: flex;
-      gap: 6px;
-      background: rgba(148, 163, 184, 0.18);
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      overflow-x: auto;
-    }
-    .sub-tab {
-      flex: 1;
-      border: none;
-      background: transparent;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .sub-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
-
     .form-group { margin-bottom: 12px; }
-    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-family: inherit;
-      font-size: 14px;
-      background: var(--surface);
-      color: var(--text);
-    }
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer;
-    }
+    label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; background: var(--surface); color: var(--text); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; border: none; cursor: pointer; }
     .btn-primary { background: var(--navy); color: #fff; }
-    .btn-primary:disabled { background: #94A3B8; cursor: not-allowed; }
     .btn-gold { background: var(--gold); color: #fff; }
     .btn-wa { background: var(--wa-green); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
     .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
     .btn-sm { padding: 6px 10px; font-size: 12px; }
-
-    .video-frame {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      border-radius: 10px;
-      border: none;
-      margin-bottom: 8px;
-    }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
-
-    .bottom-nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      display: flex; justify-content: space-around;
-      padding: 8px 4px; z-index: 50;
-    }
-    .nav-item {
-      border: none; background: transparent;
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
-      font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer;
-    }
+    .lb-row { display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; cursor: pointer; }
+    .lb-winner { border: 2px solid var(--gold); background: rgba(217, 119, 6, 0.08); }
+    .avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #DBEAFE; display: grid; place-items: center; font-weight: 800; color: var(--navy); }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--surface); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 8px 4px; z-index: 50; }
+    .nav-item { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; }
     .nav-item.active { color: var(--gold); font-weight: 800; }
-    .nav-icon { font-size: 18px; }
-
-    .toast {
-      position: fixed; top: 76px; right: 16px;
-      background: var(--navy); color: #fff;
-      padding: 10px 16px; border-radius: 10px;
-      font-size: 13px; font-weight: 600; z-index: 100; display: none;
-    }
+    .toast { position: fixed; top: 76px; right: 16px; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; z-index: 100; display: none; }
     .toast.show { display: block; }
   </style>
 </head>
 <body>
-
   <header class="app-header">
     <div class="header-inner">
       <div class="brand-wrap">
-        <img src="./assets/logo.jpeg" alt="Singh Classes Logo" class="sc-logo-img" />
+        <img src="./assets/logo.jpeg" alt="Singh Classes" class="sc-logo-img" />
         <div>
-          <div class="brand-title" id="instituteName">SINGH CLASSES</div>
-          <div class="brand-sub">Padhai Matlab Aryan Bhaiya • Learn Today, Lead Tomorrow!</div>
+          <div class="brand-title">SINGH CLASSES</div>
+          <div class="brand-sub">Padhai Matlab Aryan Bhaiya • Wazirabad, Delhi</div>
         </div>
       </div>
       <div class="header-actions">
-        <button class="icon-btn btn-theme" onclick="toggleTheme()" id="themeBtn" title="Toggle Light/Dark Mode">🌙</button>
+        <button class="icon-btn btn-theme" onclick="toggleTheme()" id="themeBtn">🌙</button>
         <button id="installAppBtn" class="icon-btn btn-call" style="display:none;" onclick="installPWA()">📲 Install</button>
         <a href="tel:8383964189" class="icon-btn btn-call">📞 Call</a>
         <a href="https://wa.me/918920966881" target="_blank" class="icon-btn btn-wa">💬</a>
@@ -251,289 +85,230 @@
   </header>
 
   <main>
-    <!-- TAB 1: HOME -->
-    <section id="tab-home" class="tab-view active">
-      <div class="card hero-card">
-        <img src="./assets/aryan.jpg" alt="Aryan Kumar - Founder" class="founder-img" />
-        <div style="flex:1;">
-          <span class="badge badge-gold" style="margin-bottom:6px;">QUALITY EDUCATION FOR EVERY STUDENT</span>
-          <h1 style="font-size:20px; margin-bottom:4px;">SINGH CLASSES Coaching & Skills</h1>
-          <p style="font-size:12px; color:#CBD5E1;">
-            Founder: <strong>Aryan Singh (Aryan Kumar)</strong> • Wazirabad, Delhi – 110084<br>
-            PCSDT Recognized • Adobe Impact Ambassador • Microsoft Student Ambassador
-          </p>
-        </div>
-      </div>
-
-      <div class="card" style="border-left:4px solid var(--gold);">
-        <strong id="announcementText">📢 Admissions Open for Classes 6th–12th & PCSDT Skill Programs!</strong>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><span>🏆 Verified Authorisations & Achievements</span><span class="badge badge-gold">Official</span></div>
-        <div class="cred-item">
-          <h4>1. PCSDT Authorized Center (Certificate: PCSDT424669)</h4>
-          <p>Center Code: <strong>DLN/1618/02</strong> • Director: Aryan Kumar • <a href="./assets/pcsdt_certificate.pdf" target="_blank">View Official Certificate (PDF)</a></p>
-        </div>
-        <div class="cred-item">
-          <h4>2. AICDM Foundation™ Award — BEST OF THE YEAR 2025</h4>
-          <p>Presented to Aryan Kumar — Singh Classes Coaching Centre & Skills Development.</p>
-        </div>
-        <div class="cred-item">
-          <h4>3. Microsoft Achievements & Student Ambassador</h4>
-          <p>Azure Language MCP Server, Speech-Capable Generative AI App, and Azure Speech in Microsoft Foundry Tools (26 Dec 2026).</p>
-        </div>
-        <div class="cred-item">
-          <h4>4. Adobe Impact Ambassador (Skill For All · Ladli Foundation)</h4>
-          <p>Referral Code: <strong>F1TKQ</strong> (<a href="https://impact.skillforall.org/r/F1TKQ" target="_blank">impact.skillforall.org/r/F1TKQ</a>)</p>
-        </div>
+    <!-- AUTH GATE (Shown when not logged in) -->
+    <section id="authGate" class="card">
+      <div class="card-title"><span>🔐 Student / Parent / Admin Login</span><span class="badge badge-gold">Registration Required</span></div>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:14px;">Register or log in to access Courses, Books & Notes, Leaderboard, and AI Study Agent.</p>
+      <div class="grid-2">
+        <form onsubmit="loginUser(event)">
+          <h4 style="margin-bottom:8px;">Existing Student / Parent Login</h4>
+          <div class="form-group"><label>Student ID (e.g. SC-101) or Admin</label><input type="text" id="loginId" required placeholder="SC-101 or ADMIN" /></div>
+          <div class="form-group"><label>Registered Mobile Number</label><input type="tel" id="loginPhone" required placeholder="10-digit mobile" /></div>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+        <form onsubmit="registerStudent(event)">
+          <h4 style="margin-bottom:8px;">New Student Registration (OTP Required)</h4>
+          <div class="form-group"><label>Student Name *</label><input type="text" id="regName" required /></div>
+          <div class="form-group"><label>Parent Name *</label><input type="text" id="regParent" required /></div>
+          <div class="form-group"><label>Mobile Number *</label><input type="tel" id="regPhone" required /></div>
+          <div style="display:flex; gap:8px; margin-bottom:10px;">
+            <input type="text" id="regOtp" placeholder="Enter OTP" />
+            <button type="button" class="btn btn-gold btn-sm" onclick="sendOtp()">Send OTP</button>
+          </div>
+          <button type="submit" class="btn btn-wa">Verify & Register</button>
+        </form>
       </div>
     </section>
 
-    <!-- TAB 2: COURSES & NOTES -->
-    <section id="tab-courses" class="tab-view">
-      <div class="card">
-        <div class="card-title"><span>🎥 Video Lectures (Singh Classes)</span><span class="badge badge-blue">HD</span></div>
-        <div class="grid-3">
-          <div>
-            <iframe class="video-frame" src="https://www.youtube.com/embed/5B9ykvQzNCQ" allowfullscreen></iframe>
-            <strong style="font-size:13px;">Lecture 1 — Concept & Practice</strong>
-          </div>
-          <div>
-            <iframe class="video-frame" src="https://www.youtube.com/embed/Y9qP-yas3do" allowfullscreen></iframe>
-            <strong style="font-size:13px;">Lecture 2 — Chapter Breakdown</strong>
-          </div>
-          <div>
-            <iframe class="video-frame" src="https://www.youtube.com/embed/-WfZrbRjILE" allowfullscreen></iframe>
-            <strong style="font-size:13px;">Live Session — Interactive Class</strong>
-          </div>
-        </div>
+    <!-- PROTECTED APP CONTENT -->
+    <div id="protectedApp" style="display:none;">
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; padding:12px 16px;">
+        <span id="welcomeUserText" style="font-size:13px; font-weight:700;"></span>
+        <button class="btn btn-outline btn-sm" onclick="logoutUser()">Logout</button>
       </div>
 
-      <div class="card">
-        <div class="card-title"><span>📖 Singh Classes Published Notes (Hindi & English)</span><span class="badge badge-green">Classes 6th–12th</span></div>
-        <div class="grid-2">
-          <div class="cred-item">
-            <h4>History & Political Science (Hindi + English)</h4>
-            <p>Complete chapter-wise NCERT notes published by Singh Classes.</p>
-          </div>
-          <div class="cred-item">
-            <h4>Geography & Economics (Hindi + English)</h4>
-            <p>Diagrams, maps, and exam-ready short notes.</p>
-          </div>
-          <div class="cred-item">
-            <h4>English & Hindi Grammar / Literature</h4>
-            <p>Summary, Q&A, and writing section formats.</p>
-          </div>
-          <div class="cred-item">
-            <h4>General Knowledge & General Studies</h4>
-            <p>Daily current affairs & competitive foundation notes.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: AI STUDY AGENT & PRACTICE -->
-    <section id="tab-practice" class="tab-view">
-      <div class="card">
-        <div class="card-title"><span>🤖 Singh Classes AI Study Agent</span><span class="badge badge-gold">Hinglish + English</span></div>
-        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Enter any NCERT Class & Chapter name to get an instant summary + important practice questions!</p>
-        <div class="grid-2">
-          <input type="text" id="aiChapterInput" placeholder="e.g. Class 10 History Chapter 1 Nationalism in Europe" />
-          <button class="btn btn-gold" onclick="runStudyAgent()">✨ Summarize & Generate Questions</button>
-        </div>
-        <div id="aiAgentOutput" style="margin-top:14px; font-size:13px; background:rgba(148,163,184,0.1); padding:14px; border-radius:10px; display:none;"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4: EVENTS -->
-    <section id="tab-events" class="tab-view">
-      <div class="card">
-        <div class="card-title"><span>🎉 JASHN-E-BACHPAN 2026</span><span class="badge badge-gold">14 Nov 2026</span></div>
-        <p style="font-size:13px; color:var(--muted);">Children's Day Talent & Celebration Festival — Genius GK, Creative Corner, Star of the Day, Mehfil-e-Shayari & Mushaira, Surprise Fun Round.</p>
-      </div>
-    </section>
-
-    <!-- TAB 5: PROFILE (PARENT, OTP REGISTRATION, ADMIN) -->
-    <section id="tab-profile" class="tab-view">
-      <div class="sub-tabs">
-        <button class="sub-tab active" onclick="switchSub('parent', this)">👨‍👩‍👧 Parent Portal</button>
-        <button class="sub-tab" onclick="switchSub('register', this)">📝 OTP Registration</button>
-        <button class="sub-tab" onclick="switchSub('admin', this)">⚙️ Admin Panel</button>
-      </div>
-
-      <div id="sub-parent" class="sub-view">
-        <div class="card">
-          <div class="card-title"><span>👨‍👩‍👧 Student & Parent Lookup</span><span class="badge badge-blue" id="studentCountBadge">2 Students</span></div>
-          <select id="parentStudentSelect" onchange="renderParentPortal()"></select>
-        </div>
-        <div id="parentPortalContent"></div>
-      </div>
-
-      <div id="sub-register" class="sub-view" style="display:none;">
-        <div class="card">
-          <div class="card-title"><span>📝 New Student Registration (Mobile OTP Required)</span></div>
-          <form onsubmit="handleOtpRegister(event)">
-            <div class="grid-2">
-              <div class="form-group"><label>Student Name *</label><input type="text" id="regName" required /></div>
-              <div class="form-group"><label>Parent Name *</label><input type="text" id="regParent" required /></div>
-              <div class="form-group"><label>Mobile Number *</label><input type="tel" id="regPhone" required placeholder="10-digit mobile" /></div>
-              <div class="form-group"><label>Class *</label><select id="regBatch"><option>Class 6th</option><option>Class 7th</option><option>Class 8th</option><option>Class 9th</option><option>Class 10th</option><option>Class 11th</option><option>Class 12th</option></select></div>
-            </div>
-            <div style="display:flex; gap:8px; align-items:end; margin-bottom:12px;">
-              <div style="flex:1;"><label>Enter Mobile OTP *</label><input type="text" id="regOtp" placeholder="Enter 4-digit OTP" /></div>
-              <button type="button" class="btn btn-gold" onclick="sendDemoOtp()">Send OTP</button>
-            </div>
-            <button type="submit" class="btn btn-primary">Verify OTP & Complete Registration</button>
-          </form>
-        </div>
-      </div>
-
-      <div id="sub-admin" class="sub-view" style="display:none;">
-        <div class="card">
-          <div class="card-title"><span>➕ Add Existing Student (No OTP Required + Auto WhatsApp Greeting)</span></div>
-          <form onsubmit="adminAddStudent(event)">
-            <div class="grid-2">
-              <div class="form-group"><label>Student Name *</label><input type="text" id="admName" required /></div>
-              <div class="form-group"><label>Parent Name *</label><input type="text" id="admParent" required /></div>
-              <div class="form-group"><label>Mobile Number *</label><input type="tel" id="admPhone" required /></div>
-              <div class="form-group"><label>Class *</label><input type="text" id="admBatch" value="Class 10th" required /></div>
-            </div>
-            <button type="submit" class="btn btn-wa">Add Student & Send Username/Password via WhatsApp</button>
-          </form>
+      <!-- TAB 1: HOME & LEADERBOARD -->
+      <section id="tab-home" class="tab-view active">
+        <div id="winnerBanner" class="card" style="border:2px solid var(--gold); background:rgba(217,119,6,0.1); display:none;">
+          <strong>🏆 Congratulations! You are this Month's #1 Leaderboard Winner!</strong>
+          <p style="font-size:13px; margin-top:4px;">Use Special Coupon <code style="font-weight:800;">WINNER-PRANGAT-100</code> in Courses to unlock 1 Prangat/Diploma or Adobe Course at ₹0!</p>
         </div>
 
         <div class="card">
-          <div class="card-title"><span>📋 Manage Students (Add / Remove)</span></div>
-          <div class="table-wrap">
-            <table><thead><tr><th>ID</th><th>Name</th><th>Class</th><th>Action</th></tr></thead><tbody id="adminTableBody"></tbody></table>
+          <div class="card-title"><span>🏆 Monthly Performance Leaderboard</span><span class="badge badge-gold">Public Academic Rank</span></div>
+          <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Ranked by Attendance + Weekly Test Marks + Class Performance. Click any student to view academic stats (personal/parent details are private).</p>
+          <div id="leaderboardList"></div>
+          <div id="winnerPublicCard" style="display:none; margin-top:12px; padding:12px; border-radius:10px; background:rgba(148,163,184,0.12);"></div>
+        </div>
+      </section>
+
+      <!-- TAB 2: COURSES & COUPONS -->
+      <section id="tab-courses" class="tab-view">
+        <div class="card">
+          <div class="card-title"><span>🎓 Premium Courses & Diplomas</span><span class="badge badge-blue">Apply Special Coupon</span></div>
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <input type="text" id="courseCouponInput" placeholder="Enter Special Coupon Code (e.g. WINNER-PRANGAT-100)" />
+            <button class="btn btn-gold btn-sm" onclick="applyCoupon()">Apply</button>
+          </div>
+          <div id="coursesList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3: BOOKS & NOTES STORE -->
+      <section id="tab-books" class="tab-view">
+        <div class="card">
+          <div class="card-title"><span>📚 Singh Classes Books & Published Notes</span><span class="badge badge-gold">Hindi & English</span></div>
+          <div id="booksList" class="grid-2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PARENT / ADMIN PANEL -->
+      <section id="tab-panel" class="tab-view">
+        <div id="parentOnlyView" class="card" style="display:none;">
+          <div class="card-title"><span>👨‍👩‍👧 My Ward's Private Report</span><span class="badge badge-green">Private</span></div>
+          <div id="myWardDetails"></div>
+        </div>
+
+        <div id="adminOnlyView" style="display:none;">
+          <div class="card">
+            <div class="card-title"><span>➕ Admin: Add Existing Student (No OTP)</span></div>
+            <form onsubmit="adminAddStudent(event)" class="grid-2">
+              <input type="text" id="admName" placeholder="Student Name" required />
+              <input type="text" id="admParent" placeholder="Parent Name" required />
+              <input type="tel" id="admPhone" placeholder="Mobile Number" required />
+              <button type="submit" class="btn btn-wa">Add & Send WhatsApp Login</button>
+            </form>
+          </div>
+          <div class="card">
+            <div class="card-title"><span>✅ Smart Attendance (All Present by Default — Mark Only Absent)</span></div>
+            <div id="adminAttendanceList"></div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
-  <nav class="bottom-nav">
-    <button class="nav-item active" onclick="switchTab('home', this)"><span class="nav-icon">🏠</span>Home</button>
-    <button class="nav-item" onclick="switchTab('courses', this)"><span class="nav-icon">📚</span>Courses</button>
-    <button class="nav-item" onclick="switchTab('practice', this)"><span class="nav-icon">🤖</span>AI Agent</button>
-    <button class="nav-item" onclick="switchTab('events', this)"><span class="nav-icon">🎉</span>Events</button>
-    <button class="nav-item" onclick="switchTab('profile', this)"><span class="nav-icon">👤</span>Profile</button>
+  <nav class="bottom-nav" id="bottomNav" style="display:none;">
+    <button class="nav-item active" onclick="switchTab('home', this)"><span>🏆</span>Leaderboard</button>
+    <button class="nav-item" onclick="switchTab('courses', this)"><span>🎓</span>Courses</button>
+    <button class="nav-item" onclick="switchTab('books', this)"><span>📚</span>Books</button>
+    <button class="nav-item" onclick="switchTab('panel', this)"><span>👤</span>My Panel</button>
   </nav>
 
   <div id="toast" class="toast"></div>
 
   <script>
-    let students = JSON.parse(localStorage.getItem("sc_students_v3")) || [
-      { id: "SC-101", name: "Md. Alfaiz Gazi", parent: "Salim Gazi", phone: "9876543210", batch: "Class 10th", att: "95%", score: "92%" },
-      { id: "SC-102", name: "Priya Verma", parent: "Sunita Verma", phone: "9811223344", batch: "Class 12th", att: "98%", score: "94%" }
+    let students = JSON.parse(localStorage.getItem("sc_prod_students")) || [
+      { id: "SC-101", name: "Md. Alfaiz Gazi", parent: "Salim Gazi", phone: "9876543210", att: 96, testMarks: 94, classPerf: 92, statusToday: "Present" },
+      { id: "SC-102", name: "Priya Verma", parent: "Sunita Verma", phone: "9811223344", att: 92, testMarks: 90, classPerf: 89, statusToday: "Present" }
     ];
-    let generatedOtp = null;
+    const COURSES = [
+      { id: "c1", title: "PCSDT / Prangat Computer Diploma", price: 14999, unlocked: false },
+      { id: "c2", title: "Adobe Creative & AI Tools Certification", price: 9999, unlocked: false },
+      { id: "c3", title: "CBSE Class 6th–12th Complete Batch", price: 4999, unlocked: false }
+    ];
+    const BOOKS = [
+      { title: "Singh Classes NCERT History & Pol. Sci. Notes (Hindi + English)", price: 499 },
+      { title: "Singh Classes Geography & Economics Master Book", price: 599 },
+      { title: "GK & General Studies Question Bank (Class 6th–12th)", price: 399 }
+    ];
+    let currentUser = JSON.parse(localStorage.getItem("sc_current_user")) || null;
+    let demoOtp = null;
+    let couponApplied = false;
 
-    function save() { localStorage.setItem("sc_students_v3", JSON.stringify(students)); renderAll(); }
+    function save() { localStorage.setItem("sc_prod_students", JSON.stringify(students)); }
     function showToast(m) { const t = document.getElementById("toast"); t.textContent = m; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 3000); }
+    function toggleTheme() { const r = document.documentElement; const n = r.getAttribute("data-theme") === "dark" ? "light" : "dark"; r.setAttribute("data-theme", n); document.getElementById("themeBtn").textContent = n === "dark" ? "☀️" : "🌙"; }
+    function switchTab(id, el) { document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active")); document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active")); document.getElementById("tab-" + id).classList.add("active"); el.classList.add("active"); }
 
-    function toggleTheme() {
-      const root = document.documentElement;
-      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      document.getElementById("themeBtn").textContent = next === "dark" ? "☀️" : "🌙";
-    }
-
-    function switchTab(id, el) {
-      document.querySelectorAll(".tab-view").forEach(v => v.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      document.getElementById("tab-" + id).classList.add("active");
-      el.classList.add("active");
-    }
-
-    function switchSub(id, el) {
-      document.querySelectorAll(".sub-view").forEach(v => v.style.display = "none");
-      document.querySelectorAll(".sub-tab").forEach(t => t.classList.remove("active"));
-      document.getElementById("sub-" + id).style.display = "block";
-      el.classList.add("active");
-    }
-
-    function renderAll() {
-      document.getElementById("studentCountBadge").textContent = `${students.length} Students`;
-      document.getElementById("parentStudentSelect").innerHTML = students.map(s => `<option value="${s.id}">${s.id} — ${s.name} (Parent: ${s.parent})</option>`).join("");
-      renderParentPortal();
-      document.getElementById("adminTableBody").innerHTML = students.map((s, i) => `
-        <tr><td><strong>${s.id}</strong></td><td>${s.name}</td><td>${s.batch}</td>
-        <td><button class="btn btn-outline btn-sm" onclick="removeStudent(${i})">🗑️ Remove</button></td></tr>`).join("");
-    }
-
-    function renderParentPortal() {
-      const id = document.getElementById("parentStudentSelect").value;
-      const s = students.find(x => x.id === id);
-      if (!s) return;
-      document.getElementById("parentPortalContent").innerHTML = `
-        <div class="card">
-          <h3>${s.name} (${s.id})</h3>
-          <p style="font-size:13px; color:var(--muted);">Parent: ${s.parent} • ${s.phone} • ${s.batch}</p>
-          <div style="display:flex; gap:12px; margin-top:10px;">
-            <span class="badge badge-green">Attendance: ${s.att}</span>
-            <span class="badge badge-blue">Performance: ${s.score}</span>
-          </div>
-        </div>`;
-    }
-
-    function sendDemoOtp() {
-      generatedOtp = String(Math.floor(1000 + Math.random() * 9000));
-      showToast(`Demo OTP sent: ${generatedOtp}`);
-    }
-
-    function handleOtpRegister(e) {
+    function sendOtp() { demoOtp = String(Math.floor(1000 + Math.random() * 9000)); showToast(`OTP: ${demoOtp}`); }
+    function registerStudent(e) {
       e.preventDefault();
-      if (!generatedOtp || document.getElementById("regOtp").value.trim() !== generatedOtp) {
-        showToast("Invalid or missing OTP!"); return;
-      }
+      if (!demoOtp || document.getElementById("regOtp").value.trim() !== demoOtp) { showToast("Invalid OTP!"); return; }
       const id = "SC-" + (101 + students.length);
-      const name = document.getElementById("regName").value.trim();
-      const phone = document.getElementById("regPhone").value.trim();
-      students.push({ id, name, parent: document.getElementById("regParent").value.trim(), phone, batch: document.getElementById("regBatch").value, att: "100%", score: "New" });
-      save();
-      e.target.reset();
-      generatedOtp = null;
-      showToast(`Registered ${name} (${id})!`);
+      const st = { id, name: document.getElementById("regName").value.trim(), parent: document.getElementById("regParent").value.trim(), phone: document.getElementById("regPhone").value.trim(), att: 100, testMarks: 80, classPerf: 85, statusToday: "Present" };
+      students.push(st); save();
+      currentUser = { role: "student", ...st }; localStorage.setItem("sc_current_user", JSON.stringify(currentUser));
+      initApp();
+    }
+    function loginUser(e) {
+      e.preventDefault();
+      const id = document.getElementById("loginId").value.trim().toUpperCase();
+      const ph = document.getElementById("loginPhone").value.trim();
+      if (id === "ADMIN") { currentUser = { role: "admin", name: "Aryan Bhaiya (Admin)" }; localStorage.setItem("sc_current_user", JSON.stringify(currentUser)); initApp(); return; }
+      const st = students.find(s => s.id === id && s.phone === ph);
+      if (!st) { showToast("Invalid Student ID or Mobile!"); return; }
+      currentUser = { role: "student", ...st }; localStorage.setItem("sc_current_user", JSON.stringify(currentUser)); initApp();
+    }
+    function logoutUser() { localStorage.removeItem("sc_current_user"); location.reload(); }
+
+    function initApp() {
+      if (!currentUser) return;
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("protectedApp").style.display = "block";
+      document.getElementById("bottomNav").style.display = "flex";
+      document.getElementById("welcomeUserText").textContent = `Logged in as: ${currentUser.name}`;
+      renderLeaderboard(); renderCourses(); renderBooks(); renderPanel();
     }
 
+    function renderLeaderboard() {
+      const ranked = [...students].sort((a, b) => (b.att + b.testMarks + b.classPerf) - (a.att + a.testMarks + a.classPerf));
+      if (currentUser.role === "student" && ranked[0].id === currentUser.id) document.getElementById("winnerBanner").style.display = "block";
+      document.getElementById("leaderboardList").innerHTML = ranked.map((s, idx) => `
+        <div class="lb-row ${idx===0?'lb-winner':''}" onclick="showPublicProfile('${s.id}')">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <strong>#${idx+1}</strong>
+            <div class="avatar">${s.name[0]}</div>
+            <div><strong>${s.name}</strong> ${idx===0?'<span class="badge badge-gold">🏆 Winner</span>':''}<br><small style="color:var(--muted)">Score: ${s.att + s.testMarks + s.classPerf}/300</small></div>
+          </div>
+          <span class="badge badge-blue">View Stats</span>
+        </div>`).join("");
+    }
+    function showPublicProfile(id) {
+      const s = students.find(x => x.id === id);
+      const box = document.getElementById("winnerPublicCard");
+      box.style.display = "block";
+      box.innerHTML = `<strong>${s.name} — Academic Stats</strong><br>Attendance: ${s.att}% • Weekly Tests: ${s.testMarks}% • Class Performance: ${s.classPerf}%`;
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById("courseCouponInput").value.trim().toUpperCase();
+      if (code === "WINNER-PRANGAT-100" || code === "SINGH100") { couponApplied = true; renderCourses(); showToast("🎉 Special Coupon Applied!"); }
+      else showToast("Invalid coupon code.");
+    }
+    function renderCourses() {
+      document.getElementById("coursesList").innerHTML = COURSES.map(c => `
+        <div class="card" style="margin-bottom:0;">
+          <h4>${c.title}</h4>
+          <p style="font-size:18px; font-weight:800; color:var(--gold); margin:6px 0;">${couponApplied ? '₹0 (Coupon Applied)' : '₹' + c.price.toLocaleString()}</p>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Course enrolled!')">${couponApplied ? 'Unlock Now' : 'Enroll Now'}</button>
+        </div>`).join("");
+    }
+    function renderBooks() {
+      document.getElementById("booksList").innerHTML = BOOKS.map(b => `
+        <div class="card" style="margin-bottom:0;">
+          <h4>${b.title}</h4>
+          <p style="font-size:16px; font-weight:800; color:var(--gold); margin:6px 0;">₹${b.price}</p>
+          <a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/918920966881?text=${encodeURIComponent('I want to purchase: ' + b.title + ' (₹' + b.price + ')')}">🛒 Purchase via WhatsApp</a>
+        </div>`).join("");
+    }
+
+    function renderPanel() {
+      if (currentUser.role === "admin") {
+        document.getElementById("adminOnlyView").style.display = "block";
+        document.getElementById("adminAttendanceList").innerHTML = students.map((s, i) => `
+          <div class="lb-row">
+            <div><strong>${s.name}</strong> (${s.id})<br><small>Today: <span class="badge ${s.statusToday==='Present'?'badge-green':'badge-red'}">${s.statusToday}</span></small></div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-danger btn-sm" onclick="markAbsent(${i})">Mark Absent</button>
+              <a class="btn btn-wa btn-sm" target="_blank" href="https://wa.me/91${s.phone}?text=${encodeURIComponent('SINGH CLASSES Report for ' + s.name + ': Attendance ' + s.att + '%, Weekly Test ' + s.testMarks + '%, Today: ' + s.statusToday)}">WhatsApp Parent</a>
+            </div>
+          </div>`).join("");
+      } else {
+        document.getElementById("parentOnlyView").style.display = "block";
+        const s = students.find(x => x.id === currentUser.id);
+        document.getElementById("myWardDetails").innerHTML = `<strong>${s.name}</strong> (${s.id})<br>Parent: ${s.parent} • ${s.phone}<br>Today: <strong>${s.statusToday}</strong> • Attendance: <strong>${s.att}%</strong> • Weekly Test: <strong>${s.testMarks}%</strong>`;
+      }
+    }
+    function markAbsent(i) { students[i].statusToday = "Absent"; students[i].att = Math.max(0, students[i].att - 2); save(); renderPanel(); renderLeaderboard(); showToast(`Marked ${students[i].name} Absent.`); }
     function adminAddStudent(e) {
       e.preventDefault();
-      const id = "SC-" + (101 + students.length);
-      const name = document.getElementById("admName").value.trim();
-      const phone = document.getElementById("admPhone").value.trim();
-      const pass = "SC@" + Math.floor(1000 + Math.random() * 9000);
-      students.push({ id, name, parent: document.getElementById("admParent").value.trim(), phone, batch: document.getElementById("admBatch").value.trim(), att: "90%", score: "85%" });
-      save();
-      e.target.reset();
-      const msg = encodeURIComponent(`Welcome to SINGH CLASSES! 🎉\nDear ${name},\nYour account is ready.\nUsername: ${id}\nPassword: ${pass}\nApp Link: https://singharyan0362-max.github.io/singh-classes-pwa/\n\nWarm Greetings,\nSINGH CLASSES (Aryan Bhaiya)`);
-      window.open(`https://wa.me/91${phone}?text=${msg}`, "_blank");
-      showToast(`Added ${name} & opened WhatsApp greeting!`);
+      const id = "SC-" + (101 + students.length), name = document.getElementById("admName").value.trim(), phone = document.getElementById("admPhone").value.trim();
+      students.push({ id, name, parent: document.getElementById("admParent").value.trim(), phone, att: 100, testMarks: 85, classPerf: 85, statusToday: "Present" });
+      save(); renderPanel(); renderLeaderboard(); e.target.reset();
+      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent('Welcome to SINGH CLASSES! Username: ' + id + ' | Mobile: ' + phone + ' | App: https://singharyan0362-max.github.io/singh-classes-pwa/')}`, "_blank");
     }
-
-    function removeStudent(i) { students.splice(i, 1); save(); showToast("Student removed."); }
-
-    function runStudyAgent() {
-      const ch = document.getElementById("aiChapterInput").value.trim();
-      if (!ch) return;
-      const out = document.getElementById("aiAgentOutput");
-      out.style.display = "block";
-      out.innerHTML = `<strong>📌 Chapter Summary (${ch}):</strong><br>
-        • Core concepts explained in simple Hinglish & English.<br>
-        • Key dates, definitions, and NCERT exam points highlighted.<br><br>
-        <strong>📝 Important Practice Questions:</strong><br>
-        1. Explain the main theme and background of <em>${ch}</em>.<br>
-        2. Write 3 key takeaways from this chapter for CBSE Board Exams.<br>
-        3. Solve the NCERT back-exercise short & long questions.`;
-    }
-
-    renderAll();
-
-    let deferredPrompt = null;
-    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; document.getElementById("installAppBtn").style.display = "inline-flex"; });
-    async function installPWA() { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; document.getElementById("installAppBtn").style.display = "none"; }
-    if ("serviceWorker" in navigator) { navigator.serviceWorker.register("./sw.js").catch(() => {}); }
+    initApp();
   </script>
 </body>
 </html>
