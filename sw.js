@@ -1,5 +1,5 @@
-const CACHE_NAME = 'singh-classes-v3';
-const ASSETS = ['./index.html', './manifest.json', './assets/logo.jpeg'];
+const CACHE_NAME = 'singh-classes-v4';
+const ASSETS = ['./index.html', './manifest.json', './assets/logo.jpeg', './assets/aryan.jpg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(

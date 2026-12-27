@@ -46,18 +46,15 @@
     .screen.active { display: flex; flex-direction: column; }
     .container { max-width: 560px; width: 100%; margin: 0 auto; padding: 14px 16px; flex: 1; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 14px;
+      box-shadow: var(--shadow); margin-bottom: 12px;
     }
     .pill-btn {
       border: none; border-radius: 999px; padding: 11px 18px;
       font-weight: 700; font-size: 13px; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      transition: transform 0.12s ease;
+      transition: transform 0.12s ease; text-decoration: none;
     }
     .pill-btn:active { transform: scale(0.97); }
     .btn-royal { background: var(--royal); color: #fff; width: 100%; box-shadow: 0 6px 16px rgba(36,87,214,0.22); }
@@ -82,10 +79,19 @@
       background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E;
       border-radius: 12px; padding: 8px 12px; font-size: 12px; font-weight: 700;
       display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-      overflow: hidden; white-space: nowrap;
+      overflow: hidden; white-space: nowrap; cursor: pointer;
     }
     .ticker-text { display: inline-block; animation: scrollLeft 18s linear infinite; }
     @keyframes scrollLeft { 0% { transform: translateX(0); } 100% { transform: translateX(-60%); } }
+    .hero-slide {
+      border-radius: 18px; padding: 16px; color: #fff; min-height: 126px;
+      display: none; flex-direction: column; justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(16,29,53,0.18); position: relative; overflow: hidden;
+    }
+    .hero-slide.active { display: flex; }
+    .dots { display: flex; justify-content: center; gap: 6px; margin: 8px 0 12px; }
+    .dot { width: 7px; height: 7px; border-radius: 99px; background: #CBD5E1; cursor: pointer; transition: width 0.2s; }
+    .dot.active { width: 22px; background: var(--royal); }
     .qa-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .qa-item {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
@@ -93,21 +99,17 @@
       display: flex; flex-direction: column; align-items: center; gap: 4px;
       font-size: 10px; font-weight: 700; color: var(--text); box-shadow: var(--shadow);
     }
-    .qa-icon {
-      width: 34px; height: 34px; border-radius: 10px;
-      display: flex; align-items: center; justify-content: center; font-size: 17px;
-    }
+    .qa-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
     .carousel { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; }
     .carousel::-webkit-scrollbar { display: none; }
     .batch-card {
-      min-width: 220px; background: var(--card); border: 1px solid var(--border);
+      min-width: 225px; background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); flex-shrink: 0;
     }
-    .batch-top {
-      padding: 12px 14px; color: #fff; font-weight: 800; font-size: 13px;
-      display: flex; justify-content: space-between; align-items: center;
-    }
+    .batch-top { padding: 12px 14px; color: #fff; font-weight: 800; font-size: 13px; display: flex; justify-content: space-between; align-items: center; }
     .batch-body { padding: 10px 14px 12px; font-size: 11px; color: var(--muted); }
+    .prog-bar { height: 7px; background: #E2E8F0; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .prog-fill { height: 100%; background: var(--royal); border-radius: 99px; }
     .bnav {
       position: fixed; bottom: 0; left: 0; right: 0;
       background: var(--card); border-top: 1px solid var(--border);
@@ -116,7 +118,7 @@
     }
     .bnav button {
       border: none; background: transparent; display: flex; flex-direction: column;
-      align-items: center; gap: 2px; font-size: 11px; font-weight: 600;
+      align-items: center; gap: 2px; font-size: 10px; font-weight: 600;
       color: var(--muted); cursor: pointer;
     }
     .bnav button.act { color: var(--royal); font-weight: 800; }
@@ -138,6 +140,7 @@
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 10px; font-weight: 800; }
     .badge-ok { background: #DCFCE7; color: #166534; }
     .badge-gold { background: #FEF3C7; color: #92400E; }
+    .badge-blue { background: #DBEAFE; color: #1E40AF; }
     .toast {
       position: fixed; top: 18px; left: 50%; transform: translateX(-50%);
       background: var(--navy); color: #fff; padding: 10px 18px;
@@ -155,6 +158,10 @@
       border-radius: 24px 24px 0 0; padding: 20px 18px 28px;
       max-height: 85vh; overflow-y: auto;
     }
+    .att-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; font-size: 11px; margin-top: 8px; }
+    .att-day { padding: 8px 2px; border-radius: 10px; font-weight: 700; border: 1px solid var(--border); background: var(--bg); }
+    .att-p { background: #DCFCE7; color: #166534; border-color: #86EFAC; }
+    .att-a { background: #FEE2E2; color: #991B1B; border-color: #FCA5A5; }
     table.bulk-tbl { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 8px; }
     table.bulk-tbl th, table.bulk-tbl td { border: 1px solid var(--border); padding: 6px 8px; text-align: left; }
     table.bulk-tbl th { background: var(--navy); color: #fff; }
@@ -214,11 +221,6 @@
         </div>
       </div>
       <div style="padding-bottom:12px;">
-        <div style="display:flex; justify-content:center; gap:6px; margin-bottom:16px;">
-          <span style="width:22px; height:6px; border-radius:99px; background:var(--royal);"></span>
-          <span style="width:6px; height:6px; border-radius:99px; background:#CBD5E1;"></span>
-          <span style="width:6px; height:6px; border-radius:99px; background:#CBD5E1;"></span>
-        </div>
         <button class="pill-btn btn-royal" onclick="showScreen('scr-auth')">Next →</button>
       </div>
     </div>
@@ -280,52 +282,62 @@
     </div>
   </section>
 
-  <!-- 4. MAIN STUDENT APP (ADDA247-GRADE DENSITY + LOCKED PALETTE) -->
+  <!-- 4. MAIN STUDENT APP (FLAGSHIP V4) -->
   <section id="scr-app" class="screen" style="padding-bottom:80px;">
     <div id="view-home">
-      <!-- Midnight Navy Curved Header -->
-      <div style="background:var(--navy); color:#fff; padding:16px 16px 18px; border-radius:0 0 26px 26px; box-shadow:0 8px 24px rgba(16,29,53,0.18);">
+      <div style="background:var(--navy); color:#fff; padding:14px 16px 18px; border-radius:0 0 26px 26px; box-shadow:0 8px 24px rgba(16,29,53,0.18);">
         <div class="container" style="padding:0;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
             <button onclick="openModal('modal-menu')" style="background:rgba(255,255,255,0.12); border:none; color:#fff; width:36px; height:36px; border-radius:10px; font-size:18px; cursor:pointer;">☰</button>
             <div style="text-align:center;">
               <div style="font-size:13px; font-weight:800; letter-spacing:0.4px;">SINGH CLASSES</div>
               <div style="font-size:10px; color:var(--saffron); font-weight:700;">Padhai Matlab Aryan Bhaiya</div>
             </div>
-            <button onclick="openModal('modal-notif')" style="position:relative; background:rgba(255,255,255,0.12); border:none; color:#fff; width:36px; height:36px; border-radius:10px; cursor:pointer;">
-              🔔<span style="position:absolute; top:-3px; right:-3px; background:var(--saffron); color:var(--navy); font-size:9px; font-weight:800; width:16px; height:16px; border-radius:50%; display:flex; align-items:center; justify-content:center;">3</span>
-            </button>
+            <div style="display:flex; gap:6px;">
+              <button onclick="toggleTheme()" style="background:rgba(255,255,255,0.12); border:none; color:#fff; width:34px; height:34px; border-radius:10px; cursor:pointer;">🌙</button>
+              <button onclick="openModal('modal-notif')" style="position:relative; background:rgba(255,255,255,0.12); border:none; color:#fff; width:34px; height:34px; border-radius:10px; cursor:pointer;">
+                🔔<span style="position:absolute; top:-3px; right:-3px; background:var(--saffron); color:var(--navy); font-size:9px; font-weight:800; width:15px; height:15px; border-radius:50%; display:flex; align-items:center; justify-content:center;">3</span>
+              </button>
+            </div>
           </div>
-          <h2 id="dashHello" style="font-size:20px; font-weight:800;">Hello, Student! 👋</h2>
-          <p style="font-size:12px; color:#CBD5E1; margin-bottom:12px;">Keep going, you're doing great!</p>
-          <!-- Leaderboard Trophy Banner -->
-          <div style="background:linear-gradient(135deg,#1E40AF,#2457D6); border-radius:18px; padding:12px 14px; display:flex; justify-content:space-between; align-items:center; border:1px solid rgba(255,255,255,0.14);">
-            <div>
-              <div style="display:flex; align-items:center; gap:8px;">
-                <span style="font-size:24px;">🏆</span>
-                <div style="line-height:1.15;">
-                  <div style="font-size:10px; color:#DBEAFE;">Weekly Ranking</div>
-                  <div style="font-size:14px; font-weight:800;">Top 5 This Week!</div>
-                </div>
-              </div>
-              <button class="pill-btn btn-saffron" style="padding:6px 12px; font-size:11px; margin-top:8px;" onclick="showScreen('scr-leaderboard')">View Leaderboard →</button>
+          <h2 id="dashHello" style="font-size:19px; font-weight:800;">Hello, Student! 👋</h2>
+          <p style="font-size:11px; color:#CBD5E1; margin-bottom:10px;">Keep going, you're doing great!</p>
+
+          <!-- Swipeable Hero Banner Carousel -->
+          <div class="hero-slide active" style="background:linear-gradient(135deg,#1E40AF,#2457D6);">
+            <div><span class="badge badge-gold">ADMISSIONS OPEN</span><div style="font-size:16px; font-weight:800; margin-top:6px;">CBSE 2026-27 Board Prep</div><div style="font-size:11px; color:#DBEAFE;">Classes 6–12 • Live Lectures, Notes &amp; Tests</div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+              <button class="pill-btn btn-saffron" style="padding:6px 12px; font-size:11px;" onclick="switchAppTab('courses')">Explore Batches →</button>
+              <span style="font-size:28px;">🎓</span>
             </div>
-            <div style="display:flex; align-items:flex-end; gap:4px;">
-              <div style="width:20px; height:26px; background:rgba(255,255,255,0.28); border-radius:6px 6px 0 0; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center;">2</div>
-              <div style="width:24px; height:40px; background:var(--saffron); color:var(--navy); border-radius:6px 6px 0 0; font-size:12px; font-weight:800; display:flex; align-items:center; justify-content:center;">1</div>
-              <div style="width:20px; height:20px; background:rgba(255,255,255,0.22); border-radius:6px 6px 0 0; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center;">3</div>
+          </div>
+          <div class="hero-slide" style="background:linear-gradient(135deg,#0F172A,#1E3A8A);">
+            <div><span class="badge badge-ok">FREE QUIZ</span><div style="font-size:16px; font-weight:800; margin-top:6px;">Polity, Science &amp; History</div><div style="font-size:11px; color:#CBD5E1;">Daily MCQ Practice with Instant Score</div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+              <button class="pill-btn btn-saffron" style="padding:6px 12px; font-size:11px;" onclick="switchAppTab('tests')">Attempt Quiz →</button>
+              <span style="font-size:28px;">🏆</span>
             </div>
+          </div>
+          <div class="hero-slide" style="background:linear-gradient(135deg,#0F766E,#115E59);">
+            <div><span class="badge badge-gold">SKILLS + NOTES</span><div style="font-size:16px; font-weight:800; margin-top:6px;">Books, Notes &amp; PYQ Store</div><div style="font-size:11px; color:#CCFBF1;">Order Study Material Directly on WhatsApp</div></div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px;">
+              <button class="pill-btn btn-saffron" style="padding:6px 12px; font-size:11px;" onclick="showScreen('scr-store')">Open Store →</button>
+              <span style="font-size:28px;">📦</span>
+            </div>
+          </div>
+          <div class="dots" style="margin-bottom:2px;">
+            <span class="dot active" onclick="goSlide(0)"></span>
+            <span class="dot" onclick="goSlide(1)"></span>
+            <span class="dot" onclick="goSlide(2)"></span>
           </div>
         </div>
       </div>
 
       <div class="container">
-        <!-- Live Updates Ticker (Adda247-style) -->
-        <div class="ticker" onclick="showScreen('scr-updates')" style="cursor:pointer;">
+        <!-- Live Updates Ticker -->
+        <div class="ticker" onclick="showScreen('scr-updates')">
           <span class="badge badge-gold">UPDATES</span>
-          <div style="overflow:hidden; flex:1;">
-            <span class="ticker-text">CBSE 2026-27 Prep • Official NCERT Textbooks • Polity Mock Test – 01 Live • Daily Practice Problems Updated • </span>
-          </div>
+          <div style="overflow:hidden; flex:1;"><span class="ticker-text">CBSE 2026-27 Prep • Official NCERT Textbooks • Polity Mock Test – 01 Live • Study Packs Available in Store • </span></div>
         </div>
 
         <!-- 4x2 Quick-Access Icon Grid -->
@@ -334,13 +346,39 @@
           <div class="qa-item" onclick="switchAppTab('tests')"><div class="qa-icon" style="background:#FEF3C7;">📝</div>Daily Quiz</div>
           <div class="qa-item" onclick="showScreen('scr-library')"><div class="qa-icon" style="background:#ECFDF5;">📖</div>NCERT</div>
           <div class="qa-item" onclick="openVideo('Polity – Chapter 1')"><div class="qa-icon" style="background:#EEF2FF;">▶️</div>Videos</div>
-          <div class="qa-item" onclick="showScreen('scr-updates')"><div class="qa-icon" style="background:#FFF7ED;">📰</div>CBSE News</div>
-          <div class="qa-item" onclick="switchAppTab('courses'); document.getElementById('doubtInput').focus();"><div class="qa-icon" style="background:#F0FDF4;">💬</div>Doubt Box</div>
-          <div class="qa-item" onclick="showScreen('scr-leaderboard')"><div class="qa-icon" style="background:#FEF9C3;">🏆</div>Rankings</div>
-          <div class="qa-item" onclick="openModal('modal-menu')"><div class="qa-icon" style="background:#F1F5F9;">🏅</div>PCSDT</div>
+          <div class="qa-item" onclick="showScreen('scr-store')"><div class="qa-icon" style="background:#FFF7ED;">🛒</div>Books Store</div>
+          <div class="qa-item" onclick="showScreen('scr-attendance')"><div class="qa-icon" style="background:#F0FDF4;">📅</div>Attendance</div>
+          <div class="qa-item" onclick="showScreen('scr-fees')"><div class="qa-icon" style="background:#FEF9C3;">💳</div>Fees</div>
+          <div class="qa-item" onclick="showScreen('scr-about')"><div class="qa-icon" style="background:#F1F5F9;">🏅</div>About / PCSDT</div>
         </div>
 
-        <!-- Featured Batches Horizontal Carousel -->
+        <!-- Live Next Test Countdown -->
+        <div class="card" style="background:var(--navy); color:#fff; display:flex; justify-content:space-between; align-items:center; border:none;">
+          <div>
+            <div style="font-size:10px; color:var(--saffron); font-weight:800; text-transform:uppercase;">Live Countdown • Next Test</div>
+            <strong style="font-size:14px;">Polity Mock Test – 01</strong>
+            <div id="liveCountdown" style="font-size:12px; color:#93C5FD; font-weight:700; margin-top:2px;">Starts in 02:14:35</div>
+          </div>
+          <button class="pill-btn btn-saffron" style="padding:8px 14px; font-size:12px; white-space:nowrap;" onclick="switchAppTab('tests')">Start Now →</button>
+        </div>
+
+        <!-- Continue Learning Progress Card -->
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <strong style="font-size:14px;">Continue Learning</strong>
+            <span style="font-size:11px; color:var(--royal); font-weight:700; cursor:pointer;" onclick="switchAppTab('courses')">All Courses →</span>
+          </div>
+          <div style="margin-bottom:10px;">
+            <div style="display:flex; justify-content:space-between; font-size:12px;"><span><strong>Polity Pro</strong> (Ch. 1)</span><span style="color:var(--royal); font-weight:700;">40%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:40%;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px;"><span><strong>Class 6–10 Science</strong></span><span style="color:var(--royal); font-weight:700;">65%</span></div>
+            <div class="prog-bar"><div class="prog-fill" style="width:65%; background:var(--saffron);"></div></div>
+          </div>
+        </div>
+
+        <!-- Featured Batches Carousel -->
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
           <h3 style="font-size:15px;">Featured Batches</h3>
           <span style="font-size:12px; color:var(--royal); font-weight:700; cursor:pointer;" onclick="switchAppTab('courses')">View All →</span>
@@ -356,30 +394,11 @@
           </div>
           <div class="batch-card">
             <div class="batch-top" style="background:#0F766E;"><span>Skills Development</span><span>💻</span></div>
-            <div class="batch-body">Computer Basics &amp; Spoken English<br/><a class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; margin-top:8px; width:100%; text-decoration:none;" target="_blank" href="https://wa.me/918920964189">Enquire →</a></div>
+            <div class="batch-body">Computer Basics &amp; Spoken English<br/><a class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; margin-top:8px; width:100%;" target="_blank" href="https://wa.me/918920964189">Enquire →</a></div>
           </div>
         </div>
 
-        <!-- Next Test Banner -->
-        <div class="card" style="background:var(--navy); color:#fff; display:flex; justify-content:space-between; align-items:center; border:none;">
-          <div>
-            <div style="font-size:10px; color:var(--saffron); font-weight:800; text-transform:uppercase;">Next Test</div>
-            <strong style="font-size:14px;">Polity Mock Test – 01</strong>
-            <div style="font-size:11px; color:#CBD5E1;">CBSE 2026-27 • 10 Mins Quick Test</div>
-          </div>
-          <button class="pill-btn btn-saffron" style="padding:8px 14px; font-size:12px; white-space:nowrap;" onclick="switchAppTab('tests')">Start Now →</button>
-        </div>
-
-        <!-- Institutional Recognition -->
-        <div class="card" style="display:flex; justify-content:space-between; align-items:center; border-left:4px solid var(--saffron);">
-          <div>
-            <strong style="font-size:13px;">🏅 Institutional Recognition</strong>
-            <div style="font-size:11px; color:var(--muted);">View PCSDT Approval Certificate</div>
-          </div>
-          <a href="./assets/pcsdt_certificate.pdf" target="_blank" class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; text-decoration:none;">View PDF</a>
-        </div>
-
-        <a class="pill-btn btn-whatsapp" style="text-decoration:none;" target="_blank" href="https://wa.me/918920964189?text=Namaste%20Aryan%20Bhaiya%2C%20I%20have%20a%20query%20regarding%20Singh%20Classes.">
+        <a class="pill-btn btn-whatsapp" target="_blank" href="https://wa.me/918920964189?text=Namaste%20Aryan%20Bhaiya%2C%20I%20have%20a%20query%20regarding%20Singh%20Classes.">
           💬 WhatsApp Aryan Bhaiya (8920964189)
         </a>
       </div>
@@ -403,49 +422,60 @@
           <div>
             <strong style="font-size:14px;">Class 6–10 • Science</strong>
             <div style="font-size:11px; color:var(--muted); margin:3px 0 8px;">Physics, Chemistry &amp; Biology • NCERT Lectures + Notes</div>
-            <button class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; color:var(--royal); background:#EFF6FF;" onclick="openVideo('Class 6–10 Science')">Start Learning →</button>
+            <div style="display:flex; gap:6px;">
+              <button class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; color:var(--royal); background:#EFF6FF;" onclick="openVideo('Class 6–10 Science')">Start →</button>
+              <button class="pill-btn btn-outline" style="padding:6px 10px; font-size:11px;" onclick="toggleBookmark('Class 6–10 Science')">🔖 Save</button>
+            </div>
           </div>
-          <div style="width:66px; height:60px; border-radius:14px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">🔬</div>
+          <div style="width:62px; height:60px; border-radius:14px; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">🔬</div>
         </div>
         <div class="card course-item" data-cat="6-10" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div>
             <strong style="font-size:14px;">Class 6–10 • Social Science</strong>
             <div style="font-size:11px; color:var(--muted); margin:3px 0 8px;">History, Geography, Civics &amp; Economics</div>
-            <button class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; color:var(--royal); background:#EFF6FF;" onclick="openVideo('Class 6–10 Social Science')">Start Learning →</button>
+            <div style="display:flex; gap:6px;">
+              <button class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; color:var(--royal); background:#EFF6FF;" onclick="openVideo('Class 6–10 Social Science')">Start →</button>
+              <button class="pill-btn btn-outline" style="padding:6px 10px; font-size:11px;" onclick="toggleBookmark('Class 6–10 Social Science')">🔖 Save</button>
+            </div>
           </div>
-          <div style="width:66px; height:60px; border-radius:14px; background:var(--royal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">🌍</div>
+          <div style="width:62px; height:60px; border-radius:14px; background:var(--royal); color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">🌍</div>
         </div>
         <div class="card course-item" data-cat="11-12" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div>
             <strong style="font-size:14px;">Class 11–12 • Polity Pro</strong>
             <div style="font-size:11px; color:var(--muted); margin:3px 0 8px;">NCERT + PYQs by Aryan Bhaiya</div>
-            <button class="pill-btn btn-saffron" style="padding:6px 12px; font-size:11px;" onclick="openVideo('Polity – Chapter 1')">Start Learning →</button>
+            <div style="display:flex; gap:6px;">
+              <button class="pill-btn btn-saffron" style="padding:6px 12px; font-size:11px;" onclick="openVideo('Polity – Chapter 1')">Watch →</button>
+              <button class="pill-btn btn-outline" style="padding:6px 10px; font-size:11px;" onclick="toggleBookmark('Polity Pro')">🔖 Save</button>
+            </div>
           </div>
-          <div style="width:66px; height:60px; border-radius:14px; background:var(--saffron); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">🏛</div>
+          <div style="width:62px; height:60px; border-radius:14px; background:var(--saffron); color:var(--navy); display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">🏛</div>
         </div>
         <div class="card course-item" data-cat="11-12" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div>
             <strong style="font-size:14px;">Class 11–12 • History, Eco &amp; Geo</strong>
             <div style="font-size:11px; color:var(--muted); margin:3px 0 8px;">Humanities Special • Add-On Lectures</div>
-            <a class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; text-decoration:none;" target="_blank" href="https://wa.me/918920964189?text=I%20want%20details%20for%20Class%2011-12%20Economics%20%2F%20Geography">Enquire →</a>
+            <a class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px;" target="_blank" href="https://wa.me/918920964189?text=I%20want%20details%20for%20Class%2011-12%20Economics%20%2F%20Geography">Enquire →</a>
           </div>
-          <div style="width:66px; height:60px; border-radius:14px; background:#1E293B; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">📖</div>
+          <div style="width:62px; height:60px; border-radius:14px; background:#1E293B; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">📖</div>
         </div>
         <div class="card course-item" data-cat="skills" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
           <div>
             <strong style="font-size:14px;">Skills Development Programme</strong>
             <div style="font-size:11px; color:var(--muted); margin:3px 0 8px;">Computer Basics &amp; Spoken English</div>
-            <a class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px; text-decoration:none;" target="_blank" href="https://wa.me/918920964189?text=I%20want%20to%20join%20Skills%20Development">Explore →</a>
+            <a class="pill-btn btn-outline" style="padding:6px 12px; font-size:11px;" target="_blank" href="https://wa.me/918920964189?text=I%20want%20to%20join%20Skills%20Development">Explore →</a>
           </div>
-          <div style="width:66px; height:60px; border-radius:14px; background:#0F766E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">💻</div>
+          <div style="width:62px; height:60px; border-radius:14px; background:#0F766E; color:#fff; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0;">💻</div>
         </div>
       </div>
 
+      <!-- Persistent 24x7 Doubt Box -->
       <div class="card">
         <strong>💬 24×7 Student Doubt Box</strong>
-        <p style="font-size:12px; color:var(--muted); margin:4px 0 8px;">Ask any chapter doubt when Aryan Bhaiya is offline:</p>
+        <p style="font-size:12px; color:var(--muted); margin:4px 0 8px;">Ask any chapter doubt when Aryan Bhaiya is offline (saved on device):</p>
         <input id="doubtInput" placeholder="Type your doubt here..." />
         <button class="pill-btn btn-royal" onclick="submitDoubt()">Submit Doubt</button>
+        <div id="doubtList" style="margin-top:10px; font-size:12px;"></div>
       </div>
     </div>
 
@@ -495,16 +525,24 @@
         <p style="font-size:12px; color:var(--muted);">Batch 2026-27 • Singh Classes</p>
         <div class="stat-grid" style="margin-top:14px; padding-top:12px; border-top:1px solid var(--border);">
           <div><strong>5</strong><div style="font-size:11px; color:var(--muted);">Courses</div></div>
-          <div style="border-inline:1px solid var(--border);"><strong>12</strong><div style="font-size:11px; color:var(--muted);">Tests</div></div>
+          <div style="border-inline:1px solid var(--border);"><strong id="profTestsCount">0</strong><div style="font-size:11px; color:var(--muted);">Taken</div></div>
           <div><strong>Active</strong><div style="font-size:11px; color:var(--success); font-weight:700;">Status</div></div>
         </div>
       </div>
 
+      <div id="bookmarksCard" class="card" style="display:none;">
+        <strong style="font-size:14px;">🔖 Saved Bookmarks</strong>
+        <div id="bookmarksList" style="margin-top:6px; font-size:12px; color:var(--muted);"></div>
+      </div>
+
       <div class="card" style="padding:0; overflow:hidden;">
         <div class="menu-item" onclick="showScreen('scr-leaderboard')"><span>🏆 Leaderboard</span><span>›</span></div>
+        <div class="menu-item" onclick="showScreen('scr-attendance')"><span>📅 My Attendance</span><span>›</span></div>
+        <div class="menu-item" onclick="showScreen('scr-fees')"><span>💳 Fees &amp; Receipts</span><span>›</span></div>
+        <div class="menu-item" onclick="showScreen('scr-store')"><span>🛒 Books &amp; Notes Store</span><span>›</span></div>
         <div class="menu-item" onclick="showScreen('scr-library')"><span>📖 Digital NCERT Library</span><span>›</span></div>
         <div class="menu-item" onclick="showScreen('scr-updates')"><span>📰 CBSE &amp; NCERT Updates</span><span>›</span></div>
-        <a class="menu-item" href="./assets/pcsdt_certificate.pdf" target="_blank"><span>🏅 PCSDT Approval Certificate</span><span>›</span></a>
+        <div class="menu-item" onclick="showScreen('scr-about')"><span>🏅 About &amp; PCSDT Recognition</span><span>›</span></div>
         <a class="menu-item" href="https://wa.me/918920964189" target="_blank"><span>❓ Help &amp; Support (WhatsApp)</span><span>›</span></a>
         <div class="menu-item" onclick="logout()" style="color:var(--danger);"><span>🚪 Logout</span><span>›</span></div>
       </div>
@@ -544,12 +582,84 @@
     </div>
   </section>
 
-  <!-- 6. DIGITAL NCERT LIBRARY -->
+  <!-- 6. BOOKS & STUDY MATERIAL STORE -->
+  <section id="scr-store" class="screen">
+    <div style="background:var(--navy); color:#fff; padding:16px; border-radius:0 0 24px 24px;">
+      <div class="container" style="padding:0;"><button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">← Books &amp; Notes Store</button></div>
+    </div>
+    <div class="container">
+      <div class="card" style="background:linear-gradient(135deg,#F59E0B,#D97706); color:var(--navy); border:none;">
+        <div style="font-size:11px; font-weight:800;">SPECIAL STUDENT OFFER</div>
+        <div style="font-size:15px; font-weight:800;">Use Code: ARYAN20 for Enquiry Discount</div>
+      </div>
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div><strong style="font-size:14px;">Class 11–12 Polity PYQ + Notes Pack</strong><div style="font-size:11px; color:var(--muted);">Singh Classes Original • PDF &amp; Print</div></div>
+        <a class="pill-btn btn-saffron" style="padding:7px 12px; font-size:11px; white-space:nowrap;" target="_blank" href="https://wa.me/918920964189?text=I%20want%20Polity%20PYQ%20%2B%20Notes%20Pack%20(Code:%20ARYAN20)">Order</a>
+      </div>
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div><strong style="font-size:14px;">Class 6–10 Science &amp; SST Workbook</strong><div style="font-size:11px; color:var(--muted);">Chapter-wise Worksheets &amp; MCQs</div></div>
+        <a class="pill-btn btn-saffron" style="padding:7px 12px; font-size:11px; white-space:nowrap;" target="_blank" href="https://wa.me/918920964189?text=I%20want%20Class%206-10%20Science%20%26%20SST%20Workbook">Order</a>
+      </div>
+      <div class="card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+        <div><strong style="font-size:14px;">Class 11–12 Eco &amp; Geography Notes</strong><div style="font-size:11px; color:var(--muted);">Add-on Complete Bundle</div></div>
+        <a class="pill-btn btn-saffron" style="padding:7px 12px; font-size:11px; white-space:nowrap;" target="_blank" href="https://wa.me/918920964189?text=I%20want%20Class%2011-12%20Eco%20%26%20Geography%20Notes">Order</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ATTENDANCE TRACKER -->
+  <section id="scr-attendance" class="screen">
+    <div style="background:var(--navy); color:#fff; padding:16px; border-radius:0 0 24px 24px;">
+      <div class="container" style="padding:0;"><button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">← My Attendance</button></div>
+    </div>
+    <div class="container">
+      <div class="card">
+        <strong style="font-size:14px;">Monthly Attendance Overview</strong>
+        <p style="font-size:12px; color:var(--muted); margin-top:2px;">Tap any day to mark Present (P) / Absent (A) preview locally. Live sync requires Supabase.</p>
+        <div id="attCalendar" class="att-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. FEES & RECEIPTS -->
+  <section id="scr-fees" class="screen">
+    <div style="background:var(--navy); color:#fff; padding:16px; border-radius:0 0 24px 24px;">
+      <div class="container" style="padding:0;"><button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">← Fees &amp; Receipts</button></div>
+    </div>
+    <div class="container">
+      <div class="card">
+        <span class="badge badge-blue">VERIFIED RECORDS ONLY</span>
+        <h3 style="font-size:15px; margin:6px 0 4px;">Institute Fee Status</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">Your official fee ledger and payment receipts will appear here once linked to your Supabase account.</p>
+        <a class="pill-btn btn-whatsapp" target="_blank" href="https://wa.me/918920964189?text=Namaste%20Aryan%20Bhaiya%2C%20please%20share%20my%20fee%20status%20%2F%20receipt.">💬 Request Fee Receipt on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. ABOUT & PCSDT RECOGNITION -->
+  <section id="scr-about" class="screen">
+    <div style="background:var(--navy); color:#fff; padding:16px; border-radius:0 0 24px 24px;">
+      <div class="container" style="padding:0;"><button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">← About Singh Classes</button></div>
+    </div>
+    <div class="container">
+      <div class="card" style="text-align:center;">
+        <img src="./assets/aryan.jpg" alt="Aryan Bhaiya" style="width:92px; height:92px; border-radius:50%; object-fit:cover; border:3px solid var(--saffron); margin-bottom:10px;" onerror="this.style.display='none'" />
+        <h3 style="font-size:17px;">Aryan Bhaiya</h3>
+        <p style="font-size:12px; color:var(--royal); font-weight:700;">Founder &amp; Educator • Padhai Matlab Aryan Bhaiya</p>
+        <p style="font-size:12px; color:var(--muted); margin-top:8px;">SINGH CLASSES COACHING CENTRE &amp; SKILLS DEVELOPMENT INSTITUTE</p>
+      </div>
+      <div class="card">
+        <strong style="font-size:14px;">🏅 PCSDT Approval Certificate</strong>
+        <p style="font-size:12px; color:var(--muted); margin:4px 0 12px;">View the official institutional approval certificate PDF.</p>
+        <a class="pill-btn btn-royal" href="./assets/pcsdt_certificate.pdf" target="_blank">View Official Certificate PDF →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. DIGITAL NCERT LIBRARY -->
   <section id="scr-library" class="screen">
     <div style="background:var(--navy); color:#fff; padding:16px; border-radius:0 0 24px 24px;">
-      <div class="container" style="padding:0;">
-        <button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">← Digital Learning Library</button>
-      </div>
+      <div class="container" style="padding:0;"><button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">← Digital Learning Library</button></div>
     </div>
     <div class="container">
       <div class="card" style="padding:0; overflow:hidden;">
@@ -561,12 +671,10 @@
     </div>
   </section>
 
-  <!-- 7. EDUCATION UPDATES CENTRE -->
+  <!-- 11. EDUCATION UPDATES CENTRE -->
   <section id="scr-updates" class="screen">
     <div style="background:var(--navy); color:#fff; padding:16px; border-radius:0 0 24px 24px;">
-      <div class="container" style="padding:0;">
-        <button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">← CBSE &amp; NCERT Updates</button>
-      </div>
+      <div class="container" style="padding:0;"><button onclick="showScreen('scr-app')" style="background:transparent; border:none; color:#fff; font-weight:700; font-size:14px; cursor:pointer;">← CBSE &amp; NCERT Updates</button></div>
     </div>
     <div class="container">
       <div class="card">
@@ -583,7 +691,7 @@
     </div>
   </section>
 
-  <!-- 8. LEADERBOARD -->
+  <!-- 12. LEADERBOARD -->
   <section id="scr-leaderboard" class="screen">
     <div style="background:var(--navy); color:#fff; padding:16px 16px 24px; border-radius:0 0 28px 28px;">
       <div class="container" style="padding:0;">
@@ -608,7 +716,7 @@
     </div>
   </section>
 
-  <!-- 9. PARENT DASHBOARD -->
+  <!-- 13. PARENT PORTAL -->
   <section id="scr-parent" class="screen">
     <div style="background:var(--navy); color:#fff; padding:20px 16px 24px; border-radius:0 0 28px 28px;">
       <div class="container" style="padding:0; display:flex; justify-content:space-between; align-items:center;">
@@ -626,11 +734,11 @@
         <strong style="font-size:14px;">🔒 Strict Parent-Child Privacy</strong>
         <p style="font-size:12px; color:var(--muted); margin-top:4px;">Each parent account only accesses their linked child's records via Supabase Row-Level Security.</p>
       </div>
-      <a class="pill-btn btn-whatsapp" style="text-decoration:none;" target="_blank" href="https://wa.me/918920964189?text=Namaste%20Aryan%20Bhaiya%2C%20I%20am%20a%20parent%20enquiring%20about%20my%20child.">💬 WhatsApp Aryan Bhaiya (8920964189)</a>
+      <a class="pill-btn btn-whatsapp" target="_blank" href="https://wa.me/918920964189?text=Namaste%20Aryan%20Bhaiya%2C%20I%20am%20a%20parent%20enquiring%20about%20my%20child.">💬 WhatsApp Aryan Bhaiya (8920964189)</a>
     </div>
   </section>
 
-  <!-- 10. ADMIN PANEL (ARYAN BHAIYA) -->
+  <!-- 14. ADMIN PANEL (ARYAN BHAIYA) -->
   <section id="scr-admin" class="screen">
     <div style="background:var(--navy); color:#fff; padding:20px 16px 24px; border-radius:0 0 28px 28px;">
       <div class="container" style="padding:0; display:flex; justify-content:space-between; align-items:center;">
@@ -659,6 +767,7 @@
       <div class="card" style="padding:0; overflow:hidden;">
         <div class="menu-item" onclick="showScreen('scr-app')"><span>📱 Preview Student App</span><span>›</span></div>
         <div class="menu-item" onclick="showScreen('scr-parent')"><span>👪 Preview Parent Portal</span><span>›</span></div>
+        <div class="menu-item" onclick="showScreen('scr-store')"><span>🛒 Books &amp; Notes Store</span><span>›</span></div>
         <div class="menu-item" onclick="showScreen('scr-updates')"><span>📰 CBSE &amp; NCERT Updates</span><span>›</span></div>
         <a class="menu-item" href="./assets/pcsdt_certificate.pdf" target="_blank"><span>🏅 View PCSDT Certificate</span><span>›</span></a>
         <a class="menu-item" href="https://wa.me/918920964189" target="_blank"><span>💬 Official WhatsApp (8920964189)</span><span>›</span></a>
@@ -671,18 +780,22 @@
     <div class="modal-sheet">
       <h3 style="margin-bottom:10px;">Singh Classes Menu</h3>
       <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-app'); switchAppTab('home');"><span>🏠 Dashboard</span><span>›</span></div>
+      <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-store');"><span>🛒 Books &amp; Notes Store</span><span>›</span></div>
+      <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-attendance');"><span>📅 Attendance</span><span>›</span></div>
+      <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-fees');"><span>💳 Fees &amp; Receipts</span><span>›</span></div>
       <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-library');"><span>📖 Digital NCERT Library</span><span>›</span></div>
       <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-updates');"><span>📰 CBSE &amp; NCERT Updates</span><span>›</span></div>
       <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-leaderboard');"><span>🏆 Leaderboard</span><span>›</span></div>
       <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-parent');"><span>👪 Parent Portal</span><span>›</span></div>
       <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-admin');"><span>🛡 Admin Panel (Aryan Bhaiya)</span><span>›</span></div>
-      <a class="menu-item" href="./assets/pcsdt_certificate.pdf" target="_blank"><span>🏅 Institutional Recognition (PCSDT)</span><span>›</span></a>
+      <div class="menu-item" onclick="closeModal(null,'modal-menu'); showScreen('scr-about');"><span>🏅 About &amp; PCSDT Certificate</span><span>›</span></div>
     </div>
   </div>
   <div id="modal-notif" class="modal-bg" onclick="closeModal(event, 'modal-notif')">
     <div class="modal-sheet">
       <h3 style="margin-bottom:10px;">🔔 Notifications</h3>
       <div class="card"><strong style="font-size:13px;">CBSE 2026-27 Prep</strong><p style="font-size:12px; color:var(--muted);">Polity, Science &amp; History Quick Tests are live in the Tests tab.</p></div>
+      <div class="card"><strong style="font-size:13px;">Books &amp; Notes Store</strong><p style="font-size:12px; color:var(--muted);">Order original Singh Classes notes using code ARYAN20.</p></div>
       <div class="card"><strong style="font-size:13px;">Official NCERT Portal</strong><p style="font-size:12px; color:var(--muted);">Access free Class 1–12 textbooks in the Digital Library.</p></div>
     </div>
   </div>
@@ -690,19 +803,44 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    let currentRole = 'student', mobOtp = null, emailOtp = null, bulkRows = [];
+    let currentRole = 'student', mobOtp = null, emailOtp = null, bulkRows = [], slideIdx = 0;
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       window.scrollTo(0, 0);
+      if (id === 'scr-attendance') renderAttendance();
     }
     function showToast(m) {
       const t = document.getElementById('toast');
       t.textContent = m; t.classList.add('show');
       setTimeout(() => t.classList.remove('show'), 3200);
     }
+    function toggleTheme() {
+      const r = document.documentElement;
+      r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+    }
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(e, id) { if (!e || e.target.id === id) document.getElementById(id).classList.remove('open'); }
+
+    // Hero Carousel
+    function goSlide(idx) {
+      slideIdx = idx;
+      document.querySelectorAll('.hero-slide').forEach((el, i) => el.classList.toggle('active', i === idx));
+      document.querySelectorAll('.dots .dot').forEach((el, i) => el.classList.toggle('active', i === idx));
+    }
+    setInterval(() => goSlide((slideIdx + 1) % 3), 4500);
+
+    // Live Countdown
+    let cdSec = 8075;
+    setInterval(() => {
+      if (cdSec > 0) cdSec--;
+      const h = String(Math.floor(cdSec / 3600)).padStart(2,'0');
+      const m = String(Math.floor((cdSec % 3600) / 60)).padStart(2,'0');
+      const s = String(cdSec % 60).padStart(2,'0');
+      const el = document.getElementById('liveCountdown');
+      if (el) el.textContent = `Starts in ${h}:${m}:${s}`;
+    }, 1000);
+
     function selectRole(role) {
       currentRole = role;
       ['student','parent','admin'].forEach(r => document.getElementById('role' + r[0].toUpperCase() + r.slice(1)).classList.toggle('active', r === role));
@@ -746,6 +884,8 @@
         document.getElementById('view-' + t).style.display = t === tab ? 'block' : 'none';
         document.getElementById('nav-' + t).classList.toggle('act', t === tab);
       });
+      if (tab === 'profile') renderBookmarks();
+      if (tab === 'courses') renderDoubts();
     }
     function filterCourses(cat, btn) {
       btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
@@ -762,17 +902,61 @@
       btn.style.color = 'var(--royal)'; btn.style.borderBottom = '3px solid var(--royal)';
       const body = document.getElementById('videoTabBody');
       if (tab === 'notes') body.innerHTML = `<div class="card"><h3 style="font-size:15px;margin-bottom:8px;">Key Points:</h3><div style="font-size:13px;display:flex;flex-direction:column;gap:6px;margin-bottom:14px;"><div>✅ Preamble & Core Values</div><div>✅ Fundamental Rights (Art 12–35)</div><div>✅ Directive Principles (DPSP)</div></div><button class="pill-btn btn-royal" onclick="showToast('Notes download queued!')">Download Notes ↓</button></div>`;
-      else if (tab === 'pdf') body.innerHTML = `<div class="card"><strong>📄 Chapter PDF & NCERT</strong><p style="font-size:12px;color:var(--muted);margin:6px 0 12px;">Access official NCERT textbooks.</p><a class="pill-btn btn-outline" style="width:100%;text-decoration:none;" href="https://ncert.nic.in/textbook.php" target="_blank">Open Official NCERT Portal →</a></div>`;
+      else if (tab === 'pdf') body.innerHTML = `<div class="card"><strong>📄 Chapter PDF & NCERT</strong><p style="font-size:12px;color:var(--muted);margin:6px 0 12px;">Access official NCERT textbooks.</p><a class="pill-btn btn-outline" style="width:100%;" href="https://ncert.nic.in/textbook.php" target="_blank">Open Official NCERT Portal →</a></div>`;
       else body.innerHTML = `<div class="card"><strong>💬 Ask a Chapter Doubt</strong><input placeholder="Write your doubt..." /><button class="pill-btn btn-royal" onclick="showToast('Doubt submitted to Aryan Bhaiya!')">Send Doubt</button></div>`;
+    }
+
+    // Persistent Bookmarks & Doubts
+    function toggleBookmark(name) {
+      const list = JSON.parse(localStorage.getItem('sc_bookmarks') || '[]');
+      if (!list.includes(name)) { list.push(name); localStorage.setItem('sc_bookmarks', JSON.stringify(list)); showToast(`Saved "${name}"`); }
+      else showToast(`"${name}" is already saved.`);
+    }
+    function renderBookmarks() {
+      const list = JSON.parse(localStorage.getItem('sc_bookmarks') || '[]');
+      const card = document.getElementById('bookmarksCard');
+      if (list.length) {
+        card.style.display = 'block';
+        document.getElementById('bookmarksList').innerHTML = list.map(i => `• ${i}`).join('<br/>');
+      }
+      document.getElementById('profTestsCount').textContent = localStorage.getItem('sc_tests_taken') || '0';
     }
     function submitDoubt() {
       const d = document.getElementById('doubtInput').value.trim();
       if (!d) return;
+      const list = JSON.parse(localStorage.getItem('sc_doubts') || '[]');
+      list.unshift(d);
+      localStorage.setItem('sc_doubts', JSON.stringify(list.slice(0, 10)));
       document.getElementById('doubtInput').value = '';
+      renderDoubts();
       showToast('Doubt saved! Aryan Bhaiya will reply soon.');
     }
+    function renderDoubts() {
+      const list = JSON.parse(localStorage.getItem('sc_doubts') || '[]');
+      const el = document.getElementById('doubtList');
+      if (el) el.innerHTML = list.map(d => `<div style="padding:6px 8px;border-radius:8px;background:var(--bg);margin-top:4px;">❓ ${d}</div>`).join('');
+    }
 
-    // Multi-Subject Interactive Quiz Bank
+    // Attendance Calendar
+    function renderAttendance() {
+      const grid = document.getElementById('attCalendar');
+      const saved = JSON.parse(localStorage.getItem('sc_att') || '{}');
+      grid.innerHTML = '';
+      for (let d = 1; d <= 28; d++) {
+        const st = saved[d] || '';
+        const div = document.createElement('div');
+        div.className = 'att-day ' + (st === 'P' ? 'att-p' : st === 'A' ? 'att-a' : '');
+        div.textContent = st ? `${d} ${st}` : d;
+        div.onclick = () => {
+          saved[d] = saved[d] === 'P' ? 'A' : saved[d] === 'A' ? '' : 'P';
+          localStorage.setItem('sc_att', JSON.stringify(saved));
+          renderAttendance();
+        };
+        grid.appendChild(div);
+      }
+    }
+
+    // Multi-Subject Quiz
     const quizBanks = {
       polity: { title: 'Polity Mock Test – 01', qs: [
         { q: 'Which part of the Indian Constitution contains Fundamental Rights?', opts: ['Part II', 'Part III', 'Part IV', 'Part V'], a: 1 },
@@ -842,6 +1026,7 @@
       document.getElementById('quizRunner').style.display = 'none';
       document.getElementById('quizResult').style.display = 'block';
       document.getElementById('quizScoreText').textContent = `Score: ${qScore} / ${list.length} (${Math.round((qScore/list.length)*100)}%)`;
+      localStorage.setItem('sc_tests_taken', String(Number(localStorage.getItem('sc_tests_taken') || '0') + 1));
     }
     function resetQuiz() {
       clearInterval(qTimer);
@@ -850,7 +1035,7 @@
       document.getElementById('testIntroCard').style.display = 'block';
     }
 
-    // Bulk CSV Student Registration
+    // Bulk CSV & Invite Links
     function downloadCsvTemplate() {
       const csv = "Student Name,Father Name,Class,Batch,Subjects,Course,Academic Session,Student ID\nRahul Sharma,Ramesh Sharma,Class 10,Batch A,Science & SST,Board Prep,2026-27,\n";
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'singh_classes_bulk_template.csv'; a.click();
@@ -881,10 +1066,7 @@
       bulkRows.forEach(r => { csv += `${r.sid},${r.name},${r.cls},${r.uname},${r.dup?'YES':'NO'},${r.link}\n`; });
       const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'singh_classes_registration_report.csv'; a.click();
     }
-
-    function getStudentRegUrl() {
-      return `${location.origin}${location.pathname}?register=1`;
-    }
+    function getStudentRegUrl() { return `${location.origin}${location.pathname}?register=1`; }
     function copyStudentInviteLink() {
       const url = getStudentRegUrl();
       if (navigator.clipboard) navigator.clipboard.writeText(url).catch(() => {});
