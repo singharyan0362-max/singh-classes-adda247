@@ -163,10 +163,27 @@
     </div>
 
     <div id="view-courses" class="container" style="display:none;">
-      <h2 style="margin-bottom:12px;">Our Courses</h2>
-      <div class="card"><strong>Class 6–10 • All Subjects</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">NCERT + Video Lectures + Notes</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Start Learning →</button></div>
-      <div class="card"><strong>Class 11–12 • Arts / Commerce / Science</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Complete CBSE Board Prep</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Start Learning →</button></div>
-      <div class="card"><strong>Polity Pro • NCERT + PYQs</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">By Aryan Bhaiya</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Start Learning →</button></div>
+      <h2 style="margin-bottom:12px;">Class 6–10: Science & Social Science</h2>
+      <div style="display:flex; gap:6px; overflow-x:auto; margin-bottom:12px;">
+        <button class="pill-btn btn-royal" style="padding:6px 12px; font-size:12px; width:auto;" onclick="filterClass('All')">All (6–10)</button>
+        <button class="pill-btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="filterClass('Science')">Science</button>
+        <button class="pill-btn btn-outline" style="padding:6px 12px; font-size:12px;" onclick="filterClass('Social Science')">Social Science</button>
+      </div>
+      <div id="class610List">
+        <div class="card" data-subj="Science"><strong>Class 6–10 • Science (NCERT)</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">Physics, Chemistry & Biology Chapter Videos + Notes</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Watch Science Lectures →</button></div>
+        <div class="card" data-subj="Social Science"><strong>Class 6–10 • Social Science (NCERT)</strong><p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">History, Geography, Civics & Economics Videos + Notes</p><button class="pill-btn btn-royal" onclick="showScreen('scr-video')">Watch Social Science Lectures →</button></div>
+      </div>
+      <div class="card" style="border-left:4px solid var(--saffron);">
+        <strong>📝 Daily Practice Problem (DPP)</strong>
+        <p style="font-size:12px; color:var(--muted); margin:4px 0 10px;">5 daily MCQs for self-study even when teacher is offline.</p>
+        <button class="pill-btn btn-saffron" style="padding:8px 14px; font-size:12px;" onclick="switchAppTab('tests')">Solve Today's DPP →</button>
+      </div>
+      <div class="card">
+        <strong>💬 24x7 Student Doubt Box</strong>
+        <p style="font-size:12px; color:var(--muted); margin:4px 0 8px;">Ask any chapter doubt when Aryan Bhaiya is offline:</p>
+        <input id="doubtInput" placeholder="Type your Science / Social Science doubt..." />
+        <button class="pill-btn btn-royal" onclick="submitDoubt()">Submit Doubt</button>
+      </div>
     </div>
 
     <div id="view-tests" class="container" style="display:none;">
@@ -269,6 +286,17 @@
         document.getElementById("view-" + t).style.display = t === tab ? "block" : "none";
         document.getElementById("nav-" + t).classList.toggle("act", t === tab);
       });
+    }
+    function filterClass(subj) {
+      document.querySelectorAll("#class610List .card").forEach(c => {
+        c.style.display = (subj === "All" || c.dataset.subj === subj) ? "block" : "none";
+      });
+    }
+    function submitDoubt() {
+      const d = document.getElementById("doubtInput").value.trim();
+      if (!d) return;
+      document.getElementById("doubtInput").value = "";
+      showToast("Doubt saved! Aryan Bhaiya will reply soon.");
     }
     setTimeout(() => {
       if (document.getElementById("scr-splash").classList.contains("active")) showScreen("scr-onboard");
