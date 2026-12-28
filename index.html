@@ -1030,18 +1030,15 @@
       const password = document.getElementById('regPassword').value;
       const fullName = document.getElementById('regName').value.trim();
       const { data, error } = await window.scSupabase.auth.signUp({
-        email, password, options: { data: { full_name: fullName } }
-      });
-      if (error) { showToast(error.message); return; }
-      if (data.session) {
-        const { error: requestError } = await window.scSupabase.from('admission_requests').insert({
-          account_id: data.user.id,
+        email, password, options: { data: {
           full_name: fullName,
           class_name: document.getElementById('regClass').value.trim(),
           guardian_name: document.getElementById('regParent').value.trim(),
-          guardian_phone: document.getElementById('regPhone').value.trim() || null
-        });
-        if (requestError) { showToast('Account created, but admission request needs staff follow-up: ' + requestError.message); return; }
+          guardian_phone: document.getElementById('regPhone').value.trim()
+        } }
+      });
+      if (error) { showToast(error.message); return; }
+      if (data.session) {
         showToast('Account and admission request submitted. Access is pending approval.');
         await routeAuthenticatedUser(data.user);
       } else {
