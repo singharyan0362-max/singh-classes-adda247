@@ -794,6 +794,52 @@
         </form>
         <div id="adminCourseList" style="margin-top:8px;font-size:12px;"></div>
       </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">📝 Test & Assessment Builder</h3>
+        <form onsubmit="saveAssessment(event)">
+          <input id="adminAssessmentTitle" placeholder="Test title" required />
+          <input id="adminAssessmentDuration" type="number" min="1" max="600" placeholder="Duration (minutes)" />
+          <input id="adminAssessmentMarks" type="number" min="0" step="0.5" placeholder="Total marks" required />
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input id="adminAssessmentPublished" type="checkbox" style="width:auto;margin:0;" /> Publish assessment</label>
+          <button class="pill-btn btn-royal" type="submit">Create Assessment</button>
+        </form>
+        <div id="adminAssessmentList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">🔴 Live Class Scheduler</h3>
+        <form onsubmit="saveLiveSession(event)">
+          <input id="adminLiveTitle" placeholder="Live class title" required />
+          <input id="adminLiveStart" type="datetime-local" required />
+          <input id="adminLiveEnd" type="datetime-local" required />
+          <input id="adminLiveUrl" type="url" placeholder="Meeting URL (optional)" />
+          <button class="pill-btn btn-royal" type="submit">Schedule Live Class</button>
+        </form>
+        <div id="adminLiveList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">📚 Book Catalogue</h3>
+        <form onsubmit="saveBook(event)">
+          <input id="adminBookTitle" placeholder="Book title" required />
+          <input id="adminBookAuthor" placeholder="Author / Publisher" />
+          <div style="display:flex;gap:8px;"><input id="adminBookClass" placeholder="Class" /><input id="adminBookSubject" placeholder="Subject" /></div>
+          <input id="adminBookPrice" type="number" min="0" step="0.01" placeholder="Price ₹" required />
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input id="adminBookPublished" type="checkbox" style="width:auto;margin:0;" /> Publish book</label>
+          <button class="pill-btn btn-royal" type="submit">Add Book</button>
+        </form>
+        <div id="adminBookList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">🎟️ Coupon Manager</h3>
+        <form onsubmit="saveCoupon(event)">
+          <input id="adminCouponCode" placeholder="Coupon code" required />
+          <select id="adminCouponType"><option value="percent">Percentage discount</option><option value="fixed">Fixed ₹ discount</option></select>
+          <input id="adminCouponValue" type="number" min="0.01" step="0.01" placeholder="Discount value" required />
+          <input id="adminCouponExpiry" type="date" />
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input id="adminCouponActive" type="checkbox" style="width:auto;margin:0;" /> Activate coupon</label>
+          <button class="pill-btn btn-royal" type="submit">Save Coupon (Owner)</button>
+        </form>
+        <div id="adminCouponList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
       <div class="card" style="border-left:4px solid var(--saffron);">
         <h3 style="font-size:15px; margin-bottom:4px;">📥 Bulk Student Registration Centre</h3>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Upload CSV to validate, detect duplicates, generate unique IDs, usernames &amp; invite links (email &amp; phone optional).</p>
@@ -919,6 +965,7 @@
       ['adminAttendanceStudent','adminFeeStudent'].forEach(id => { const el=document.getElementById(id); if(el) el.innerHTML=options; });
       setAdminDateDefaults();
       await loadOwnerCourses();
+      await loadOwnerModules();
       const reqTarget = document.getElementById('ownerAdmissionList');
       const { data: requests, error: reqError } = await window.scSupabase.from('admission_requests')
         .select('id,full_name,class_name,guardian_name,guardian_phone,status,created_at').eq('status','pending')
@@ -1015,6 +1062,75 @@
       e.target.reset();
       showToast('Student record saved in database.');
       await loadOwnerStudents();
+    }
+    async function loadOwnerModules() {
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      await Promise.all([loadOwnerAssessments(), loadOwnerLiveSessions(), loadOwnerBooks(), loadOwnerCoupons()]);
+    }
+    async function saveAssessment(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const marks=Number(document.getElementById('adminAssessmentMarks').value);
+      const duration=Number(document.getElementById('adminAssessmentDuration').value || 0);
+      if (!Number.isFinite(marks) || marks < 0) { showToast('Enter valid total marks.'); return; }
+      const payload={title:document.getElementById('adminAssessmentTitle').value.trim(),total_marks:marks,duration_minutes:duration || null,published:document.getElementById('adminAssessmentPublished').checked};
+      const {error}=await window.scSupabase.from('assessments').insert(payload);
+      if(error){showToast('Assessment save failed: '+error.message);return;}
+      e.target.reset(); await loadOwnerAssessments(); showToast('Assessment created. Add questions before assigning it.');
+    }
+    async function loadOwnerAssessments() {
+      const target=document.getElementById('adminAssessmentList'); if(!target)return;
+      const {data,error}=await window.scSupabase.from('assessments').select('id,title,total_marks,published,created_at').order('created_at',{ascending:false}).limit(30);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map(a=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(a.title)+'</strong><div>'+a.total_marks+' marks · '+(a.published?'Published':'Draft')+'</div></div>').join(''):'No assessments created.';
+    }
+    async function saveLiveSession(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const start=new Date(document.getElementById('adminLiveStart').value), end=new Date(document.getElementById('adminLiveEnd').value);
+      if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start){showToast('End time must be after start time.');return;}
+      const {data:userData}=await window.scSupabase.auth.getUser();
+      const {error}=await window.scSupabase.from('live_sessions').insert({title:document.getElementById('adminLiveTitle').value.trim(),starts_at:start.toISOString(),ends_at:end.toISOString(),meeting_url:document.getElementById('adminLiveUrl').value.trim()||null,created_by:userData.user.id});
+      if(error){showToast('Live class save failed: '+error.message);return;}
+      e.target.reset(); await loadOwnerLiveSessions(); showToast('Live class scheduled.');
+    }
+    async function loadOwnerLiveSessions() {
+      const target=document.getElementById('adminLiveList'); if(!target)return;
+      const {data,error}=await window.scSupabase.from('live_sessions').select('title,starts_at,ends_at,status').order('starts_at',{ascending:true}).limit(30);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map(x=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(x.title)+'</strong><div>'+new Date(x.starts_at).toLocaleString()+' · '+escapeHtml(x.status)+'</div></div>').join(''):'No live classes scheduled.';
+    }
+    async function saveBook(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const price=Number(document.getElementById('adminBookPrice').value);
+      if(!Number.isFinite(price)||price<0){showToast('Enter a valid book price.');return;}
+      const {error}=await window.scSupabase.from('book_catalog').insert({title:document.getElementById('adminBookTitle').value.trim(),author:document.getElementById('adminBookAuthor').value.trim(),class_name:document.getElementById('adminBookClass').value.trim()||null,subject:document.getElementById('adminBookSubject').value.trim()||null,price_paise:Math.round(price*100),published:document.getElementById('adminBookPublished').checked});
+      if(error){showToast('Book save failed: '+error.message);return;}
+      e.target.reset(); await loadOwnerBooks(); showToast('Book added to catalogue.');
+    }
+    async function loadOwnerBooks() {
+      const target=document.getElementById('adminBookList'); if(!target)return;
+      const {data,error}=await window.scSupabase.from('book_catalog').select('title,author,price_paise,published').order('created_at',{ascending:false}).limit(30);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map(b=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(b.title)+'</strong><div>'+escapeHtml(b.author)+' · ₹'+(b.price_paise/100).toFixed(2)+' · '+(b.published?'Published':'Draft')+'</div></div>').join(''):'No books added.';
+    }
+    async function saveCoupon(e) {
+      e.preventDefault();
+      if (authenticatedProfileRole !== 'owner') { showToast('Only the Owner can manage coupons.'); return; }
+      const value=Number(document.getElementById('adminCouponValue').value), type=document.getElementById('adminCouponType').value;
+      if(!Number.isFinite(value)||value<=0||(type==='percent'&&value>100)){showToast('Enter a valid discount value.');return;}
+      const expiry=document.getElementById('adminCouponExpiry').value;
+      const {error}=await window.scSupabase.from('coupons').insert({code:document.getElementById('adminCouponCode').value.trim().toUpperCase(),discount_type:type,discount_value:value,expires_at:expiry?new Date(expiry+'T23:59:59').toISOString():null,active:document.getElementById('adminCouponActive').checked});
+      if(error){showToast('Coupon save failed: '+error.message);return;}
+      e.target.reset(); await loadOwnerCoupons(); showToast('Coupon saved.');
+    }
+    async function loadOwnerCoupons() {
+      const target=document.getElementById('adminCouponList'); if(!target)return;
+      if(authenticatedProfileRole!=='owner'){target.textContent='Coupon management is Owner-only.';return;}
+      const {data,error}=await window.scSupabase.from('coupons').select('code,discount_type,discount_value,active,expires_at').order('created_at',{ascending:false}).limit(30);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map(x=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(x.code)+'</strong><div>'+x.discount_value+(x.discount_type==='percent'?'%':' ₹')+' · '+(x.active?'Active':'Inactive')+'</div></div>').join(''):'No coupons created.';
     }
     async function doLogin(e) {
       e.preventDefault();
