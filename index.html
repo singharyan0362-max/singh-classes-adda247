@@ -259,6 +259,14 @@
         <button type="button" class="pill-btn btn-outline" style="width:100%;" onclick="toggleAuthTab('register')">🔗 Continue with Invite Link</button>
       </form>
 
+      <form id="passwordRecoveryForm" style="display:none;" onsubmit="completePasswordReset(event)">
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 12px;">Choose a new password for your Singh Classes account.</p>
+        <input id="newPassword" type="password" minlength="8" placeholder="New password (min 8 characters)" required />
+        <input id="confirmNewPassword" type="password" minlength="8" placeholder="Confirm new password" required />
+        <button type="submit" class="pill-btn btn-royal">Update Password</button>
+        <button type="button" class="pill-btn btn-outline" style="width:100%;margin-top:8px;" onclick="cancelPasswordReset()">Back to Login</button>
+      </form>
+
       <form id="registerForm" style="display:none;" onsubmit="doRegister(event)">
         <input id="regName" placeholder="Full Name *" required />
         <input id="regClass" placeholder="Class (e.g. Class 10 / 11 / 12) *" required />
@@ -1175,7 +1183,26 @@
         redirectTo: window.location.origin + window.location.pathname
       });
       if (error) { showToast('Password reset could not be sent: ' + error.message); return; }
-      showToast('If the account exists, a password reset email has been sent.');
+      showToast('If the account exists, a password reset email has been sent. Open the email link to choose a new password.');
+    }
+    async function completePasswordReset(e) {
+      e.preventDefault();
+      const password = document.getElementById('newPassword').value;
+      const confirm = document.getElementById('confirmNewPassword').value;
+      if (password.length < 8) { showToast('Password must be at least 8 characters.'); return; }
+      if (password !== confirm) { showToast('Passwords do not match.'); return; }
+      const { error } = await window.scSupabase.auth.updateUser({ password });
+      if (error) { showToast('Password could not be updated: ' + error.message); return; }
+      document.getElementById('passwordRecoveryForm').reset();
+      document.getElementById('passwordRecoveryForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+      showToast('Password updated. Please sign in with your new password.');
+      await window.scSupabase.auth.signOut();
+    }
+    function cancelPasswordReset() {
+      document.getElementById('passwordRecoveryForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+      showScreen('scr-auth');
     }
     async function doLogin(e) {
       e.preventDefault();
@@ -1451,6 +1478,17 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+    window.scSupabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        showScreen('scr-auth');
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'none';
+        document.getElementById('tabLoginBtn').style.display = 'none';
+        document.getElementById('tabRegBtn').style.display = 'none';
+        document.getElementById('passwordRecoveryForm').style.display = 'block';
+        showToast('Reset link verified. Set your new password below.');
+      }
+    });
     restoreAuthSession();
     const urlParams = new URLSearchParams(location.search);
     if (urlParams.has('invite') || urlParams.get('register') === '1') {
