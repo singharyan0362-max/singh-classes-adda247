@@ -33,3 +33,20 @@ jobs:
           done
       - name: Validate PWA manifest
         run: python3 -m json.tool manifest.json > /dev/null
+      - name: Check authentication recovery safeguards
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          required = [
+              "PASSWORD_RECOVERY",
+              "completePasswordReset",
+              "auth.updateUser({ password })",
+              "claim_initial_owner",
+              "resetPasswordForEmail",
+          ]
+          missing = [item for item in required if item not in html]
+          if missing:
+              raise SystemExit("Missing auth safeguards: " + ", ".join(missing))
+          print("Password recovery and owner-claim hooks are present.")
+          PY
