@@ -804,6 +804,17 @@
           <button class="pill-btn btn-royal" type="submit">Create Assessment</button>
         </form>
         <div id="adminAssessmentList" style="margin-top:8px;font-size:12px;"></div>
+        <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;"><strong style="font-size:13px;">Add a question</strong>
+          <form onsubmit="saveAssessmentQuestion(event)" style="margin-top:8px;">
+            <select id="adminQuestionAssessment" required><option value="">Select assessment</option></select>
+            <textarea id="adminQuestionPrompt" rows="3" placeholder="Question text" required></textarea>
+            <select id="adminQuestionType"><option value="mcq">MCQ</option><option value="short">Short answer</option><option value="long">Long answer</option><option value="true_false">True / False</option></select>
+            <input id="adminQuestionOptions" placeholder="MCQ options, separated by | (optional)" />
+            <input id="adminQuestionMarks" type="number" min="0" step="0.5" value="1" placeholder="Marks" required />
+            <button class="pill-btn btn-outline" type="submit">Add Question</button>
+          </form>
+          <div id="adminQuestionList" style="font-size:12px;margin-top:8px;"></div>
+        </div>
       </div>
       <div class="card">
         <h3 style="font-size:15px;margin-bottom:8px;">🔴 Live Class Scheduler</h3>
@@ -1083,6 +1094,31 @@
       const {data,error}=await window.scSupabase.from('assessments').select('id,title,total_marks,published,created_at').order('created_at',{ascending:false}).limit(30);
       if(error){target.textContent=error.message;return;}
       target.innerHTML=data.length?data.map(a=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(a.title)+'</strong><div>'+a.total_marks+' marks · '+(a.published?'Published':'Draft')+'</div></div>').join(''):'No assessments created.';
+      const qsel=document.getElementById('adminQuestionAssessment');
+      if(qsel){const current=qsel.value;qsel.innerHTML='<option value="">Select assessment</option>'+data.map(a=>'<option value="'+a.id+'">'+escapeHtml(a.title)+'</option>').join('');if(current)qsel.value=current;}
+      await loadAssessmentQuestions();
+    }
+    async function saveAssessmentQuestion(e) {
+      e.preventDefault();
+      if(!['owner','admin'].includes(authenticatedProfileRole))return;
+      const type=document.getElementById('adminQuestionType').value;
+      const raw=document.getElementById('adminQuestionOptions').value.trim();
+      const options=raw?raw.split('|').map(x=>x.trim()).filter(Boolean):[];
+      if(type==='mcq'&&options.length<2){showToast('MCQ needs at least two options separated by |.');return;}
+      const {error}=await window.scSupabase.from('assessment_questions').insert({
+        assessment_id:document.getElementById('adminQuestionAssessment').value,
+        prompt:document.getElementById('adminQuestionPrompt').value.trim(),
+        question_type:type,options,marks:Number(document.getElementById('adminQuestionMarks').value)
+      });
+      if(error){showToast('Question save failed: '+error.message);return;}
+      e.target.reset();document.getElementById('adminQuestionMarks').value='1';await loadAssessmentQuestions();showToast('Question added.');
+    }
+    async function loadAssessmentQuestions() {
+      const target=document.getElementById('adminQuestionList');const select=document.getElementById('adminQuestionAssessment');
+      if(!target||!select||!select.value){if(target)target.textContent='Select an assessment to view its questions.';return;}
+      const {data,error}=await window.scSupabase.from('assessment_questions').select('prompt,question_type,marks,position').eq('assessment_id',select.value).order('position',{ascending:true}).limit(100);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map((q,i)=>'<div style="padding:6px 0;border-top:1px solid var(--border);">'+(i+1)+'. '+escapeHtml(q.prompt)+' · '+escapeHtml(q.question_type)+' · '+q.marks+' marks</div>').join(''):'No questions added yet.';
     }
     async function saveLiveSession(e) {
       e.preventDefault();
