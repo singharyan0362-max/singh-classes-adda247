@@ -890,10 +890,20 @@
         .select('id,full_name,class_name,guardian_name,guardian_phone,status,created_at').eq('status','pending')
         .order('created_at',{ascending:false}).limit(50);
       if (reqError) { reqTarget.textContent = 'Could not load requests: ' + reqError.message; return; }
-      reqTarget.innerHTML = requests.length ? requests.map(r => '<div class="card" style="padding:10px;margin:6px 0;"><strong>' + escapeHtml(r.full_name) + '</strong><div>Class ' + escapeHtml(r.class_name) + ' · Guardian: ' + escapeHtml(r.guardian_name || 'Not given') + ' · ' + escapeHtml(r.guardian_phone || 'No phone') + '</div></div>').join('') : 'No pending admission requests.';
+      reqTarget.innerHTML = requests.length ? requests.map(r => '<div class="card" style="padding:10px;margin:6px 0;"><strong>' + escapeHtml(r.full_name) + '</strong><div>Class ' + escapeHtml(r.class_name) + ' · Guardian: ' + escapeHtml(r.guardian_name || 'Not given') + ' · ' + escapeHtml(r.guardian_phone || 'No phone') + '</div><div style="display:flex;gap:8px;margin-top:8px;"><button class="pill-btn btn-royal" style="flex:1;" onclick="reviewAdmissionRequest(\'' + r.id + '\',\'approved\')">Approve</button><button class="pill-btn btn-outline" style="flex:1;" onclick="reviewAdmissionRequest(\'' + r.id + '\',\'rejected\')">Reject</button></div></div>').join('') : 'No pending admission requests.';
     }
     function escapeHtml(value) {
       return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    async function reviewAdmissionRequest(requestId, decision) {
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const { error } = await window.scSupabase.rpc('review_admission_request', {
+        p_request_id: requestId,
+        p_decision: decision
+      });
+      if (error) { showToast('Could not review request: ' + error.message); return; }
+      showToast(decision === 'approved' ? 'Student account approved.' : 'Admission request rejected.');
+      await loadOwnerStudents();
     }
     async function createStudentRecord(e) {
       e.preventDefault();
