@@ -115,8 +115,8 @@ create policy questions_delete_staff on public.assessment_questions for delete t
 
 create policy attempts_read on public.assessment_attempts for select to authenticated using(
  exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher'))
- or exists(select 1 from public.student_account_links l where l.student_id=course_enrollments.student_id and l.account_id=(select auth.uid()))
- or exists(select 1 from public.parent_student_links l where l.student_id=course_enrollments.student_id and l.parent_id=(select auth.uid()))
+ or exists(select 1 from public.student_account_links l where l.student_id=assessment_attempts.student_id and l.account_id=(select auth.uid()))
+ or exists(select 1 from public.parent_student_links l where l.student_id=assessment_attempts.student_id and l.parent_id=(select auth.uid()))
 );
 create policy attempts_insert_staff on public.assessment_attempts for insert to authenticated with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher')));
 create policy attempts_update_staff on public.assessment_attempts for update to authenticated using(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher'))) with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher')));
@@ -138,8 +138,8 @@ create policy live_sessions_delete_staff on public.live_sessions for delete to a
 
 create policy progress_read on public.learning_progress for select to authenticated using(
  exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher'))
- or exists(select 1 from public.student_account_links l where l.student_id=course_enrollments.student_id and l.account_id=(select auth.uid()))
- or exists(select 1 from public.parent_student_links l where l.student_id=course_enrollments.student_id and l.parent_id=(select auth.uid()))
+ or exists(select 1 from public.student_account_links l where l.student_id=learning_progress.student_id and l.account_id=(select auth.uid()))
+ or exists(select 1 from public.parent_student_links l where l.student_id=learning_progress.student_id and l.parent_id=(select auth.uid()))
 );
 create policy progress_insert_staff on public.learning_progress for insert to authenticated with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher')));
 create policy progress_update_staff on public.learning_progress for update to authenticated using(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher'))) with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher')));
@@ -152,8 +152,8 @@ create policy coupons_delete_owner on public.coupons for delete to authenticated
 
 create policy discounts_read_scoped on public.student_discounts for select to authenticated using(
  exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher'))
- or exists(select 1 from public.student_account_links l where l.student_id=course_enrollments.student_id and l.account_id=(select auth.uid()))
- or exists(select 1 from public.parent_student_links l where l.student_id=course_enrollments.student_id and l.parent_id=(select auth.uid()))
+ or exists(select 1 from public.student_account_links l where l.student_id=student_discounts.student_id and l.account_id=(select auth.uid()))
+ or exists(select 1 from public.parent_student_links l where l.student_id=student_discounts.student_id and l.parent_id=(select auth.uid()))
 );
 create policy discounts_insert_staff on public.student_discounts for insert to authenticated with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin')));
 create policy discounts_update_staff on public.student_discounts for update to authenticated using(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin'))) with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin')));
@@ -166,8 +166,8 @@ create policy books_delete_owner on public.book_catalog for delete to authentica
 
 create policy orders_read_scoped on public.book_orders for select to authenticated using(
  exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin','teacher'))
- or exists(select 1 from public.student_account_links l where l.student_id=course_enrollments.student_id and l.account_id=(select auth.uid()))
- or exists(select 1 from public.parent_student_links l where l.student_id=course_enrollments.student_id and l.parent_id=(select auth.uid()))
+ or exists(select 1 from public.student_account_links l where l.student_id=book_orders.student_id and l.account_id=(select auth.uid()))
+ or exists(select 1 from public.parent_student_links l where l.student_id=book_orders.student_id and l.parent_id=(select auth.uid()))
 );
 create policy orders_insert_staff on public.book_orders for insert to authenticated with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin')));
 create policy orders_update_staff on public.book_orders for update to authenticated using(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin'))) with check(exists(select 1 from public.profiles p where p.id=(select auth.uid()) and p.role in ('owner','admin')));
