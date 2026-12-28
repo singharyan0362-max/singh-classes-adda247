@@ -806,7 +806,7 @@
         <div id="adminAssessmentList" style="margin-top:8px;font-size:12px;"></div>
         <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;"><strong style="font-size:13px;">Add a question</strong>
           <form onsubmit="saveAssessmentQuestion(event)" style="margin-top:8px;">
-            <select id="adminQuestionAssessment" required><option value="">Select assessment</option></select>
+            <select id="adminQuestionAssessment" required onchange="loadAssessmentQuestions()"><option value="">Select assessment</option></select>
             <textarea id="adminQuestionPrompt" rows="3" placeholder="Question text" required></textarea>
             <select id="adminQuestionType"><option value="mcq">MCQ</option><option value="short">Short answer</option><option value="long">Long answer</option><option value="true_false">True / False</option></select>
             <input id="adminQuestionOptions" placeholder="MCQ options, separated by | (optional)" />
