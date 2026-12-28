@@ -752,6 +752,21 @@
           <button class="pill-btn btn-whatsapp" style="flex:1; width:auto; padding:9px 12px; font-size:12px;" onclick="shareInviteOnWhatsApp()">💬 Share on WhatsApp</button>
         </div>
       </div>
+      <div class="card" style="border-left:4px solid var(--success);">
+        <h3 style="font-size:15px; margin-bottom:8px;">👩‍🎓 Student Records — Live Database</h3>
+        <form id="ownerStudentForm" onsubmit="createStudentRecord(event)">
+          <input id="ownerStudentName" placeholder="Student full name" required />
+          <div style="display:flex; gap:8px;">
+            <input id="ownerStudentClass" placeholder="Class (e.g. 10)" required />
+            <input id="ownerStudentBatch" placeholder="Batch (optional)" />
+          </div>
+          <input id="ownerGuardianName" placeholder="Parent / Guardian name" />
+          <input id="ownerGuardianPhone" type="tel" placeholder="Guardian phone (optional)" />
+          <button class="pill-btn btn-royal" type="submit">+ Add Student Record</button>
+        </form>
+        <button class="pill-btn btn-outline" style="width:100%; margin-top:8px;" onclick="loadOwnerStudents()">↻ Refresh Student List</button>
+        <div id="ownerStudentList" style="margin-top:10px; font-size:12px;"></div>
+      </div>
       <div class="card" style="border-left:4px solid var(--saffron);">
         <h3 style="font-size:15px; margin-bottom:4px;">📥 Bulk Student Registration Centre</h3>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Upload CSV to validate, detect duplicates, generate unique IDs, usernames &amp; invite links (email &amp; phone optional).</p>
@@ -802,8 +817,16 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="./supabase-config.js"></script>
   <script>
-    let currentRole = 'student', mobOtp = null, emailOtp = null, bulkRows = [], slideIdx = 0;
+    let currentRole = 'student', bulkRows = [], slideIdx = 0, authenticatedProfileRole = null;
     function showScreen(id) {
+      if (id === 'scr-admin' && !['owner','admin'].includes(authenticatedProfileRole)) {
+        showToast('Owner/Admin permission required.');
+        id = 'scr-auth';
+      }
+      if (id === 'scr-parent' && authenticatedProfileRole !== 'parent' && !['owner','admin'].includes(authenticatedProfileRole)) {
+        showToast('Parent account permission required.');
+        id = 'scr-auth';
+      }
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       window.scrollTo(0, 0);
@@ -852,6 +875,40 @@
       document.getElementById('tabRegBtn').style.background = tab === 'register' ? 'var(--royal)' : 'transparent';
       document.getElementById('tabRegBtn').style.color = tab === 'register' ? '#fff' : 'var(--muted)';
     }
+    async function loadOwnerStudents() {
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const target = document.getElementById('ownerStudentList');
+      target.textContent = 'Loading records…';
+      const { data, error } = await window.scSupabase.from('students')
+        .select('id,full_name,class_name,batch_name,status,created_at')
+        .order('created_at', { ascending: false }).limit(100);
+      if (error) { target.textContent = 'Could not load students: ' + error.message; return; }
+      if (!data.length) { target.textContent = 'No student records yet.'; return; }
+      target.innerHTML = data.map(s => '<div class="card" style="padding:10px;margin:6px 0;">' +
+        '<strong>' + escapeHtml(s.full_name) + '</strong><div>' +
+        'Class ' + escapeHtml(s.class_name) + ' · ' + escapeHtml(s.batch_name || 'No batch') +
+        ' · ' + escapeHtml(s.status) + '</div></div>').join('');
+    }
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    async function createStudentRecord(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) { showToast('Owner/Admin permission required.'); return; }
+      const payload = {
+        full_name: document.getElementById('ownerStudentName').value.trim(),
+        class_name: document.getElementById('ownerStudentClass').value.trim(),
+        batch_name: document.getElementById('ownerStudentBatch').value.trim() || null,
+        guardian_name: document.getElementById('ownerGuardianName').value.trim() || null,
+        guardian_phone: document.getElementById('ownerGuardianPhone').value.trim() || null,
+        status: 'pending'
+      };
+      const { error } = await window.scSupabase.from('students').insert(payload);
+      if (error) { showToast('Student save failed: ' + error.message); return; }
+      e.target.reset();
+      showToast('Student record saved in database.');
+      await loadOwnerStudents();
+    }
     async function doLogin(e) {
       e.preventDefault();
       const email = document.getElementById('loginUser').value.trim();
@@ -882,9 +939,11 @@
       const { data: profile, error } = await window.scSupabase
         .from('profiles').select('full_name, role').eq('id', user.id).maybeSingle();
       if (error || !profile) { showToast('Profile is not ready yet. Please retry shortly.'); return; }
+      authenticatedProfileRole = profile.role;
       if (profile.role === 'owner' || profile.role === 'admin') {
         showScreen('scr-admin');
         showToast('Secure owner/admin session verified.');
+        setTimeout(loadOwnerStudents, 0);
       } else if (profile.role === 'parent') {
         showScreen('scr-parent');
       } else if (profile.role === 'student' || profile.role === 'teacher') {
@@ -902,7 +961,7 @@
       const { data } = await window.scSupabase.auth.getSession();
       if (data.session) await routeAuthenticatedUser(data.session.user);
     }
-    async function logout() { await window.scSupabase.auth.signOut(); showScreen('scr-auth'); }
+    async function logout() { await window.scSupabase.auth.signOut(); authenticatedProfileRole = null; showScreen('scr-auth'); }
     function switchAppTab(tab) {
       ['home','courses','tests','profile'].forEach(t => {
         document.getElementById('view-' + t).style.display = t === tab ? 'block' : 'none';
