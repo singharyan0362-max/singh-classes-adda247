@@ -1,0 +1,35 @@
+name: Validate Singh Classes frontend
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [audit/pre-adda247-upgrade-20261229]
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check inline JavaScript syntax
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib, re
+          html = pathlib.Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script(?:\\s[^>]*)?>([\\s\\S]*?)</script>", html, re.I)
+          inline = [s for s in scripts if s.strip()]
+          if not inline:
+              raise SystemExit("No inline JavaScript found")
+          for i, script in enumerate(inline):
+              pathlib.Path(f"/tmp/singh-inline-{i}.js").write_text(script, encoding="utf-8")
+          print(f"Extracted {len(inline)} inline script(s)")
+          PY
+          for file in /tmp/singh-inline-*.js; do
+            node --check "$file"
+          done
+      - name: Validate PWA manifest
+        run: python3 -m json.tool manifest.json > /dev/null
