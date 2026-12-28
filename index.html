@@ -253,7 +253,7 @@
       <form id="loginForm" onsubmit="doLogin(event)">
         <input id="loginUser" type="email" placeholder="✉️ Registered email address" required />
         <input id="loginPass" type="password" placeholder="🔒 Password" required />
-        <div style="text-align:right; font-size:12px; color:var(--royal); font-weight:700; margin-bottom:12px; cursor:pointer;" onclick="showToast('Contact Aryan Bhaiya on WhatsApp: 8920964189')">Forgot Password?</div>
+        <div style="text-align:right; font-size:12px; color:var(--royal); font-weight:700; margin-bottom:12px; cursor:pointer;" onclick="sendPasswordReset()">Forgot Password?</div>
         <button type="submit" class="pill-btn btn-royal">Login</button>
         <div style="text-align:center; font-size:12px; color:var(--muted); margin:10px 0;">or</div>
         <button type="button" class="pill-btn btn-outline" style="width:100%;" onclick="toggleAuthTab('register')">🔗 Continue with Invite Link</button>
@@ -1168,6 +1168,15 @@
       if(error){target.textContent=error.message;return;}
       target.innerHTML=data.length?data.map(x=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(x.code)+'</strong><div>'+x.discount_value+(x.discount_type==='percent'?'%':' ₹')+' · '+(x.active?'Active':'Inactive')+'</div></div>').join(''):'No coupons created.';
     }
+    async function sendPasswordReset() {
+      const email = document.getElementById('loginUser').value.trim();
+      if (!email) { showToast('Enter your registered email first.'); return; }
+      const { error } = await window.scSupabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) { showToast('Password reset could not be sent: ' + error.message); return; }
+      showToast('If the account exists, a password reset email has been sent.');
+    }
     async function doLogin(e) {
       e.preventDefault();
       const email = document.getElementById('loginUser').value.trim();
@@ -1200,9 +1209,27 @@
     }
     async function routeAuthenticatedUser(user) {
       if (!user) return;
-      const { data: profile, error } = await window.scSupabase
+      let { data: profile, error } = await window.scSupabase
         .from('profiles').select('full_name, role').eq('id', user.id).maybeSingle();
       if (error || !profile) { showToast('Profile is not ready yet. Please retry shortly.'); return; }
+      // The database only permits the pre-designated, email-confirmed account to claim
+      // the first Owner role. This RPC becomes permanently unavailable after that claim.
+      if (profile.role === 'pending' && user.email_confirmed_at) {
+        const { data: claimed, error: claimError } = await window.scSupabase.rpc('claim_initial_owner');
+        if (claimError) {
+          showToast('Owner verification could not be completed. Contact Singh Classes support.');
+          return;
+        }
+        if (claimed === true) {
+          const refreshed = await window.scSupabase.from('profiles')
+            .select('full_name, role').eq('id', user.id).maybeSingle();
+          if (refreshed.error || !refreshed.data) {
+            showToast('Owner profile update is pending. Please sign in again.');
+            return;
+          }
+          profile = refreshed.data;
+        }
+      }
       authenticatedProfileRole = profile.role;
       if (profile.role === 'owner' || profile.role === 'admin') {
         showScreen('scr-admin');
