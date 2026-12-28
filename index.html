@@ -764,6 +764,36 @@
         <div id="ownerStudentList" style="margin-top:10px; font-size:12px;"></div>
         <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px;"><strong>Pending admission requests</strong><div id="ownerAdmissionList" style="margin-top:8px;"></div></div>
       </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">📅 Attendance Management</h3>
+        <form onsubmit="saveAttendance(event)">
+          <select id="adminAttendanceStudent" required><option value="">Select student</option></select>
+          <input id="adminAttendanceDate" type="date" required />
+          <select id="adminAttendanceStatus" required><option value="present">Present</option><option value="absent">Absent</option><option value="late">Late</option></select>
+          <button class="pill-btn btn-royal" type="submit">Save Attendance</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">💳 Fee Records</h3>
+        <form onsubmit="saveFeeRecord(event)">
+          <select id="adminFeeStudent" required><option value="">Select student</option></select>
+          <input id="adminFeeAmount" type="number" min="1" step="0.01" placeholder="Amount in ₹" required />
+          <input id="adminFeeDate" type="date" required />
+          <input id="adminFeeNote" placeholder="Payment note (optional)" />
+          <button class="pill-btn btn-royal" type="submit">Record Fee Payment</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">📚 Course Catalogue</h3>
+        <form onsubmit="saveCourse(event)">
+          <input id="adminCourseTitle" placeholder="Course title" required />
+          <div style="display:flex;gap:8px;"><input id="adminCourseClass" placeholder="Class" required /><input id="adminCourseSubject" placeholder="Subject" required /></div>
+          <input id="adminCoursePrice" type="number" min="0" step="0.01" placeholder="Price ₹ (0 = free)" />
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input id="adminCoursePublished" type="checkbox" style="width:auto;margin:0;" /> Publish course</label>
+          <button class="pill-btn btn-royal" type="submit">Save Course</button>
+        </form>
+        <div id="adminCourseList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
       <div class="card" style="border-left:4px solid var(--saffron);">
         <h3 style="font-size:15px; margin-bottom:4px;">📥 Bulk Student Registration Centre</h3>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Upload CSV to validate, detect duplicates, generate unique IDs, usernames &amp; invite links (email &amp; phone optional).</p>
@@ -885,6 +915,10 @@
         '<strong>' + escapeHtml(s.full_name) + '</strong><div>' +
         'Class ' + escapeHtml(s.class_name) + ' · ' + escapeHtml(s.batch_name || 'No batch') +
         ' · ' + escapeHtml(s.status) + '</div></div>').join('');
+      const options = '<option value="">Select student</option>' + data.map(s => '<option value="' + s.id + '">' + escapeHtml(s.full_name) + ' — ' + escapeHtml(s.class_name) + '</option>').join('');
+      ['adminAttendanceStudent','adminFeeStudent'].forEach(id => { const el=document.getElementById(id); if(el) el.innerHTML=options; });
+      setAdminDateDefaults();
+      await loadOwnerCourses();
       const reqTarget = document.getElementById('ownerAdmissionList');
       const { data: requests, error: reqError } = await window.scSupabase.from('admission_requests')
         .select('id,full_name,class_name,guardian_name,guardian_phone,status,created_at').eq('status','pending')
@@ -894,6 +928,66 @@
     }
     function escapeHtml(value) {
       return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function setAdminDateDefaults() {
+      const today = new Date();
+      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+      ['adminAttendanceDate','adminFeeDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = localDate;
+      });
+    }
+    async function saveAttendance(e) {
+      e.preventDefault();
+      if (!['owner','admin','teacher'].includes(authenticatedProfileRole)) return;
+      const { data: userData } = await window.scSupabase.auth.getUser();
+      const { error } = await window.scSupabase.from('attendance').upsert({
+        student_id: document.getElementById('adminAttendanceStudent').value,
+        attendance_date: document.getElementById('adminAttendanceDate').value,
+        status: document.getElementById('adminAttendanceStatus').value,
+        marked_by: userData.user.id
+      }, { onConflict: 'student_id,attendance_date' });
+      if (error) { showToast('Attendance save failed: ' + error.message); return; }
+      showToast('Attendance saved.');
+    }
+    async function saveFeeRecord(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const { data: userData } = await window.scSupabase.auth.getUser();
+      const rupees = Number(document.getElementById('adminFeeAmount').value);
+      if (!Number.isFinite(rupees) || rupees <= 0) { showToast('Enter a valid fee amount.'); return; }
+      const { error } = await window.scSupabase.from('fee_records').insert({
+        student_id: document.getElementById('adminFeeStudent').value,
+        amount_paise: Math.round(rupees * 100),
+        payment_date: document.getElementById('adminFeeDate').value,
+        note: document.getElementById('adminFeeNote').value.trim() || null,
+        recorded_by: userData.user.id
+      });
+      if (error) { showToast('Fee record failed: ' + error.message); return; }
+      e.target.reset(); setAdminDateDefaults(); showToast('Fee payment recorded.');
+    }
+    async function saveCourse(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const rupees = Number(document.getElementById('adminCoursePrice').value || 0);
+      const { error } = await window.scSupabase.from('courses').insert({
+        title: document.getElementById('adminCourseTitle').value.trim(),
+        class_name: document.getElementById('adminCourseClass').value.trim(),
+        subject: document.getElementById('adminCourseSubject').value.trim(),
+        price_paise: Math.round(rupees * 100),
+        is_free: rupees === 0,
+        published: document.getElementById('adminCoursePublished').checked
+      });
+      if (error) { showToast('Course save failed: ' + error.message); return; }
+      e.target.reset(); await loadOwnerCourses(); showToast('Course saved.');
+    }
+    async function loadOwnerCourses() {
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const target = document.getElementById('adminCourseList');
+      const { data, error } = await window.scSupabase.from('courses')
+        .select('id,title,class_name,subject,price_paise,published').order('created_at',{ascending:false}).limit(30);
+      if (error) { target.textContent = error.message; return; }
+      target.innerHTML = data.length ? data.map(c => '<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>' + escapeHtml(c.title) + '</strong><div>' + escapeHtml(c.class_name) + ' · ' + escapeHtml(c.subject) + ' · ₹' + (c.price_paise/100).toFixed(2) + ' · ' + (c.published ? 'Published' : 'Draft') + '</div></div>').join('') : 'No courses added yet.';
     }
     async function reviewAdmissionRequest(requestId, decision) {
       if (!['owner','admin'].includes(authenticatedProfileRole)) return;
