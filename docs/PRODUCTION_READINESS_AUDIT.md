@@ -75,3 +75,20 @@ Status: read-only inspection; no production database or deployment changes made.
 - Added a password-reset email request action. Delivery configuration and the final reset-password completion experience still require end-to-end verification; do not treat password reset as production-verified.
 - No auth user currently exists for the designated Owner email, so the first Owner claim has not yet occurred.
 - GitHub Actions run #29 for the frontend update was still in progress at the time of this note. Check its final status before treating the frontend validation as passed.
+
+
+## Password recovery completion — 2026-12-29
+
+- Added a password recovery screen for the Supabase PASSWORD_RECOVERY auth event.
+- Users who open a valid recovery link can enter and confirm a new password; the client calls auth.updateUser({ password }), then signs out so the user signs in again with the new password.
+- Added client-side minimum-length and confirmation matching checks. These are usability checks; Supabase remains responsible for enforcing server-side password policy.
+- This flow is implemented but not yet verified against a delivered email because SMTP/email-confirmation and redirect allow-list settings have not been inspected and no test account exists.
+- Latest changes are still on the audit branch and are not live.
+
+## Migration reproducibility blocker
+
+- The live development Supabase project reports 14 applied migrations, but only the final 3 migration SQL files are present in this branch.
+- The original 11 foundational migration SQL bodies are not recoverable from the migration history listing alone. Do not invent replacement migrations or mark them as applied.
+- Before merge, reconstruct a clean-install baseline from a verified schema export, compare it against the live schema (tables, constraints, functions, triggers, policies, grants, indexes), and test it on a disposable database/project. No production data exists in the new project, but schema parity still must be proven.
+- Current Supabase security advisor still reports 2 authenticated SECURITY DEFINER function warnings (claim_initial_owner, review_admission_request). They require negative authorization tests; do not suppress the warnings.
+- The latest GitHub Actions syntax/manifest check is not a browser E2E test. Parent account linking, student test-taking/results, real live/video delivery, order/payment flow, notification delivery, analytics, and backup/restore remain incomplete.
