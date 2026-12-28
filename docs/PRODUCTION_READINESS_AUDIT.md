@@ -64,3 +64,14 @@ Status: read-only inspection; no production database or deployment changes made.
 - Latest frontend validation workflow run #23 was queued at the time of this update; do not describe it as passed until GitHub reports a completed successful conclusion.
 - Remaining blockers are unchanged: verified Owner bootstrap, email/password reset configuration, browser end-to-end authorization tests, complete parent linking and dashboards, full learning/test/live/video/commerce workflows, backups, and confirmation of the authoritative hosting target.
 - Existing legacy Supabase project and live deployment remain untouched. No migration of existing student/business records has occurred.
+
+
+## Verified owner-authentication work — 2026-12-29
+
+- Added and applied `20261229020000_secure_initial_owner_claim.sql`.
+- The one-time `public.claim_initial_owner()` RPC only accepts the exact pre-designated Owner email after Supabase records email confirmation; it serializes first-claim attempts, refuses if an Owner already exists, and only changes that account from pending to owner.
+- Function privilege check confirms anon cannot execute it; authenticated users can call it, but the function independently enforces the exact verified email and one-time condition. Supabase's security advisor therefore reports this as an authenticated SECURITY DEFINER warning, in addition to the pre-existing guarded admission-review RPC warning. These warnings are disclosed, not suppressed.
+- Frontend login routing now attempts the one-time claim for a pending, email-confirmed account and refreshes its profile after success. It does not grant Owner based on browser input or user-editable metadata.
+- Added a password-reset email request action. Delivery configuration and the final reset-password completion experience still require end-to-end verification; do not treat password reset as production-verified.
+- No auth user currently exists for the designated Owner email, so the first Owner claim has not yet occurred.
+- GitHub Actions run #29 for the frontend update was still in progress at the time of this note. Check its final status before treating the frontend validation as passed.
