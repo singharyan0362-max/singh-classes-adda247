@@ -255,7 +255,7 @@
       </div>
 
       <form id="loginForm" onsubmit="doLogin(event)">
-        <input id="loginUser" placeholder="👤 Username (e.g. SC-101, parent, or ADMIN)" required />
+        <input id="loginUser" type="email" placeholder="✉️ Registered email address" required />
         <input id="loginPass" type="password" placeholder="🔒 Password" required />
         <div style="text-align:right; font-size:12px; color:var(--royal); font-weight:700; margin-bottom:12px; cursor:pointer;" onclick="showToast('Contact Aryan Bhaiya on WhatsApp: 8920964189')">Forgot Password?</div>
         <button type="submit" class="pill-btn btn-royal">Login</button>
@@ -264,17 +264,14 @@
       </form>
 
       <form id="registerForm" style="display:none;" onsubmit="doRegister(event)">
-        <input id="regName" placeholder="Student Full Name *" required />
+        <input id="regName" placeholder="Full Name *" required />
         <input id="regClass" placeholder="Class (e.g. Class 10 / 11 / 12) *" required />
         <input id="regParent" placeholder="Parent / Guardian Name *" required />
         <input id="regPhone" type="tel" placeholder="Contact Number (optional)" />
-        <input id="regEmail" type="email" placeholder="Email Address (optional)" />
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <input id="regMobileOtp" placeholder="Mobile OTP *" style="margin-bottom:0;" required />
-          <button type="button" class="pill-btn btn-saffron" style="padding:8px 14px; font-size:12px; white-space:nowrap;" onclick="sendDualOtps()">Send OTPs</button>
-        </div>
-        <input id="regEmailOtp" placeholder="Email OTP (must differ from Mobile OTP) *" required />
-        <button type="submit" class="pill-btn btn-royal">Verify OTPs &amp; Register</button>
+        <input id="regEmail" type="email" placeholder="Email Address *" required />
+        <input id="regPassword" type="password" minlength="8" placeholder="Create password (min 8 characters) *" required />
+        <p style="font-size:12px; color:var(--muted); margin:8px 0 12px;">Your account will be created securely and kept pending until Singh Classes verifies and approves your admission. Email confirmation may be required.</p>
+        <button type="submit" class="pill-btn btn-royal">Create Account</button>
       </form>
     </div>
     <div class="wave-bottom" style="height:40px;">
@@ -802,6 +799,8 @@
 
   <div id="toast" class="toast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
   <script>
     let currentRole = 'student', mobOtp = null, emailOtp = null, bulkRows = [], slideIdx = 0;
     function showScreen(id) {
@@ -853,32 +852,57 @@
       document.getElementById('tabRegBtn').style.background = tab === 'register' ? 'var(--royal)' : 'transparent';
       document.getElementById('tabRegBtn').style.color = tab === 'register' ? '#fff' : 'var(--muted)';
     }
-    function doLogin(e) {
+    async function doLogin(e) {
       e.preventDefault();
-      const u = document.getElementById('loginUser').value.trim();
-      if (currentRole === 'admin' || u.toUpperCase() === 'ADMIN') { showScreen('scr-admin'); showToast('Welcome Admin Aryan Bhaiya!'); return; }
-      if (currentRole === 'parent') { showScreen('scr-parent'); showToast('Welcome to Parent Portal'); return; }
-      document.getElementById('dashHello').textContent = `Hello, ${u}! 👋`;
-      document.getElementById('profName').textContent = u;
-      document.getElementById('profAvatar').textContent = u.slice(0,2).toUpperCase();
-      showScreen('scr-app');
+      const email = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const { data, error } = await window.scSupabase.auth.signInWithPassword({ email, password });
+      if (error) { showToast(error.message); return; }
+      await routeAuthenticatedUser(data.user);
     }
-    function sendDualOtps() {
-      mobOtp = String(Math.floor(1000 + Math.random() * 9000));
-      do { emailOtp = String(Math.floor(1000 + Math.random() * 9000)); } while (emailOtp === mobOtp);
-      showToast(`Mobile OTP: ${mobOtp} | Email OTP: ${emailOtp}`);
-    }
-    function doRegister(e) {
+    async function doRegister(e) {
       e.preventDefault();
-      const m = document.getElementById('regMobileOtp').value.trim(), em = document.getElementById('regEmailOtp').value.trim();
-      if (!mobOtp || !emailOtp || m !== mobOtp || em !== emailOtp || m === em) { showToast('Enter valid & different Mobile and Email OTPs!'); return; }
-      const n = document.getElementById('regName').value.trim();
-      document.getElementById('dashHello').textContent = `Hello, ${n}! 👋`;
-      document.getElementById('profName').textContent = n;
-      document.getElementById('profAvatar').textContent = n.slice(0,2).toUpperCase();
-      showScreen('scr-app'); showToast('Registration successful!');
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const fullName = document.getElementById('regName').value.trim();
+      const { data, error } = await window.scSupabase.auth.signUp({
+        email, password, options: { data: { full_name: fullName } }
+      });
+      if (error) { showToast(error.message); return; }
+      if (data.session) {
+        showToast('Account created. Your access is pending approval.');
+        await routeAuthenticatedUser(data.user);
+      } else {
+        showToast('Account created. Check your email to confirm, then log in. Access remains pending approval.');
+        toggleAuthTab('login');
+      }
     }
-    function logout() { showScreen('scr-auth'); }
+    async function routeAuthenticatedUser(user) {
+      if (!user) return;
+      const { data: profile, error } = await window.scSupabase
+        .from('profiles').select('full_name, role').eq('id', user.id).maybeSingle();
+      if (error || !profile) { showToast('Profile is not ready yet. Please retry shortly.'); return; }
+      if (profile.role === 'owner' || profile.role === 'admin') {
+        showScreen('scr-admin');
+        showToast('Secure owner/admin session verified.');
+      } else if (profile.role === 'parent') {
+        showScreen('scr-parent');
+      } else if (profile.role === 'student' || profile.role === 'teacher') {
+        const displayName = profile.full_name || user.email || 'Student';
+        document.getElementById('dashHello').textContent = 'Hello, ' + displayName + '!';
+        document.getElementById('profName').textContent = displayName;
+        document.getElementById('profAvatar').textContent = displayName.slice(0,2).toUpperCase();
+        showScreen('scr-app');
+      } else {
+        showToast('Account pending approval by Singh Classes. No portal access has been granted yet.');
+        await window.scSupabase.auth.signOut();
+      }
+    }
+    async function restoreAuthSession() {
+      const { data } = await window.scSupabase.auth.getSession();
+      if (data.session) await routeAuthenticatedUser(data.session.user);
+    }
+    async function logout() { await window.scSupabase.auth.signOut(); showScreen('scr-auth'); }
     function switchAppTab(tab) {
       ['home','courses','tests','profile'].forEach(t => {
         document.getElementById('view-' + t).style.display = t === tab ? 'block' : 'none';
@@ -1077,6 +1101,7 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+    restoreAuthSession();
     const urlParams = new URLSearchParams(location.search);
     if (urlParams.has('invite') || urlParams.get('register') === '1') {
       showScreen('scr-auth');
