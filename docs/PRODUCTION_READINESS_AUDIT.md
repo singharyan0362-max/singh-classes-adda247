@@ -41,7 +41,7 @@ Status: read-only inspection; no production database or deployment changes made.
 - Added scoped student/parent read policies for linked student records, attendance and fee records.
 - Admission approval is performed by a SECURITY DEFINER RPC that explicitly checks the caller's profile role is owner/admin; anon/public execute is revoked.
 - Supabase advisor check: no performance or health warnings. One security warning remains because the guarded admission-review RPC is executable by authenticated users; this is intentional but still requires security review and tests.
-- A GitHub Actions workflow was added to check inline JavaScript syntax and the PWA manifest. A successful run has not yet been observed.
+- A GitHub Actions validation run for the staged frontend completed successfully (run #8). Later schema/documentation-only commits have not yet produced a new PR workflow run.
 - These changes remain on the audit branch and a draft PR; they are not live in GitHub Pages.
 
 ## Remaining before production
@@ -50,5 +50,7 @@ Status: read-only inspection; no production database or deployment changes made.
 - Verify email confirmation and password reset configuration.
 - Run CI and browser end-to-end tests against student, parent, teacher and owner accounts.
 - Finish parent account linking and complete fee/attendance/student dashboards.
-- Build the remaining modules: tests/results, full course content and media, live/recorded classes, book orders/payments, notifications, reporting, audit logs and backup/restore.
+- Added database foundations for course enrollments, assessments/questions/attempts/responses, live-session scheduling, learning progress, coupons, individual student discounts, book catalogue/orders, and owner-readable audit events. All 22 public tables currently have RLS enabled. These are database foundations; the corresponding complete user-facing workflows are not yet implemented or browser-tested.
+- Still build the full course content/media workflows, recorded-video delivery, notifications, reporting dashboards, automated backups/restore, payment-provider integration, and complete student/parent/teacher experiences.
 - Confirm which deployment URL is authoritative before merging or deploying.
+\n\n## 2026-12-29 implementation update\n\n- Supabase project `edgilxpkxutlkvlbsyzi` now has 22 public tables; every table has RLS enabled. No student or business data was seeded.\n- Academic foundation added: enrollments, assessments, questions, attempts, responses, live sessions and learning progress. Commerce foundation added: coupons, individual discounts, book catalogue and book orders. Audit events capture changes to students, courses, fees, book orders and live sessions.\n- Performance policy warnings introduced by the new tables were consolidated/optimized. Current advisor output has one remaining warning: the authenticated SECURITY DEFINER admission-review RPC, guarded by an explicit owner/admin check.\n- A reproducible migration file for the added modules is tracked at `supabase/migrations/20261229000000_academic_commerce_audit.sql`. The initial core schema migrations still need to be checked into the repository for a fully reproducible clean install.\n- No merge or production deployment has occurred. The app is not yet complete.\n
