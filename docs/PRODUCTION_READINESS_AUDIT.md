@@ -30,3 +30,25 @@ Status: read-only inspection; no production database or deployment changes made.
 - No production deployment.
 - No destructive SQL, schema migration, data copy, credential rotation, or changes to existing RLS policies.
 - No claim that demo screens are working production features.
+
+
+## Implemented on the audit branch / new production project
+
+- Created a new core schema with 10 public tables, all with RLS enabled.
+- Added Supabase email/password Auth, pending-by-default profiles, and server-side admission request creation from signup metadata.
+- Removed browser-generated OTP and the username `ADMIN` login shortcut from the staged frontend.
+- Added role-gated Owner/Admin routing, student record creation/listing, admission request review, attendance entry, fee payment records, and course creation/listing.
+- Added scoped student/parent read policies for linked student records, attendance and fee records.
+- Admission approval is performed by a SECURITY DEFINER RPC that explicitly checks the caller's profile role is owner/admin; anon/public execute is revoked.
+- Supabase advisor check: no performance or health warnings. One security warning remains because the guarded admission-review RPC is executable by authenticated users; this is intentional but still requires security review and tests.
+- A GitHub Actions workflow was added to check inline JavaScript syntax and the PWA manifest. A successful run has not yet been observed.
+- These changes remain on the audit branch and a draft PR; they are not live in GitHub Pages.
+
+## Remaining before production
+
+- Bootstrap the first verified owner account and test sign-in/approval.
+- Verify email confirmation and password reset configuration.
+- Run CI and browser end-to-end tests against student, parent, teacher and owner accounts.
+- Finish parent account linking and complete fee/attendance/student dashboards.
+- Build the remaining modules: tests/results, full course content and media, live/recorded classes, book orders/payments, notifications, reporting, audit logs and backup/restore.
+- Confirm which deployment URL is authoritative before merging or deploying.
