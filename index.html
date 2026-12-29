@@ -248,33 +248,34 @@
         <button id="tabRegBtn" class="pill-btn" style="flex:1; background:transparent; color:var(--muted); padding:9px;" onclick="toggleAuthTab('register')">Register</button>
       </div>
 
-      <div style="display:flex; gap:6px; margin-bottom:12px;">
-        <button type="button" class="chip active" id="roleStudent" style="flex:1; text-align:center;" onclick="selectRole('student')">Student</button>
-        <button type="button" class="chip" id="roleParent" style="flex:1; text-align:center;" onclick="selectRole('parent')">Parent</button>
-        <button type="button" class="chip" id="roleAdmin" style="flex:1; text-align:center;" onclick="selectRole('admin')">Admin</button>
-      </div>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:12px;">Portal access is assigned by Singh Classes after account verification. Selecting a role cannot grant admin or parent access.</p>
 
       <form id="loginForm" onsubmit="doLogin(event)">
-        <input id="loginUser" placeholder="👤 Username (e.g. SC-101, parent, or ADMIN)" required />
+        <input id="loginUser" type="email" placeholder="✉️ Registered email address" required />
         <input id="loginPass" type="password" placeholder="🔒 Password" required />
-        <div style="text-align:right; font-size:12px; color:var(--royal); font-weight:700; margin-bottom:12px; cursor:pointer;" onclick="showToast('Contact Aryan Bhaiya on WhatsApp: 8920964189')">Forgot Password?</div>
+        <div style="text-align:right; font-size:12px; color:var(--royal); font-weight:700; margin-bottom:12px; cursor:pointer;" onclick="sendPasswordReset()">Forgot Password?</div>
         <button type="submit" class="pill-btn btn-royal">Login</button>
         <div style="text-align:center; font-size:12px; color:var(--muted); margin:10px 0;">or</div>
         <button type="button" class="pill-btn btn-outline" style="width:100%;" onclick="toggleAuthTab('register')">🔗 Continue with Invite Link</button>
       </form>
 
+      <form id="passwordRecoveryForm" style="display:none;" onsubmit="completePasswordReset(event)">
+        <p style="font-size:13px;color:var(--muted);margin:8px 0 12px;">Choose a new password for your Singh Classes account.</p>
+        <input id="newPassword" type="password" minlength="8" placeholder="New password (min 8 characters)" required />
+        <input id="confirmNewPassword" type="password" minlength="8" placeholder="Confirm new password" required />
+        <button type="submit" class="pill-btn btn-royal">Update Password</button>
+        <button type="button" class="pill-btn btn-outline" style="width:100%;margin-top:8px;" onclick="cancelPasswordReset()">Back to Login</button>
+      </form>
+
       <form id="registerForm" style="display:none;" onsubmit="doRegister(event)">
-        <input id="regName" placeholder="Student Full Name *" required />
+        <input id="regName" placeholder="Full Name *" required />
         <input id="regClass" placeholder="Class (e.g. Class 10 / 11 / 12) *" required />
         <input id="regParent" placeholder="Parent / Guardian Name *" required />
         <input id="regPhone" type="tel" placeholder="Contact Number (optional)" />
-        <input id="regEmail" type="email" placeholder="Email Address (optional)" />
-        <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <input id="regMobileOtp" placeholder="Mobile OTP *" style="margin-bottom:0;" required />
-          <button type="button" class="pill-btn btn-saffron" style="padding:8px 14px; font-size:12px; white-space:nowrap;" onclick="sendDualOtps()">Send OTPs</button>
-        </div>
-        <input id="regEmailOtp" placeholder="Email OTP (must differ from Mobile OTP) *" required />
-        <button type="submit" class="pill-btn btn-royal">Verify OTPs &amp; Register</button>
+        <input id="regEmail" type="email" placeholder="Email Address *" required />
+        <input id="regPassword" type="password" minlength="8" placeholder="Create password (min 8 characters) *" required />
+        <p style="font-size:12px; color:var(--muted); margin:8px 0 12px;">Your account will be created securely and kept pending until Singh Classes verifies and approves your admission. Email confirmation may be required.</p>
+        <button type="submit" class="pill-btn btn-royal">Create Account</button>
       </form>
     </div>
     <div class="wave-bottom" style="height:40px;">
@@ -755,6 +756,109 @@
           <button class="pill-btn btn-whatsapp" style="flex:1; width:auto; padding:9px 12px; font-size:12px;" onclick="shareInviteOnWhatsApp()">💬 Share on WhatsApp</button>
         </div>
       </div>
+      <div class="card" style="border-left:4px solid var(--success);">
+        <h3 style="font-size:15px; margin-bottom:8px;">👩‍🎓 Student Records — Live Database</h3>
+        <form id="ownerStudentForm" onsubmit="createStudentRecord(event)">
+          <input id="ownerStudentName" placeholder="Student full name" required />
+          <div style="display:flex; gap:8px;">
+            <input id="ownerStudentClass" placeholder="Class (e.g. 10)" required />
+            <input id="ownerStudentBatch" placeholder="Batch (optional)" />
+          </div>
+          <input id="ownerGuardianName" placeholder="Parent / Guardian name" />
+          <input id="ownerGuardianPhone" type="tel" placeholder="Guardian phone (optional)" />
+          <button class="pill-btn btn-royal" type="submit">+ Add Student Record</button>
+        </form>
+        <button class="pill-btn btn-outline" style="width:100%; margin-top:8px;" onclick="loadOwnerStudents()">↻ Refresh Student List</button>
+        <div id="ownerStudentList" style="margin-top:10px; font-size:12px;"></div>
+        <div style="border-top:1px solid var(--border);margin-top:12px;padding-top:10px;"><strong>Pending admission requests</strong><div id="ownerAdmissionList" style="margin-top:8px;"></div></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">📅 Attendance Management</h3>
+        <form onsubmit="saveAttendance(event)">
+          <select id="adminAttendanceStudent" required><option value="">Select student</option></select>
+          <input id="adminAttendanceDate" type="date" required />
+          <select id="adminAttendanceStatus" required><option value="present">Present</option><option value="absent">Absent</option><option value="late">Late</option></select>
+          <button class="pill-btn btn-royal" type="submit">Save Attendance</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">💳 Fee Records</h3>
+        <form onsubmit="saveFeeRecord(event)">
+          <select id="adminFeeStudent" required><option value="">Select student</option></select>
+          <input id="adminFeeAmount" type="number" min="1" step="0.01" placeholder="Amount in ₹" required />
+          <input id="adminFeeDate" type="date" required />
+          <input id="adminFeeNote" placeholder="Payment note (optional)" />
+          <button class="pill-btn btn-royal" type="submit">Record Fee Payment</button>
+        </form>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">📚 Course Catalogue</h3>
+        <form onsubmit="saveCourse(event)">
+          <input id="adminCourseTitle" placeholder="Course title" required />
+          <div style="display:flex;gap:8px;"><input id="adminCourseClass" placeholder="Class" required /><input id="adminCourseSubject" placeholder="Subject" required /></div>
+          <input id="adminCoursePrice" type="number" min="0" step="0.01" placeholder="Price ₹ (0 = free)" />
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input id="adminCoursePublished" type="checkbox" style="width:auto;margin:0;" /> Publish course</label>
+          <button class="pill-btn btn-royal" type="submit">Save Course</button>
+        </form>
+        <div id="adminCourseList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">📝 Test & Assessment Builder</h3>
+        <form onsubmit="saveAssessment(event)">
+          <input id="adminAssessmentTitle" placeholder="Test title" required />
+          <input id="adminAssessmentDuration" type="number" min="1" max="600" placeholder="Duration (minutes)" />
+          <input id="adminAssessmentMarks" type="number" min="0" step="0.5" placeholder="Total marks" required />
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input id="adminAssessmentPublished" type="checkbox" style="width:auto;margin:0;" /> Publish assessment</label>
+          <button class="pill-btn btn-royal" type="submit">Create Assessment</button>
+        </form>
+        <div id="adminAssessmentList" style="margin-top:8px;font-size:12px;"></div>
+        <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:10px;"><strong style="font-size:13px;">Add a question</strong>
+          <form onsubmit="saveAssessmentQuestion(event)" style="margin-top:8px;">
+            <select id="adminQuestionAssessment" required onchange="loadAssessmentQuestions()"><option value="">Select assessment</option></select>
+            <textarea id="adminQuestionPrompt" rows="3" placeholder="Question text" required></textarea>
+            <select id="adminQuestionType"><option value="mcq">MCQ</option><option value="short">Short answer</option><option value="long">Long answer</option><option value="true_false">True / False</option></select>
+            <input id="adminQuestionOptions" placeholder="MCQ options, separated by | (optional)" />
+            <input id="adminQuestionMarks" type="number" min="0" step="0.5" value="1" placeholder="Marks" required />
+            <button class="pill-btn btn-outline" type="submit">Add Question</button>
+          </form>
+          <div id="adminQuestionList" style="font-size:12px;margin-top:8px;"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">🔴 Live Class Scheduler</h3>
+        <form onsubmit="saveLiveSession(event)">
+          <input id="adminLiveTitle" placeholder="Live class title" required />
+          <input id="adminLiveStart" type="datetime-local" required />
+          <input id="adminLiveEnd" type="datetime-local" required />
+          <input id="adminLiveUrl" type="url" placeholder="Meeting URL (optional)" />
+          <button class="pill-btn btn-royal" type="submit">Schedule Live Class</button>
+        </form>
+        <div id="adminLiveList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">📚 Book Catalogue</h3>
+        <form onsubmit="saveBook(event)">
+          <input id="adminBookTitle" placeholder="Book title" required />
+          <input id="adminBookAuthor" placeholder="Author / Publisher" />
+          <div style="display:flex;gap:8px;"><input id="adminBookClass" placeholder="Class" /><input id="adminBookSubject" placeholder="Subject" /></div>
+          <input id="adminBookPrice" type="number" min="0" step="0.01" placeholder="Price ₹" required />
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input id="adminBookPublished" type="checkbox" style="width:auto;margin:0;" /> Publish book</label>
+          <button class="pill-btn btn-royal" type="submit">Add Book</button>
+        </form>
+        <div id="adminBookList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
+      <div class="card">
+        <h3 style="font-size:15px;margin-bottom:8px;">🎟️ Coupon Manager</h3>
+        <form onsubmit="saveCoupon(event)">
+          <input id="adminCouponCode" placeholder="Coupon code" required />
+          <select id="adminCouponType"><option value="percent">Percentage discount</option><option value="fixed">Fixed ₹ discount</option></select>
+          <input id="adminCouponValue" type="number" min="0.01" step="0.01" placeholder="Discount value" required />
+          <input id="adminCouponExpiry" type="date" />
+          <label style="display:flex;gap:8px;align-items:center;font-size:12px;margin:8px 0;"><input id="adminCouponActive" type="checkbox" style="width:auto;margin:0;" /> Activate coupon</label>
+          <button class="pill-btn btn-royal" type="submit">Save Coupon (Owner)</button>
+        </form>
+        <div id="adminCouponList" style="margin-top:8px;font-size:12px;"></div>
+      </div>
       <div class="card" style="border-left:4px solid var(--saffron);">
         <h3 style="font-size:15px; margin-bottom:4px;">📥 Bulk Student Registration Centre</h3>
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Upload CSV to validate, detect duplicates, generate unique IDs, usernames &amp; invite links (email &amp; phone optional).</p>
@@ -802,9 +906,19 @@
 
   <div id="toast" class="toast"></div>
 
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
   <script>
-    let currentRole = 'student', mobOtp = null, emailOtp = null, bulkRows = [], slideIdx = 0;
+    let currentRole = 'student', bulkRows = [], slideIdx = 0, authenticatedProfileRole = null;
     function showScreen(id) {
+      if (id === 'scr-admin' && !['owner','admin'].includes(authenticatedProfileRole)) {
+        showToast('Owner/Admin permission required.');
+        id = 'scr-auth';
+      }
+      if (id === 'scr-parent' && authenticatedProfileRole !== 'parent' && !['owner','admin'].includes(authenticatedProfileRole)) {
+        showToast('Parent account permission required.');
+        id = 'scr-auth';
+      }
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById(id).classList.add('active');
       window.scrollTo(0, 0);
@@ -853,32 +967,323 @@
       document.getElementById('tabRegBtn').style.background = tab === 'register' ? 'var(--royal)' : 'transparent';
       document.getElementById('tabRegBtn').style.color = tab === 'register' ? '#fff' : 'var(--muted)';
     }
-    function doLogin(e) {
+    async function loadOwnerStudents() {
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const target = document.getElementById('ownerStudentList');
+      target.textContent = 'Loading records…';
+      const { data, error } = await window.scSupabase.from('students')
+        .select('id,full_name,class_name,batch_name,status,created_at')
+        .order('created_at', { ascending: false }).limit(100);
+      if (error) { target.textContent = 'Could not load students: ' + error.message; return; }
+      if (!data.length) { target.textContent = 'No student records yet.'; }
+      if (data.length) target.innerHTML = data.map(s => '<div class="card" style="padding:10px;margin:6px 0;">' +
+        '<strong>' + escapeHtml(s.full_name) + '</strong><div>' +
+        'Class ' + escapeHtml(s.class_name) + ' · ' + escapeHtml(s.batch_name || 'No batch') +
+        ' · ' + escapeHtml(s.status) + '</div></div>').join('');
+      const options = '<option value="">Select student</option>' + data.map(s => '<option value="' + s.id + '">' + escapeHtml(s.full_name) + ' — ' + escapeHtml(s.class_name) + '</option>').join('');
+      ['adminAttendanceStudent','adminFeeStudent'].forEach(id => { const el=document.getElementById(id); if(el) el.innerHTML=options; });
+      setAdminDateDefaults();
+      await loadOwnerCourses();
+      await loadOwnerModules();
+      const reqTarget = document.getElementById('ownerAdmissionList');
+      const { data: requests, error: reqError } = await window.scSupabase.from('admission_requests')
+        .select('id,full_name,class_name,guardian_name,guardian_phone,status,created_at').eq('status','pending')
+        .order('created_at',{ascending:false}).limit(50);
+      if (reqError) { reqTarget.textContent = 'Could not load requests: ' + reqError.message; return; }
+      reqTarget.innerHTML = requests.length ? requests.map(r => '<div class="card" style="padding:10px;margin:6px 0;"><strong>' + escapeHtml(r.full_name) + '</strong><div>Class ' + escapeHtml(r.class_name) + ' · Guardian: ' + escapeHtml(r.guardian_name || 'Not given') + ' · ' + escapeHtml(r.guardian_phone || 'No phone') + '</div><div style="display:flex;gap:8px;margin-top:8px;"><button class="pill-btn btn-royal" style="flex:1;" onclick="reviewAdmissionRequest(\'' + r.id + '\',\'approved\')">Approve</button><button class="pill-btn btn-outline" style="flex:1;" onclick="reviewAdmissionRequest(\'' + r.id + '\',\'rejected\')">Reject</button></div></div>').join('') : 'No pending admission requests.';
+    }
+    function escapeHtml(value) {
+      return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+    function setAdminDateDefaults() {
+      const today = new Date();
+      const localDate = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().slice(0,10);
+      ['adminAttendanceDate','adminFeeDate'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el && !el.value) el.value = localDate;
+      });
+    }
+    async function saveAttendance(e) {
       e.preventDefault();
-      const u = document.getElementById('loginUser').value.trim();
-      if (currentRole === 'admin' || u.toUpperCase() === 'ADMIN') { showScreen('scr-admin'); showToast('Welcome Admin Aryan Bhaiya!'); return; }
-      if (currentRole === 'parent') { showScreen('scr-parent'); showToast('Welcome to Parent Portal'); return; }
-      document.getElementById('dashHello').textContent = `Hello, ${u}! 👋`;
-      document.getElementById('profName').textContent = u;
-      document.getElementById('profAvatar').textContent = u.slice(0,2).toUpperCase();
-      showScreen('scr-app');
+      if (!['owner','admin','teacher'].includes(authenticatedProfileRole)) return;
+      const { data: userData } = await window.scSupabase.auth.getUser();
+      const { error } = await window.scSupabase.from('attendance').upsert({
+        student_id: document.getElementById('adminAttendanceStudent').value,
+        attendance_date: document.getElementById('adminAttendanceDate').value,
+        status: document.getElementById('adminAttendanceStatus').value,
+        marked_by: userData.user.id
+      }, { onConflict: 'student_id,attendance_date' });
+      if (error) { showToast('Attendance save failed: ' + error.message); return; }
+      showToast('Attendance saved.');
     }
-    function sendDualOtps() {
-      mobOtp = String(Math.floor(1000 + Math.random() * 9000));
-      do { emailOtp = String(Math.floor(1000 + Math.random() * 9000)); } while (emailOtp === mobOtp);
-      showToast(`Mobile OTP: ${mobOtp} | Email OTP: ${emailOtp}`);
-    }
-    function doRegister(e) {
+    async function saveFeeRecord(e) {
       e.preventDefault();
-      const m = document.getElementById('regMobileOtp').value.trim(), em = document.getElementById('regEmailOtp').value.trim();
-      if (!mobOtp || !emailOtp || m !== mobOtp || em !== emailOtp || m === em) { showToast('Enter valid & different Mobile and Email OTPs!'); return; }
-      const n = document.getElementById('regName').value.trim();
-      document.getElementById('dashHello').textContent = `Hello, ${n}! 👋`;
-      document.getElementById('profName').textContent = n;
-      document.getElementById('profAvatar').textContent = n.slice(0,2).toUpperCase();
-      showScreen('scr-app'); showToast('Registration successful!');
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const { data: userData } = await window.scSupabase.auth.getUser();
+      const rupees = Number(document.getElementById('adminFeeAmount').value);
+      if (!Number.isFinite(rupees) || rupees <= 0) { showToast('Enter a valid fee amount.'); return; }
+      const { error } = await window.scSupabase.from('fee_records').insert({
+        student_id: document.getElementById('adminFeeStudent').value,
+        amount_paise: Math.round(rupees * 100),
+        payment_date: document.getElementById('adminFeeDate').value,
+        note: document.getElementById('adminFeeNote').value.trim() || null,
+        recorded_by: userData.user.id
+      });
+      if (error) { showToast('Fee record failed: ' + error.message); return; }
+      e.target.reset(); setAdminDateDefaults(); showToast('Fee payment recorded.');
     }
-    function logout() { showScreen('scr-auth'); }
+    async function saveCourse(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const rupees = Number(document.getElementById('adminCoursePrice').value || 0);
+      const { error } = await window.scSupabase.from('courses').insert({
+        title: document.getElementById('adminCourseTitle').value.trim(),
+        class_name: document.getElementById('adminCourseClass').value.trim(),
+        subject: document.getElementById('adminCourseSubject').value.trim(),
+        price_paise: Math.round(rupees * 100),
+        is_free: rupees === 0,
+        published: document.getElementById('adminCoursePublished').checked
+      });
+      if (error) { showToast('Course save failed: ' + error.message); return; }
+      e.target.reset(); await loadOwnerCourses(); showToast('Course saved.');
+    }
+    async function loadOwnerCourses() {
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const target = document.getElementById('adminCourseList');
+      const { data, error } = await window.scSupabase.from('courses')
+        .select('id,title,class_name,subject,price_paise,published').order('created_at',{ascending:false}).limit(30);
+      if (error) { target.textContent = error.message; return; }
+      target.innerHTML = data.length ? data.map(c => '<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>' + escapeHtml(c.title) + '</strong><div>' + escapeHtml(c.class_name) + ' · ' + escapeHtml(c.subject) + ' · ₹' + (c.price_paise/100).toFixed(2) + ' · ' + (c.published ? 'Published' : 'Draft') + '</div></div>').join('') : 'No courses added yet.';
+    }
+    async function reviewAdmissionRequest(requestId, decision) {
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const { error } = await window.scSupabase.rpc('review_admission_request', {
+        p_request_id: requestId,
+        p_decision: decision
+      });
+      if (error) { showToast('Could not review request: ' + error.message); return; }
+      showToast(decision === 'approved' ? 'Student account approved.' : 'Admission request rejected.');
+      await loadOwnerStudents();
+    }
+    async function createStudentRecord(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) { showToast('Owner/Admin permission required.'); return; }
+      const payload = {
+        full_name: document.getElementById('ownerStudentName').value.trim(),
+        class_name: document.getElementById('ownerStudentClass').value.trim(),
+        batch_name: document.getElementById('ownerStudentBatch').value.trim() || null,
+        guardian_name: document.getElementById('ownerGuardianName').value.trim() || null,
+        guardian_phone: document.getElementById('ownerGuardianPhone').value.trim() || null,
+        status: 'pending'
+      };
+      const { error } = await window.scSupabase.from('students').insert(payload);
+      if (error) { showToast('Student save failed: ' + error.message); return; }
+      e.target.reset();
+      showToast('Student record saved in database.');
+      await loadOwnerStudents();
+    }
+    async function loadOwnerModules() {
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      await Promise.all([loadOwnerAssessments(), loadOwnerLiveSessions(), loadOwnerBooks(), loadOwnerCoupons()]);
+    }
+    async function saveAssessment(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const marks=Number(document.getElementById('adminAssessmentMarks').value);
+      const duration=Number(document.getElementById('adminAssessmentDuration').value || 0);
+      if (!Number.isFinite(marks) || marks < 0) { showToast('Enter valid total marks.'); return; }
+      const payload={title:document.getElementById('adminAssessmentTitle').value.trim(),total_marks:marks,duration_minutes:duration || null,published:document.getElementById('adminAssessmentPublished').checked};
+      const {error}=await window.scSupabase.from('assessments').insert(payload);
+      if(error){showToast('Assessment save failed: '+error.message);return;}
+      e.target.reset(); await loadOwnerAssessments(); showToast('Assessment created. Add questions before assigning it.');
+    }
+    async function loadOwnerAssessments() {
+      const target=document.getElementById('adminAssessmentList'); if(!target)return;
+      const {data,error}=await window.scSupabase.from('assessments').select('id,title,total_marks,published,created_at').order('created_at',{ascending:false}).limit(30);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map(a=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(a.title)+'</strong><div>'+a.total_marks+' marks · '+(a.published?'Published':'Draft')+'</div></div>').join(''):'No assessments created.';
+      const qsel=document.getElementById('adminQuestionAssessment');
+      if(qsel){const current=qsel.value;qsel.innerHTML='<option value="">Select assessment</option>'+data.map(a=>'<option value="'+a.id+'">'+escapeHtml(a.title)+'</option>').join('');if(current)qsel.value=current;}
+      await loadAssessmentQuestions();
+    }
+    async function saveAssessmentQuestion(e) {
+      e.preventDefault();
+      if(!['owner','admin'].includes(authenticatedProfileRole))return;
+      const type=document.getElementById('adminQuestionType').value;
+      const raw=document.getElementById('adminQuestionOptions').value.trim();
+      const options=raw?raw.split('|').map(x=>x.trim()).filter(Boolean):[];
+      if(type==='mcq'&&options.length<2){showToast('MCQ needs at least two options separated by |.');return;}
+      const {error}=await window.scSupabase.from('assessment_questions').insert({
+        assessment_id:document.getElementById('adminQuestionAssessment').value,
+        prompt:document.getElementById('adminQuestionPrompt').value.trim(),
+        question_type:type,options,marks:Number(document.getElementById('adminQuestionMarks').value)
+      });
+      if(error){showToast('Question save failed: '+error.message);return;}
+      e.target.reset();document.getElementById('adminQuestionMarks').value='1';await loadAssessmentQuestions();showToast('Question added.');
+    }
+    async function loadAssessmentQuestions() {
+      const target=document.getElementById('adminQuestionList');const select=document.getElementById('adminQuestionAssessment');
+      if(!target||!select||!select.value){if(target)target.textContent='Select an assessment to view its questions.';return;}
+      const {data,error}=await window.scSupabase.from('assessment_questions').select('prompt,question_type,marks,position').eq('assessment_id',select.value).order('position',{ascending:true}).limit(100);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map((q,i)=>'<div style="padding:6px 0;border-top:1px solid var(--border);">'+(i+1)+'. '+escapeHtml(q.prompt)+' · '+escapeHtml(q.question_type)+' · '+q.marks+' marks</div>').join(''):'No questions added yet.';
+    }
+    async function saveLiveSession(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const start=new Date(document.getElementById('adminLiveStart').value), end=new Date(document.getElementById('adminLiveEnd').value);
+      if(!Number.isFinite(start.getTime())||!Number.isFinite(end.getTime())||end<=start){showToast('End time must be after start time.');return;}
+      const {data:userData}=await window.scSupabase.auth.getUser();
+      const {error}=await window.scSupabase.from('live_sessions').insert({title:document.getElementById('adminLiveTitle').value.trim(),starts_at:start.toISOString(),ends_at:end.toISOString(),meeting_url:document.getElementById('adminLiveUrl').value.trim()||null,created_by:userData.user.id});
+      if(error){showToast('Live class save failed: '+error.message);return;}
+      e.target.reset(); await loadOwnerLiveSessions(); showToast('Live class scheduled.');
+    }
+    async function loadOwnerLiveSessions() {
+      const target=document.getElementById('adminLiveList'); if(!target)return;
+      const {data,error}=await window.scSupabase.from('live_sessions').select('title,starts_at,ends_at,status').order('starts_at',{ascending:true}).limit(30);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map(x=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(x.title)+'</strong><div>'+new Date(x.starts_at).toLocaleString()+' · '+escapeHtml(x.status)+'</div></div>').join(''):'No live classes scheduled.';
+    }
+    async function saveBook(e) {
+      e.preventDefault();
+      if (!['owner','admin'].includes(authenticatedProfileRole)) return;
+      const price=Number(document.getElementById('adminBookPrice').value);
+      if(!Number.isFinite(price)||price<0){showToast('Enter a valid book price.');return;}
+      const {error}=await window.scSupabase.from('book_catalog').insert({title:document.getElementById('adminBookTitle').value.trim(),author:document.getElementById('adminBookAuthor').value.trim(),class_name:document.getElementById('adminBookClass').value.trim()||null,subject:document.getElementById('adminBookSubject').value.trim()||null,price_paise:Math.round(price*100),published:document.getElementById('adminBookPublished').checked});
+      if(error){showToast('Book save failed: '+error.message);return;}
+      e.target.reset(); await loadOwnerBooks(); showToast('Book added to catalogue.');
+    }
+    async function loadOwnerBooks() {
+      const target=document.getElementById('adminBookList'); if(!target)return;
+      const {data,error}=await window.scSupabase.from('book_catalog').select('title,author,price_paise,published').order('created_at',{ascending:false}).limit(30);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map(b=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(b.title)+'</strong><div>'+escapeHtml(b.author)+' · ₹'+(b.price_paise/100).toFixed(2)+' · '+(b.published?'Published':'Draft')+'</div></div>').join(''):'No books added.';
+    }
+    async function saveCoupon(e) {
+      e.preventDefault();
+      if (authenticatedProfileRole !== 'owner') { showToast('Only the Owner can manage coupons.'); return; }
+      const value=Number(document.getElementById('adminCouponValue').value), type=document.getElementById('adminCouponType').value;
+      if(!Number.isFinite(value)||value<=0||(type==='percent'&&value>100)){showToast('Enter a valid discount value.');return;}
+      const expiry=document.getElementById('adminCouponExpiry').value;
+      const {error}=await window.scSupabase.from('coupons').insert({code:document.getElementById('adminCouponCode').value.trim().toUpperCase(),discount_type:type,discount_value:value,expires_at:expiry?new Date(expiry+'T23:59:59').toISOString():null,active:document.getElementById('adminCouponActive').checked});
+      if(error){showToast('Coupon save failed: '+error.message);return;}
+      e.target.reset(); await loadOwnerCoupons(); showToast('Coupon saved.');
+    }
+    async function loadOwnerCoupons() {
+      const target=document.getElementById('adminCouponList'); if(!target)return;
+      if(authenticatedProfileRole!=='owner'){target.textContent='Coupon management is Owner-only.';return;}
+      const {data,error}=await window.scSupabase.from('coupons').select('code,discount_type,discount_value,active,expires_at').order('created_at',{ascending:false}).limit(30);
+      if(error){target.textContent=error.message;return;}
+      target.innerHTML=data.length?data.map(x=>'<div style="padding:7px 0;border-top:1px solid var(--border);"><strong>'+escapeHtml(x.code)+'</strong><div>'+x.discount_value+(x.discount_type==='percent'?'%':' ₹')+' · '+(x.active?'Active':'Inactive')+'</div></div>').join(''):'No coupons created.';
+    }
+    async function sendPasswordReset() {
+      const email = document.getElementById('loginUser').value.trim();
+      if (!email) { showToast('Enter your registered email first.'); return; }
+      const { error } = await window.scSupabase.auth.resetPasswordForEmail(email, {
+        redirectTo: window.location.origin + window.location.pathname
+      });
+      if (error) { showToast('Password reset could not be sent: ' + error.message); return; }
+      showToast('If the account exists, a password reset email has been sent. Open the email link to choose a new password.');
+    }
+    async function completePasswordReset(e) {
+      e.preventDefault();
+      const password = document.getElementById('newPassword').value;
+      const confirm = document.getElementById('confirmNewPassword').value;
+      if (password.length < 8) { showToast('Password must be at least 8 characters.'); return; }
+      if (password !== confirm) { showToast('Passwords do not match.'); return; }
+      const { error } = await window.scSupabase.auth.updateUser({ password });
+      if (error) { showToast('Password could not be updated: ' + error.message); return; }
+      document.getElementById('passwordRecoveryForm').reset();
+      document.getElementById('passwordRecoveryForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('tabLoginBtn').style.display = 'block';
+      document.getElementById('tabRegBtn').style.display = 'block';
+      showToast('Password updated. Please sign in with your new password.');
+      await window.scSupabase.auth.signOut();
+    }
+    function cancelPasswordReset() {
+      document.getElementById('passwordRecoveryForm').style.display = 'none';
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('tabLoginBtn').style.display = 'block';
+      document.getElementById('tabRegBtn').style.display = 'block';
+      showScreen('scr-auth');
+    }
+    async function doLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('loginUser').value.trim();
+      const password = document.getElementById('loginPass').value;
+      const { data, error } = await window.scSupabase.auth.signInWithPassword({ email, password });
+      if (error) { showToast(error.message); return; }
+      await routeAuthenticatedUser(data.user);
+    }
+    async function doRegister(e) {
+      e.preventDefault();
+      const email = document.getElementById('regEmail').value.trim();
+      const password = document.getElementById('regPassword').value;
+      const fullName = document.getElementById('regName').value.trim();
+      const { data, error } = await window.scSupabase.auth.signUp({
+        email, password, options: { data: {
+          full_name: fullName,
+          class_name: document.getElementById('regClass').value.trim(),
+          guardian_name: document.getElementById('regParent').value.trim(),
+          guardian_phone: document.getElementById('regPhone').value.trim()
+        } }
+      });
+      if (error) { showToast(error.message); return; }
+      if (data.session) {
+        showToast('Account and admission request submitted. Access is pending approval.');
+        await routeAuthenticatedUser(data.user);
+      } else {
+        showToast('Account created. Check your email to confirm, then log in. Access remains pending approval.');
+        toggleAuthTab('login');
+      }
+    }
+    async function routeAuthenticatedUser(user) {
+      if (!user) return;
+      let { data: profile, error } = await window.scSupabase
+        .from('profiles').select('full_name, role').eq('id', user.id).maybeSingle();
+      if (error || !profile) { showToast('Profile is not ready yet. Please retry shortly.'); return; }
+      // The database only permits the pre-designated, email-confirmed account to claim
+      // the first Owner role. This RPC becomes permanently unavailable after that claim.
+      if (profile.role === 'pending' && user.email_confirmed_at) {
+        const { data: claimed, error: claimError } = await window.scSupabase.rpc('claim_initial_owner');
+        if (claimError) {
+          showToast('Owner verification could not be completed. Contact Singh Classes support.');
+          return;
+        }
+        if (claimed === true) {
+          const refreshed = await window.scSupabase.from('profiles')
+            .select('full_name, role').eq('id', user.id).maybeSingle();
+          if (refreshed.error || !refreshed.data) {
+            showToast('Owner profile update is pending. Please sign in again.');
+            return;
+          }
+          profile = refreshed.data;
+        }
+      }
+      authenticatedProfileRole = profile.role;
+      if (profile.role === 'owner' || profile.role === 'admin') {
+        showScreen('scr-admin');
+        showToast('Secure owner/admin session verified.');
+        setTimeout(loadOwnerStudents, 0);
+      } else if (profile.role === 'parent') {
+        showScreen('scr-parent');
+      } else if (profile.role === 'student' || profile.role === 'teacher') {
+        const displayName = profile.full_name || user.email || 'Student';
+        document.getElementById('dashHello').textContent = 'Hello, ' + displayName + '!';
+        document.getElementById('profName').textContent = displayName;
+        document.getElementById('profAvatar').textContent = displayName.slice(0,2).toUpperCase();
+        showScreen('scr-app');
+      } else {
+        showToast('Account pending approval by Singh Classes. No portal access has been granted yet.');
+        await window.scSupabase.auth.signOut();
+      }
+    }
+    async function restoreAuthSession() {
+      const { data } = await window.scSupabase.auth.getSession();
+      if (data.session) await routeAuthenticatedUser(data.session.user);
+    }
+    async function logout() { await window.scSupabase.auth.signOut(); authenticatedProfileRole = null; showScreen('scr-auth'); }
     function switchAppTab(tab) {
       ['home','courses','tests','profile'].forEach(t => {
         document.getElementById('view-' + t).style.display = t === tab ? 'block' : 'none';
@@ -1077,6 +1482,18 @@
       window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
     }
 
+    window.scSupabase.auth.onAuthStateChange((event) => {
+      if (event === 'PASSWORD_RECOVERY') {
+        showScreen('scr-auth');
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('registerForm').style.display = 'none';
+        document.getElementById('tabLoginBtn').style.display = 'none';
+        document.getElementById('tabRegBtn').style.display = 'none';
+        document.getElementById('passwordRecoveryForm').style.display = 'block';
+        showToast('Reset link verified. Set your new password below.');
+      }
+    });
+    restoreAuthSession();
     const urlParams = new URLSearchParams(location.search);
     if (urlParams.has('invite') || urlParams.get('register') === '1') {
       showScreen('scr-auth');
